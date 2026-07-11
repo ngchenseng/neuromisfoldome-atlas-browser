@@ -1,45 +1,75 @@
 # NeuroMisfoldome Atlas Browser v1
 
-A lightweight static browser for querying, filtering, and downloading the versioned NeuroMisfoldome Atlas release table.
+A lightweight static companion interface for querying, filtering,
+comparing, and downloading the versioned NeuroMisfoldome Atlas v1
+release table.
+
+## Public access
+
+- Public browser: https://ngchenseng.github.io/neuromisfoldome-atlas-browser/
+- Source repository: https://github.com/ngchenseng/neuromisfoldome-atlas-browser
+- Browser version: 1.0.0
+- Public release date: 2026-07-11
 
 ## Resource description
 
-NeuroMisfoldome Atlas is a versioned evidence-to-action resource for misfolding-relevant proteins across neurodegeneration.
+NeuroMisfoldome Atlas is a versioned evidence-to-action resource for
+misfolding-relevant proteins across neurodegeneration. It organizes
+proteins by evidence architecture, comparative state, experimental
+priority, assay coverage, refined misfolding-feature annotations, and
+expert-consensus comparison.
 
-This browser is the Level 2 user-facing access layer. It allows users to search genes, filter proteins by disease class, Atlas state, recommended action, and cohort status, inspect protein-level summary cards, and download release tables.
+The browser is the Level 2 user-facing access layer. The formal
+downloadable Level 1 Atlas package remains the authoritative citable
+and reproducible release record.
 
-## Important note
+## Browser capabilities
 
-The browser is not a backend database, live API, or clinical interpretation tool. It is a static viewing layer over the formal NeuroMisfoldome Atlas v1 downloadable release package.
+The browser supports:
 
-The formal Level 1 package is the official reproducible record.
+- search across all 25 browser-facing fields
+- filtering by disease class, Atlas state, recommended action, and
+  cohort status
+- protein-level gene cards
+- evidence-profile visualization
+- accessible data-dictionary definitions
+- comparison of two or three proteins
+- show-only-differences comparison mode
+- shareable protein, comparison, and filtered-view URLs
+- filtered, single-protein, and comparison CSV downloads
+- direct access to release tables and supporting annotations
 
-## Main files
+## Atlas scope
 
-- `index.html`
-  Main browser page.
+The Atlas prioritizes evidence architecture and experimental
+actionability. It is not a pathogenicity classifier, diagnostic tool,
+or substitute for clinical variant interpretation.
 
-- `style.css`
-  Browser styling.
+Links to UniProt, ClinVar, AlphaFold, and PubMed query current external
+resources. Those resources may contain information updated after the
+frozen Atlas v1 release.
 
-- `app.js`
-  Browser logic for CSV loading, searching, filtering, gene-card rendering, and filtered-table download.
+## Architecture
 
-- `data/neuromisfoldome_atlas_browser_table_v1.csv`
-  Simplified browser-facing table.
+This is a fully static browser built from HTML, CSS, JavaScript, CSV,
+and JSON files. It requires no backend database, hosted API, login, or
+server-side application.
 
-- `data/neuromisfoldome_atlas_release_table_v1.csv`
-  Formal Atlas v1 release table.
-
-- `data/data_dictionary.csv`
-  Data dictionary for browser-facing fields.
-
-## Hosting
-
-This browser is designed for GitHub Pages or an institutional static website.
-
-No backend server, database, login system, or hosted API is required.
+Version-pinned copies of jQuery, DataTables, and Papa Parse are stored
+under `assets/vendor/`.
 
 ## Citation
 
-Please cite the archived NeuroMisfoldome Atlas v1 package and the accompanying manuscript when available.
+Formal archived dataset DOI and manuscript citation will be added
+after archival deposition and publication.
+
+Provisional browser citation:
+
+> NeuroMisfoldome Atlas Browser v1.0.0 (2026).
+> https://ngchenseng.github.io/neuromisfoldome-atlas-browser/
+
+## License
+
+A formal reuse license has not yet been assigned. The source code,
+datasets, and documentation should not be assumed to have an open
+license until a final license declaration is added.

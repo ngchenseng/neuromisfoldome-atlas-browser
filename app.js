@@ -2118,6 +2118,33 @@ function applyDictionaryTooltips() {
     });
 }
 
+function metadataValueHTML(label, val) {
+  const text =
+    String(
+      val || "Not available"
+    );
+
+  if (
+    /^https?:\/\//i.test(text)
+  ) {
+    return `
+      <a
+        href="${escapeHTML(text)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ${escapeHTML(text)}
+      </a>
+    `;
+  }
+
+  return `
+    <strong>
+      ${escapeHTML(text)}
+    </strong>
+  `;
+}
+
 function renderReleaseMetadata(meta) {
   const fields = [
     [
@@ -2138,18 +2165,28 @@ function renderReleaseMetadata(meta) {
     ],
     [
       "Release date",
-      meta.release_date ||
-        "Pending formal release"
+      meta.release_date
+        || "Not available"
+    ],
+    [
+      "Public browser",
+      meta.browser_url
+        || "Not available"
+    ],
+    [
+      "Source repository",
+      meta.repository_url
+        || "Not available"
     ],
     [
       "Archive DOI or accession",
-      meta.archive_doi ||
-        "Pending formal release"
+      meta.archive_doi
+        || "Pending archival deposition"
     ],
     [
       "License",
-      meta.license ||
-        "Pending formal release"
+      meta.license
+        || "To be confirmed"
     ],
     [
       "Last updated",
@@ -2162,11 +2199,11 @@ function renderReleaseMetadata(meta) {
     .innerHTML = fields
       .map(([label, val]) => `
         <div class="metadata-item">
-          <span>${escapeHTML(label)}</span>
+          <span>
+            ${escapeHTML(label)}
+          </span>
 
-          <strong>
-            ${escapeHTML(val || "Not available")}
-          </strong>
+          ${metadataValueHTML(label, val)}
         </div>
       `)
       .join("");
@@ -2174,12 +2211,11 @@ function renderReleaseMetadata(meta) {
   document
     .getElementById("citationText")
     .textContent =
-      meta.suggested_citation ||
-      (
-        "NeuroMisfoldome Atlas v1. "
-        + "Versioned evidence-to-action resource "
-        + "for misfolding-relevant proteins across "
-        + "neurodegeneration."
+      meta.suggested_citation
+      || (
+        "NeuroMisfoldome Atlas Browser v1.0.0. "
+        + "Formal archived dataset DOI and manuscript "
+        + "citation pending."
       );
 }
 
