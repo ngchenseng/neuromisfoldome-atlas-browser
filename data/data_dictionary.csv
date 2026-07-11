@@ -1,0 +1,26 @@
+column_name,description,source
+Gene,HGNC-style gene symbol used as the primary browser key.,Release table
+Full protein name,User-facing protein name from Figure 6 landscape table or fallback mapping.,Figure 6 landscape
+Disease class,Disease class used in the expanded NeuroMisfoldome Atlas roster.,Release table
+Cohort status,Launch or expansion cohort assignment.,Release table
+Atlas state,"Clean browser label for comparative state A, B, or C.",Release table
+Recommended action,Atlas-recommended next action for this protein.,Release table
+Priority rank,Protein-level Atlas priority rank. Lower rank indicates higher priority.,Release table
+Readiness,Normalized readiness score rounded for browser display.,Release table
+Opportunity,Normalized opportunity score rounded for browser display.,Release table
+Evidence completeness,Aggregate evidence completeness score rounded for browser display.,Release table
+Clinical anchoring,Clinical anchoring score rounded for browser display.,Release table
+Population representation,gnomAD-derived population representation fraction rounded for browser display.,Release table
+Assay support,Assay support score rounded for browser display.,Release table
+Assay gap,Assay gap component rounded for browser display.,Release table
+Bootstrap stability,Bootstrap assignment stability rounded for browser display.,Release table
+Dominant limitation,Primary limiting evidence or actionability axis.,Release table
+Misfolding-feature burden,Refined misfolding-relevant annotation burden formatted for display.,Phase 11
+Misfolding-feature burden label,Categorical refined misfolding-feature burden label.,Phase 11
+Disorder,Presence or absence of disorder-feature component.,Phase 11
+Low-complexity/bias,Presence or absence of low-complexity or compositional-bias component.,Phase 11
+Composition proxy,Presence or absence of sequence-composition proxy component.,Phase 11
+Specific keyword,Presence or absence of specific misfolding keyword component.,Phase 11
+Aggregation/inclusion descriptive,"Presence or absence of broad aggregation or inclusion keyword annotation, retained as descriptive evidence.",Phase 11
+Expert consensus action,Seven-expert strict-majority consensus action where available.,Phase 10
+Atlas-expert match,"Match, mismatch, or benchmark-ineligible status comparing Atlas action with expert consensus.",Phase 10

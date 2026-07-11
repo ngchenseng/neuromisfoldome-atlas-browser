@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="theme-color" content="#172033" />
+
+  <meta
+    property="og:title"
+    content="NeuroMisfoldome Atlas Browser v1"
+  />
+
+  <meta
+    property="og:description"
+    content="Interactive companion interface for exploring the versioned NeuroMisfoldome Atlas v1 release."
+  />
+
+  <meta
+    property="og:type"
+    content="website"
+  />
+
+  <meta
+    name="twitter:card"
+    content="summary"
+  />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="assets/branding/favicon.svg"
+  />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "NeuroMisfoldome Atlas v1",
+    "version": "1.0.0",
+    "description": "A versioned evidence-to-action resource organizing misfolding-relevant neurodegeneration proteins by evidence architecture, comparative state, and experimental priority.",
+    "isAccessibleForFree": true,
+    "keywords": [
+      "neurodegeneration",
+      "protein misfolding",
+      "evidence architecture",
+      "experimental prioritization",
+      "resource atlas"
+    ]
+  }
+  </script>
+
+  <title>NeuroMisfoldome Atlas Browser v1</title>
+
+  <meta
+    name="description"
+    content="Interactive companion interface for exploring NeuroMisfoldome Atlas v1."
+  />
+
+  <!-- DataTables CSS -->
+  <link
+    rel="stylesheet"
+    href="assets/vendor/datatables-1.13.8.min.css"
+  />
+
+  <!-- Browser CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <noscript>
+    <div class="noscript-notice">
+      This interactive browser requires JavaScript. The Atlas CSV
+      files remain available through the release download links.
+    </div>
+  </noscript>
+
+  <div
+    id="browserLoadingStatus"
+    class="browser-loading-status"
+    role="status"
+    aria-live="polite"
+  >
+    Loading NeuroMisfoldome Atlas v1...
+  </div>
+
+  <a class="skip-link" href="#atlas">Skip to Atlas table</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow header-eyebrow">
+          NeuroMisfoldome Atlas Resource
+        </p>
+
+        <h1>NeuroMisfoldome Atlas Browser v1</h1>
+
+        <p class="subtitle">
+          An interactive companion interface for exploring the
+          NeuroMisfoldome Atlas v1 release, enabling gene-level lookup,
+          evidence-state filtering, protein summary inspection, and direct
+          access to release tables.
+        </p>
+      </div>
+
+      <div class="version-card" aria-label="Release version">
+        <span class="version-label">Release</span>
+        <strong>Atlas v1</strong>
+        <span class="version-note">Static companion interface</span>
+      </div>
+    </div>
+  </header>
+
+  <nav
+    class="section-navigation"
+    aria-label="Atlas browser sections"
+  >
+    <div class="section-navigation-inner">
+      <a href="#release-overview">Overview</a>
+      <a href="#state-action-guide">Guide</a>
+      <a href="#atlas">Atlas table</a>
+      <a href="#gene-card-section">Gene card</a>
+      <a href="#compare">Compare</a>
+      <a href="#downloads">Downloads</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="intro-section">
+      <div class="intro-text">
+        <p class="eyebrow">Resource overview</p>
+
+        <h2>
+          Versioned evidence-to-action resource for neurodegeneration
+        </h2>
+
+        <p>
+          NeuroMisfoldome Atlas organizes misfolding-relevant proteins by
+          evidence architecture, comparative state, and experimental
+          priority. The browser supports transparent exploration of the
+          frozen Atlas v1 release without altering the underlying versioned
+          record.
+        </p>
+      </div>
+
+      <div class="quick-actions">
+        <a href="#atlas" class="action-button primary">
+          Search Atlas
+        </a>
+
+        <a
+          href="#compare"
+          class="action-button comparison-action"
+        >
+          Compare proteins
+        </a>
+
+        <a href="#downloads" class="action-button">
+          Download release
+        </a>
+
+        <a href="data/data_dictionary.csv" class="action-button">
+          View data dictionary
+        </a>
+
+        <a href="#documentation" class="action-button">
+          Read documentation
+        </a>
+      </div>
+    </section>
+
+    <section
+      class="stats-section"
+      aria-label="Atlas summary statistics"
+    >
+      <div class="stat-card">
+        <span class="stat-number" id="stat-proteins">34</span>
+        <span class="stat-label">Proteins</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-number" id="stat-states">3</span>
+        <span class="stat-label">Atlas states</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-number" id="stat-actions">3</span>
+        <span class="stat-label">Recommended actions</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-number" id="stat-version">v1</span>
+        <span class="stat-label">Release version</span>
+      </div>
+    </section>
+
+    <section id="release-overview" class="overview-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Release landscape</p>
+          <h2>Atlas v1 composition</h2>
+        </div>
+      </div>
+
+      <p class="section-intro">
+        Counts are generated directly from the browser-facing Atlas v1 table.
+      </p>
+
+      <div class="overview-grid">
+        <div class="overview-card">
+          <h3>Atlas states</h3>
+          <div id="overviewStates" class="bar-list"></div>
+        </div>
+
+        <div class="overview-card">
+          <h3>Recommended actions</h3>
+          <div id="overviewActions" class="bar-list"></div>
+        </div>
+
+        <div class="overview-card">
+          <h3>Disease classes</h3>
+          <div id="overviewDiseases" class="bar-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="state-action-guide" class="guide-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Interpretation guide</p>
+          <h2>Atlas states and recommended actions</h2>
+        </div>
+      </div>
+
+      <p class="section-intro">
+        States describe the current evidence landscape. Recommended actions
+        indicate the next useful resource-building step and do not constitute
+        clinical or pathogenicity classifications.
+      </p>
+
+      <div class="guide-grid">
+        <article class="guide-card state-a">
+          <span class="guide-kicker">State A</span>
+          <h3>Discovery-first</h3>
+
+          <p>
+            Proteins requiring stronger comparative, mechanistic, or
+            annotation support before mature assay expansion.
+          </p>
+
+          <strong>Typical action</strong>
+          <p>Discovery-focused follow-up</p>
+        </article>
+
+        <article class="guide-card state-b">
+          <span class="guide-kicker">State B</span>
+          <h3>Assay-build</h3>
+
+          <p>
+            Proteins with sufficient biological rationale or interpretive
+            priority, but where assay coverage remains limiting.
+          </p>
+
+          <strong>Typical action</strong>
+          <p>Build assay coverage</p>
+        </article>
+
+        <article class="guide-card state-c">
+          <span class="guide-kicker">State C</span>
+          <h3>Reference-linked</h3>
+
+          <p>
+            Proteins with more mature evidence architecture or lower
+            immediate assay-building gap, suitable for periodic updating.
+          </p>
+
+          <strong>Typical action</strong>
+          <p>Monitor and update</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="atlas" class="browser-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Search Atlas</p>
+          <h2>Atlas table</h2>
+        </div>
+
+        <button
+          id="downloadFilteredBtn"
+          class="download-filtered-button"
+          type="button"
+        >
+          Download filtered table
+        </button>
+      </div>
+
+      <div class="filter-panel">
+        <label>
+          Search gene or keyword
+
+          <input
+            id="globalSearch"
+            type="search"
+            placeholder="Example: MAPT, LRRK2, assay, State B"
+          />
+        </label>
+
+        <label>
+          Disease class
+
+          <select id="filterDisease">
+            <option value="">All disease classes</option>
+          </select>
+        </label>
+
+        <label>
+          Atlas state
+
+          <select id="filterState">
+            <option value="">All states</option>
+          </select>
+        </label>
+
+        <label>
+          Recommended action
+
+          <select id="filterAction">
+            <option value="">All actions</option>
+          </select>
+        </label>
+
+        <label>
+          Cohort status
+
+          <select id="filterCohort">
+            <option value="">All cohorts</option>
+          </select>
+        </label>
+
+        <button
+          id="resetFiltersBtn"
+          class="reset-button"
+          type="button"
+        >
+          Reset filters
+        </button>
+      </div>
+
+      <div class="filter-summary-bar">
+        <div>
+          <strong id="resultCount">
+            Showing 34 of 34 proteins
+          </strong>
+
+          <div
+            id="activeFilterChips"
+            class="active-filter-chips"
+            aria-label="Active filters"
+          ></div>
+        </div>
+
+        <button
+          id="copyFilteredLinkBtn"
+          class="secondary-button compact-button"
+          type="button"
+        >
+          Copy filtered-view link
+        </button>
+      </div>
+
+      <p class="table-help">
+        Search covers all 25 browser-facing fields, including fields
+        not displayed as visible table columns. Click a row, or focus it
+        and press Enter, to open the protein-level summary. The filtered
+        download retains all 25 fields.
+      </p>
+
+      <div class="table-wrapper">
+        <table
+          id="atlasTable"
+          class="display compact"
+          style="width:100%"
+        >
+          <thead>
+            <tr>
+              <th data-field="Gene">Gene</th>
+              <th data-field="Full protein name">
+                Full protein name
+              </th>
+              <th data-field="Disease class">
+                Disease class
+              </th>
+              <th data-field="Cohort status">
+                Cohort status
+              </th>
+              <th data-field="Atlas state">
+                Atlas state
+              </th>
+              <th data-field="Recommended action">
+                Recommended action
+              </th>
+              <th data-field="Priority rank">
+                Priority rank
+              </th>
+              <th data-field="Readiness">
+                Readiness
+              </th>
+              <th data-field="Opportunity">
+                Opportunity
+              </th>
+              <th data-field="Evidence completeness">
+                Evidence completeness
+              </th>
+              <th data-field="Assay support">
+                Assay support
+              </th>
+              <th data-field="Assay gap">
+                Assay gap
+              </th>
+              <th data-field="Misfolding-feature burden">
+                Misfolding-feature burden
+              </th>
+              <th data-field="Expert consensus action">
+                Expert consensus action
+              </th>
+              <th data-field="Atlas-expert match">
+                Atlas-expert match
+              </th>
+            </tr>
+          </thead>
+
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section
+      id="gene-card-section"
+      class="gene-card-section"
+      aria-live="polite"
+    >
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Protein-level view</p>
+          <h2>Gene card</h2>
+        </div>
+      </div>
+
+      <div id="geneCard" class="gene-card empty-card">
+        <p>
+          Open a gene from the Atlas table to view its summary,
+          evidence profile, action context, and external resource links.
+        </p>
+      </div>
+    </section>
+
+
+    <section
+      id="compare"
+      class="comparison-section"
+      aria-labelledby="comparison-heading"
+    >
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Comparative view</p>
+
+          <h2 id="comparison-heading">
+            Compare proteins
+          </h2>
+        </div>
+      </div>
+
+      <p class="section-intro">
+        Select two or three proteins to compare their Atlas states,
+        recommended actions, evidence architecture, uncertainty,
+        misfolding-feature annotations, and expert consensus.
+      </p>
+
+      <div class="comparison-controls">
+        <label>
+          Protein 1
+
+          <select id="compareProtein1">
+            <option value="">Select first protein</option>
+          </select>
+        </label>
+
+        <label>
+          Protein 2
+
+          <select id="compareProtein2">
+            <option value="">Select second protein</option>
+          </select>
+        </label>
+
+        <label>
+          Protein 3, optional
+
+          <select id="compareProtein3">
+            <option value="">Select optional third protein</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="comparison-actions">
+        <button
+          id="runComparisonBtn"
+          class="download-filtered-button"
+          type="button"
+        >
+          Compare selected proteins
+        </button>
+
+        <button
+          id="resetComparisonBtn"
+          class="reset-button"
+          type="button"
+        >
+          Reset comparison
+        </button>
+
+        <button
+          id="downloadComparisonBtn"
+          class="secondary-button"
+          type="button"
+          disabled
+        >
+          Download comparison CSV
+        </button>
+
+        <button
+          id="copyComparisonLinkBtn"
+          class="secondary-button"
+          type="button"
+          disabled
+        >
+          Copy comparison link
+        </button>
+
+        <label class="comparison-difference-toggle">
+          <input
+            id="showOnlyDifferences"
+            type="checkbox"
+          />
+
+          Show only differing fields
+        </label>
+      </div>
+
+      <p
+        id="comparisonStatus"
+        class="comparison-status"
+        role="status"
+        aria-live="polite"
+      >
+        Select at least two different proteins.
+      </p>
+
+      <div
+        id="comparisonSelectedProteins"
+        class="comparison-selected-proteins"
+        aria-label="Selected comparison proteins"
+      ></div>
+
+      <div
+        id="comparisonSummary"
+        class="comparison-summary"
+        aria-live="polite"
+      ></div>
+
+      <div
+        id="comparisonResults"
+        class="comparison-results empty-comparison"
+      >
+        <p>
+          The comparison matrix and evidence profiles will appear here.
+        </p>
+      </div>
+    </section>
+
+
+    <section id="release-information" class="release-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Release and provenance</p>
+          <h2>Resource record</h2>
+        </div>
+      </div>
+
+      <div id="releaseMetadata" class="metadata-grid"></div>
+
+      <div class="citation-box">
+        <div>
+          <h3>Suggested citation</h3>
+          <p id="citationText">
+            Loading citation information...
+          </p>
+        </div>
+
+        <button
+          id="copyCitationBtn"
+          class="secondary-button"
+          type="button"
+        >
+          Copy citation
+        </button>
+      </div>
+    </section>
+
+    <section id="downloads" class="downloads-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Download Atlas v1</p>
+          <h2>Release files</h2>
+        </div>
+      </div>
+
+      <p>
+        NeuroMisfoldome Atlas v1 is provided as a versioned downloadable
+        resource, with this browser serving as the companion interface for
+        interactive exploration. Available files can be downloaded directly
+        below; the formal archived package and permanent accession will be
+        linked when the release record is finalized.
+      </p>
+
+      <div class="download-grid">
+        <a
+          href="#"
+          class="download-card disabled-link"
+          aria-disabled="true"
+        >
+          <strong>
+            Download full NeuroMisfoldome Atlas v1 package
+          </strong>
+
+          <span>
+            Available after formal package assembly and archive deposition
+          </span>
+        </a>
+
+        <a
+          href="data/neuromisfoldome_atlas_release_table_v1.csv"
+          class="download-card"
+        >
+          <strong>Download release table</strong>
+          <span>Formal Atlas v1 release table</span>
+        </a>
+
+        <a
+          href="data/neuromisfoldome_atlas_browser_table_v1.csv"
+          class="download-card"
+        >
+          <strong>Download browser table</strong>
+          <span>Complete browser-facing table with 25 fields</span>
+        </a>
+
+        <a
+          href="data/phase11_misfolding_annotation_table_v2_refined.csv"
+          class="download-card"
+        >
+          <strong>
+            Download refined misfolding-feature annotation table
+          </strong>
+
+          <span>Phase 11 refined annotation layer</span>
+        </a>
+
+        <a
+          href="data/figureS10B_structured_atlas_vs_expert_master_table_v1.csv"
+          class="download-card"
+        >
+          <strong>Download expert adjudication benchmark</strong>
+
+          <span>
+            Structured Atlas-versus-expert comparison
+          </span>
+        </a>
+
+        <a
+          href="data/data_dictionary.csv"
+          class="download-card"
+        >
+          <strong>Download data dictionary</strong>
+
+          <span>
+            Definitions and source provenance for browser fields
+          </span>
+        </a>
+
+        <a
+          href="#"
+          class="download-card disabled-link"
+          aria-disabled="true"
+        >
+          <strong>Download figure source data</strong>
+          <span>Available after Level 1 package assembly</span>
+        </a>
+
+        <a
+          href="#"
+          class="download-card disabled-link"
+          aria-disabled="true"
+        >
+          <strong>Download analysis code</strong>
+          <span>Available after Level 1 package assembly</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="documentation" class="documentation-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Documentation</p>
+          <h2>Using the browser</h2>
+        </div>
+      </div>
+
+      <div class="doc-grid">
+        <div class="doc-card">
+          <h3>Search and filter</h3>
+
+          <p>
+            Locate genes or proteins and subset the release by disease
+            class, Atlas state, recommended action, or cohort status.
+          </p>
+        </div>
+
+        <div class="doc-card">
+          <h3>Inspect evidence architecture</h3>
+
+          <p>
+            Open a gene card to review its state, action, priority,
+            evidence profile, uncertainty category, expert consensus,
+            and misfolding-feature annotations.
+          </p>
+        </div>
+
+        <div class="doc-card">
+          <h3>Compare and share</h3>
+
+          <p>
+            Compare two or three proteins side by side, download the
+            complete comparison data, or copy a URL that reopens the
+            selected protein or comparison.
+          </p>
+        </div>
+
+        <div class="doc-card">
+          <h3>Download reproducible data</h3>
+
+          <p>
+            Download the full browser table or export all 25 fields for
+            the currently filtered set of proteins.
+          </p>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>Interpretation note.</strong>
+        The Atlas prioritizes evidence architecture and experimental
+        actionability. It is not a pathogenicity classifier, diagnostic
+        tool, or substitute for clinical variant interpretation.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      NeuroMisfoldome Atlas Browser v1. Static companion interface to the
+      versioned NeuroMisfoldome Atlas v1 release.
+    </p>
+  </footer>
+
+  <!-- Version-pinned local dependencies.
+       Integrity details are recorded in the vendor manifest. -->
+  <script src="assets/vendor/jquery-3.7.1.min.js"></script>
+
+  <script
+    src="assets/vendor/datatables-1.13.8.min.js"
+  ></script>
+
+  <script
+    src="assets/vendor/papaparse-5.4.1.min.js"
+  ></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
