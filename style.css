@@ -1673,3 +1673,166 @@ th[title] {
     text-decoration: none;
   }
 }
+
+/* ============================================================
+   Step 3H.2 publication-tier interface polish START
+   ============================================================ */
+
+/* Refined design tokens */
+:root {
+  --muted: #526176;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(23, 32, 51, 0.065);
+}
+
+/* More compact, editorial hero */
+.site-header {
+  padding: 44px 28px;
+}
+
+h1 {
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+
+.subtitle {
+  max-width: 860px;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.58;
+}
+
+.version-card {
+  min-width: 205px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.version-card strong {
+  font-size: 26px;
+  letter-spacing: -0.025em;
+}
+
+.version-label {
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Slightly tighter overview presentation */
+.intro-section {
+  padding: 26px;
+}
+
+/* Clear primary, secondary, and tertiary action hierarchy */
+.quick-actions .action-button {
+  border-radius: 10px;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.quick-actions .action-button:hover {
+  transform: translateY(-1px);
+}
+
+.quick-actions .action-button.primary {
+  box-shadow:
+    0 4px 12px rgba(36, 65, 93, 0.18);
+}
+
+.quick-actions .action-button.primary:hover {
+  box-shadow:
+    0 6px 16px rgba(36, 65, 93, 0.20);
+}
+
+.quick-actions .action-button.comparison-action {
+  background: var(--accent-soft);
+  border-color: #c9d7e4;
+  color: var(--ink);
+}
+
+.quick-actions .action-button.comparison-action:hover {
+  background: #dfeaf3;
+  border-color: var(--accent-2);
+}
+
+.quick-actions .action-button:nth-child(n + 3) {
+  background: #ffffff;
+  border-color: #dfe6ee;
+  color: #2a384c;
+  font-weight: 700;
+}
+
+.quick-actions .action-button:nth-child(n + 3):hover {
+  background: #f5f8fb;
+  border-color: #cbd8e5;
+}
+
+/* Consistent medium-component radii */
+.overview-card,
+.guide-card,
+.gene-card,
+.download-card,
+.doc-card,
+.filter-panel,
+.notice-box,
+.citation-box,
+.context-item {
+  border-radius: 14px;
+}
+
+/* Slightly more deliberate card spacing */
+.guide-card {
+  padding: 20px;
+}
+
+.stat-card {
+  padding: 20px;
+}
+
+/* Improved readability for secondary text */
+.intro-text p,
+.section-intro,
+.guide-card p,
+.table-help,
+.protein-name,
+.download-card span,
+.doc-card p,
+.site-footer {
+  color: var(--muted);
+}
+
+/* Preserve restrained state colours */
+.guide-kicker {
+  letter-spacing: 0.055em;
+}
+
+/* Compact mobile hero while preserving readability */
+@media (max-width: 680px) {
+  .site-header {
+    padding: 32px 20px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 10vw, 42px);
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .version-card {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ============================================================
+   Step 3H.2 publication-tier interface polish END
+   ============================================================ */
