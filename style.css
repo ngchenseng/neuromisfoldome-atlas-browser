@@ -1889,3 +1889,10 @@ h1 {
 @media(max-width:900px){.neural-context-grid{grid-template-columns:1fr}.disease-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.neural-context-section{padding:16px}.neural-context-header,.disease-context-heading{flex-direction:column}.neural-overlay-badge,.disease-detection-badge,.disease-direction-badge{align-self:flex-start}.disease-summary-meta{display:none}.disease-metric-grid{grid-template-columns:1fr}.disease-context-details summary{padding:13px}}
 /* Step 3H.4B compact expression UI END */
+
+/* Step 3H.4D publication polish START */
+.neural-context-scale{display:block;margin:-7px 0 12px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.02em}
+.disease-sign-convention{margin:0 0 12px;padding:8px 10px;border-left:2px solid #cbd8e4;background:#f5f8fa;color:#526176;font-size:10px;line-height:1.5}
+.disease-context-table th{vertical-align:bottom}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}}
+/* Step 3H.4D publication polish END */

@@ -1227,7 +1227,7 @@ function expressionContextHTML(row) {
   const context=expressionByGene.get(gene);
   if(!context){return "";}
   const retention=Number(context.allen_dominant_class_retention_n_of_4);
-  const retentionText=Number.isFinite(retention)?`${Math.round(retention)}/4 donor omissions`:"Not available";
+  const retentionText=Number.isFinite(retention)?`${Math.round(retention)}/4 leave-one-donor-out analyses`:"Not available";
   return `
     <section class="neural-context-section" aria-label="Human neural expression context">
       <div class="neural-context-header">
@@ -1237,13 +1237,13 @@ function expressionContextHTML(row) {
         </div>
         <span class="neural-overlay-badge">Independent of Atlas routing</span>
       </div>
-      <p class="neural-context-intro">Transcript-level expression provides anatomical and cellular context and does not contribute to Atlas state, recommended action, readiness, opportunity, or priority.</p>
+      <p class="neural-context-intro">Human transcriptomic measurements provide anatomical and cellular context and were not used to derive Atlas state, recommended action, readiness, opportunity, or priority.</p>
       <div class="neural-context-grid">
         <article class="neural-context-card">
           <span class="neural-context-source">GTEx v10</span>
           <h4>Regional context</h4>
           <div class="neural-context-metric">
-            <span>Highest neural region</span>
+            <span>Highest-expression neural region</span>
             <strong>${escapeHTML(expressionValue(context,"gtex_highest_neural_region"))}</strong>
           </div>
           <div class="neural-context-metric">
@@ -1256,10 +1256,10 @@ function expressionContextHTML(row) {
           </div>
         </article>
         <article class="neural-context-card">
-          <span class="neural-context-source">Allen human whole brain</span>
+          <span class="neural-context-source">Allen Human Whole-Brain</span>
           <h4>Cell-class context</h4>
           <div class="neural-context-metric">
-            <span>Highest cell class</span>
+            <span>Highest-expression cell class</span>
             <strong>${escapeHTML(expressionValue(context,"allen_highest_cell_class"))}</strong>
           </div>
           <div class="neural-context-metric">
@@ -1271,22 +1271,23 @@ function expressionContextHTML(row) {
             <strong>${expressionNumber(context,"allen_effective_breadth",2)} / 11</strong>
           </div>
           <div class="neural-context-metric">
-            <span>Dominant-class stability</span>
+            <span>Dominant-class donor stability</span>
             <strong>${escapeHTML(retentionText)}</strong>
           </div>
         </article>
         <article class="neural-context-card neural-context-integrated">
           <span class="neural-context-source">Integrated context</span>
-          <h4>Neural-context specificity</h4>
+          <h4>Integrated neural-context specificity</h4>
           <div class="neural-context-score">${expressionNumber(context,"integrated_neural_context_specificity",3)}</div>
+          <span class="neural-context-scale">0–1 percentile-rank score</span>
           <div class="neural-context-metric neural-context-profile">
-            <span>Context-opportunity profile</span>
+            <span>Neural-context and opportunity profile</span>
             <strong>${escapeHTML(sentenceCase(expressionValue(context,"context_opportunity_profile")))}</strong>
           </div>
-          <p>Equal-weighted integration of regional and cell-class τ-specificity percentile ranks.</p>
+          <p>Equal-weighted mean of within-cohort percentile ranks derived from regional and cell-class τ specificity.</p>
         </article>
       </div>
-      <p class="neural-context-footnote">GTEx values summarize 13 neural regions and Allen values summarize 11 donor-balanced major cell classes. These measurements provide biological context and do not establish pathogenicity, causality, or selective vulnerability.</p>
+      <p class="neural-context-footnote">GTEx values summarize 13 neural regions, whereas Allen values summarize 11 donor-balanced major cell classes across four donors. These baseline transcriptomic measurements provide biological context and do not establish pathogenicity, causality, or selective vulnerability.</p>
     </section>
   `;
 }
@@ -1294,6 +1295,11 @@ function singleDiseaseContrastHTML(rows) {
   const r=rows[0];
   const facet=expressionValue(r,"disease_facet");
   const q=expressionProbability(r,"gene_q_global_family");
+  const qLabel=facet.startsWith("ALS")
+    ?"FDR q, 17-gene family"
+    :facet.startsWith("Alzheimer")
+      ?"FDR q, 5-gene family"
+      :"FDR q";
   const detection=expressionValue(r,"detection_status","");
   const detectionHTML=detection&&detection!=="well detected"&&detection!=="included in well-detected sensitivity"&&detection!=="not flagged"?`<span class="disease-detection-badge">${escapeHTML(sentenceCase(detection))}</span>`:"";
   const aggregateSupported=String(r.aggregate_shift_supported).toLowerCase()==="true";
@@ -1308,10 +1314,11 @@ function singleDiseaseContrastHTML(rows) {
         ${detectionHTML}
       </div>
       <p class="disease-reference">${escapeHTML(expressionValue(r,"reference_context"))}</p>
+      <p class="disease-sign-convention">Δ = vulnerable population − comparator population; positive values indicate higher expression in the vulnerable population.</p>
       <div class="disease-metric-grid">
-        <div><span>Gene-level Δ</span><strong>${signedExpressionNumber(r,"gene_mean_delta_log2_cpm",3)}</strong></div>
+        <div><span>Mean paired Δ</span><strong>${signedExpressionNumber(r,"gene_mean_delta_log2_cpm",3)}</strong></div>
         <div><span>95% CI</span><strong>${escapeHTML(expressionCI(r))}</strong></div>
-        <div><span>FDR q</span><strong>${escapeHTML(q)}</strong></div>
+        <div><span>${escapeHTML(qLabel)}</span><strong>${escapeHTML(q)}</strong></div>
         <div><span>Direction</span><strong>${escapeHTML(sentenceCase(expressionValue(r,"gene_direction")))}</strong></div>
       </div>
       <p class="disease-aggregate-note">${escapeHTML(aggregateNote)}</p>
@@ -1341,9 +1348,10 @@ function parkinsonianDiseaseHTML(rows) {
         ${changes?'<span class="disease-direction-badge">Direction changes across comparators</span>':""}
       </div>
       <p class="disease-reference">${escapeHTML(expressionValue(primary,"reference_context"))}</p>
+      <p class="disease-sign-convention">Δ = vulnerable population − comparator population; positive values indicate higher expression in the vulnerable population.</p>
       <div class="disease-table-wrap">
         <table class="disease-context-table">
-          <thead><tr><th>Comparator</th><th>Gene Δ</th><th>95% CI</th><th>Global q</th></tr></thead>
+          <thead><tr><th>Comparator</th><th>Mean paired Δ</th><th>95% CI</th><th>Global FDR q (21 tests)</th></tr></thead>
           <tbody>${tableRows}</tbody>
         </table>
       </div>
@@ -1362,13 +1370,13 @@ function diseaseContextHTML(row) {
     <details class="disease-context-details">
       <summary>
         <span>
-          <span class="disease-summary-kicker">Reference-donor overlay</span>
+          <span class="disease-summary-kicker">Reference-donor expression overlay</span>
           <strong>Disease-relevant neuronal context</strong>
         </span>
         <span class="disease-summary-meta">${escapeHTML(contextLabel)}</span>
       </summary>
       ${content}
-      <p class="disease-context-caution">These baseline transcript differences are comparator-dependent contextual measurements and do not establish pathogenicity, causality, or selective vulnerability.</p>
+      <p class="disease-context-caution">These baseline transcriptomic contrasts are comparator-dependent contextual measurements and do not establish pathogenicity, causality, or selective vulnerability.</p>
     </details>
   `;
 }
@@ -3667,16 +3675,36 @@ async function initializeBrowser() {
     const [
       rows,
       dictionaryRows,
-      metadata,
-      expressionRows,
-      diseaseRows
+      metadata
     ] = await Promise.all([
       parseCSV(DATA_PATH),
       parseCSV(DICTIONARY_PATH),
-      loadJSON(METADATA_PATH),
+      loadJSON(METADATA_PATH)
+    ]);
+    const overlayResults = await Promise.allSettled([
       parseCSV(EXPRESSION_CONTEXT_PATH),
       parseCSV(DISEASE_CONTEXT_PATH)
     ]);
+    const expressionRows =
+      overlayResults[0].status === "fulfilled"
+        ? overlayResults[0].value
+        : [];
+    const diseaseRows =
+      overlayResults[1].status === "fulfilled"
+        ? overlayResults[1].value
+        : [];
+    if (overlayResults[0].status !== "fulfilled") {
+      console.warn(
+        "Human neural-expression context could not be loaded. The core Atlas browser remains available.",
+        overlayResults[0].reason
+      );
+    }
+    if (overlayResults[1].status !== "fulfilled") {
+      console.warn(
+        "Disease-relevant neuronal context could not be loaded. The core Atlas browser remains available.",
+        overlayResults[1].reason
+      );
+    }
 
     atlasRows =
       rows.filter(
@@ -3727,15 +3755,17 @@ async function initializeBrowser() {
       expressionByGene.size !== 34
       || missingExpressionGenes.length !== 0
     ) {
-      throw new Error(
-        "Neural-expression context does not match the complete 34-protein Atlas roster."
+      console.warn(
+        "Human neural-expression context is unavailable or incomplete. The core Atlas browser remains operational."
       );
+      expressionByGene = new Map();
     }
 
     if (diseaseRows.length !== 43) {
-      throw new Error(
-        "Disease-relevant neuronal context does not contain the expected 43 contrast rows."
+      console.warn(
+        "Disease-relevant neuronal context is unavailable or incomplete. The core Atlas browser remains operational."
       );
+      diseaseContextByGene = new Map();
     }
 
     dictionaryMap =

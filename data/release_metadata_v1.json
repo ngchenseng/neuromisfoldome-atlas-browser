@@ -1,13 +1,15 @@
 {
   "resource_name": "NeuroMisfoldome Atlas Browser v1",
   "atlas_release": "NeuroMisfoldome Atlas v1",
-  "browser_version": "1.0.0",
-  "release_status": "Version 1.0.0",
+  "browser_version": "1.1.0",
+  "release_status": "Atlas v1.0",
   "release_date": "2026-07-11",
   "archive_doi": "Pending archival deposition",
   "repository_url": "https://github.com/ngchenseng/neuromisfoldome-atlas-browser",
   "license": "To be confirmed before archival release",
-  "last_updated": "2026-07-11",
+  "last_updated": "2026-08-09",
   "suggested_citation": "NeuroMisfoldome Atlas Browser v1.0.0 (2026). Public browser: https://ngchenseng.github.io/neuromisfoldome-atlas-browser/ Source repository: https://github.com/ngchenseng/neuromisfoldome-atlas-browser. Formal archived dataset DOI and manuscript citation will be added following archival deposition and publication.",
-  "browser_url": "https://ngchenseng.github.io/neuromisfoldome-atlas-browser/"
+  "browser_url": "https://ngchenseng.github.io/neuromisfoldome-atlas-browser/",
+  "atlas_release_version": "1.0",
+  "browser_update_note": "Browser interface v1.1.0 adds independent human neural-expression context while preserving the Atlas v1.0 scientific release and underlying state, action, priority, readiness and opportunity assignments."
 }

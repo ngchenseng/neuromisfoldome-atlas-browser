@@ -1,6 +1,6 @@
 # Changelog
 
-## Expression-context browser update - 2026-08-09
+## Browser interface v1.1.0 - 2026-08-09
 
 ### Added
 - Compact GTEx v10 regional-expression context in protein Gene Cards
