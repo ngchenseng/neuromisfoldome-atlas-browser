@@ -1,0 +1,282 @@
+{
+  "resource": "NeuroMisfoldome Atlas human neural-expression overlay",
+  "version": "1",
+  "generated_at": "2026-08-09T06:02:37.967050",
+  "core_atlas_table": {
+    "rows": 34,
+    "fields": 25,
+    "modified": false,
+    "sha256": "e57812fa6693d46049379db6d4686e08282f988e1ece11259bcaeab9eb8f6b7d"
+  },
+  "scientific_scope": {
+    "expression_used_for_atlas_derivation": false,
+    "statement": "Expression-derived variables are independent biological overlays and do not contribute to Atlas state, recommended action, readiness, opportunity or priority."
+  },
+  "figure9_panels": {
+    "9a": "GTEx v10 regional expression",
+    "9b": "Allen Human Whole-Brain donor-balanced cell-class expression",
+    "9c": "Integrated neural-context specificity versus frozen Atlas opportunity",
+    "9d": "ALS / motor-neuron vulnerable-population context",
+    "9e": "Parkinsonian comparator-dependent neuronal context",
+    "9f": "Alzheimer-related neuronal context"
+  },
+  "derived_tables": {
+    "neural_expression_context_v1.csv": {
+      "rows": 34,
+      "columns": 25,
+      "sha256": "cfb16948ee815cfc77c1ec9fa06886c9a1cf5835d1f36c7f641cbd2212d4c3ea"
+    },
+    "disease_neuronal_context_v1.csv": {
+      "rows": 43,
+      "columns": 26,
+      "sha256": "1cff714768fa1d3f91240c48d02fd3d67e03137356fb93446d338b853a001146"
+    }
+  },
+  "source_files": [
+    {
+      "panel": "9a",
+      "canonical_filename": "figure9A_gtex_regional_expression_source_data_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/gtex_v10/source_data/figure9A_gtex_regional_expression_source_data_v1.csv",
+      "sha256": "6c7d8a87b81a6300146e22e65a63510be48bca1f12074290f54d0a8dae94d410",
+      "size_bytes": 86275
+    },
+    {
+      "panel": "9a",
+      "canonical_filename": "figure9A_median_tpm_matrix_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/gtex_v10/source_data/figure9A_median_tpm_matrix_v1.csv",
+      "sha256": "a85e34444ca58759646d59d24b699832670e69a36f9d884db760962c7cee46f2",
+      "size_bytes": 4031
+    },
+    {
+      "panel": "9a",
+      "canonical_filename": "figure9A_regional_pattern_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/gtex_v10/source_data/figure9A_regional_pattern_summary_v1.csv",
+      "sha256": "91a8a170572e1ed7818891590ffa4b3bdc702e5ee9de80d64d0f78b759f97e02",
+      "size_bytes": 11367
+    },
+    {
+      "panel": "9b",
+      "canonical_filename": "phase12D7_donor_to_consensus_similarity_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/cell_type_expression/audit/phase12D7_donor_to_consensus_similarity_v1.csv",
+      "sha256": "563da7ac4e8303ed867c0431096058c33fcedd7033b9bd8838ef98d3af6b4d70",
+      "size_bytes": 607
+    },
+    {
+      "panel": "9b",
+      "canonical_filename": "phase12D7_gene_cell_class_pattern_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/cell_type_expression/processed/phase12D7_gene_cell_class_pattern_summary_v1.csv",
+      "sha256": "38dfd8840ad6e1f7b3758d38233dce05613c5d4644a7cb7db4ea443c238c3374",
+      "size_bytes": 12585
+    },
+    {
+      "panel": "9b",
+      "canonical_filename": "phase12D7_gene_donor_stability_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/cell_type_expression/processed/phase12D7_gene_donor_stability_summary_v1.csv",
+      "sha256": "2c00951c76bcda7bba25c90e99db555637c7a6873f9c870bd5f3cec11c452a3b",
+      "size_bytes": 6928
+    },
+    {
+      "panel": "9b",
+      "canonical_filename": "phase12D7_leave_one_donor_out_overall_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/cell_type_expression/audit/phase12D7_leave_one_donor_out_overall_v1.csv",
+      "sha256": "3902887cd5b256ee4a6a09f2c3e84afcec0a5390c66f5161de8714d14b23ec8c",
+      "size_bytes": 684
+    },
+    {
+      "panel": "9b",
+      "canonical_filename": "phase12D7_major_cell_class_donor_stability_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/cell_type_expression/processed/phase12D7_major_cell_class_donor_stability_summary_v1.csv",
+      "sha256": "167e28302d9666848d0a9361d92cf4315d53bac0a4b5e3b947a740696cb67339",
+      "size_bytes": 1793
+    },
+    {
+      "panel": "9b",
+      "canonical_filename": "phase12D7_major_cell_class_pattern_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/cell_type_expression/processed/phase12D7_major_cell_class_pattern_summary_v1.csv",
+      "sha256": "b0bd21d607200151945c91f1975720c59c81dab2bc06ee9123ede25dd86762d6",
+      "size_bytes": 2004
+    },
+    {
+      "panel": "9b",
+      "canonical_filename": "phase12D7_top_genes_by_major_cell_class_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/cell_type_expression/processed/phase12D7_top_genes_by_major_cell_class_v1.csv",
+      "sha256": "fe1bc567d1d0d93801ce12da74894d2621e2fc643ee9b5f82d97b7df7a54c183",
+      "size_bytes": 6519
+    },
+    {
+      "panel": "9c",
+      "canonical_filename": "phase12E2_integrated_neural_context_and_atlas_opportunity_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/integrated_expression_context/processed/phase12E2_integrated_neural_context_and_atlas_opportunity_v1.csv",
+      "sha256": "63a474b3e65648f94d47761ffc3b6117c0de928fcb372f662b10b4beb7d83773",
+      "size_bytes": 25126
+    },
+    {
+      "panel": "9d",
+      "canonical_filename": "phase12G1D_als_gene_level_statistics_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G1D_als_gene_level_statistics_v1.csv",
+      "sha256": "4668403a964057e4dd94c900d9a74289e3e7034b03b8d75518c7d81fd5ec2137",
+      "size_bytes": 7269
+    },
+    {
+      "panel": "9d",
+      "canonical_filename": "phase12G1D_als_gene_set_donor_scores_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/processed/phase12G1D_als_gene_set_donor_scores_v1.csv",
+      "sha256": "7fa5286082e71a85e230018a2fbd0a73d52ab7c448ab60d942c51add3d0701e2",
+      "size_bytes": 1765
+    },
+    {
+      "panel": "9d",
+      "canonical_filename": "phase12G1D_als_primary_test_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G1D_als_primary_test_summary_v1.csv",
+      "sha256": "efa67af47579a397d3e79cf160def99594c98708141698c5833883fa67d871ed",
+      "size_bytes": 1568
+    },
+    {
+      "panel": "9d",
+      "canonical_filename": "phase12G1E_als_cell_threshold_sensitivity_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G1E_als_cell_threshold_sensitivity_v1.csv",
+      "sha256": "08e205a0628e97f56b94d4295b0a3006d94a108d8c88b33b0daeb7457015a0e6",
+      "size_bytes": 609
+    },
+    {
+      "panel": "9d",
+      "canonical_filename": "phase12G1E_als_facet_decision_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/metadata/phase12G1E_als_facet_decision_v1.csv",
+      "sha256": "8ee81099dc4a89bf98525c846327133ef2263488ba67b2226a84ee7b2a34fa16",
+      "size_bytes": 732
+    },
+    {
+      "panel": "9d",
+      "canonical_filename": "phase12G1E_als_leave_one_donor_out_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G1E_als_leave_one_donor_out_v1.csv",
+      "sha256": "b1243be36b9e9303a93e4d7f8154b9dfaffcfba37dc611ddd47e007e70995924",
+      "size_bytes": 2515
+    },
+    {
+      "panel": "9d",
+      "canonical_filename": "phase12G1E_als_leave_one_gene_out_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G1E_als_leave_one_gene_out_v1.csv",
+      "sha256": "e1bf94c7de7b9f37dc976bc4bf3da969c1c0c45df06f455d9b82e17981ce809d",
+      "size_bytes": 3557
+    },
+    {
+      "panel": "9d",
+      "canonical_filename": "phase12G1E_als_robustness_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G1E_als_robustness_summary_v1.csv",
+      "sha256": "9072211cc65128bf5b821beb7ca3dffa2155bc24b5183a67b7191f7cdd6c5d95",
+      "size_bytes": 1086
+    },
+    {
+      "panel": "9d",
+      "canonical_filename": "phase12G1E_als_well_detected_gene_sensitivity_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G1E_als_well_detected_gene_sensitivity_v1.csv",
+      "sha256": "6b95c25af34b80355edb8688aca253769280a60e942494fd4c93390b70d64e06",
+      "size_bytes": 436
+    },
+    {
+      "panel": "9e",
+      "canonical_filename": "figure9D_pd_results_writing_csv_manifest_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/metadata/figure9D_pd_results_writing_csv_manifest_v1.csv",
+      "sha256": "804d50da0dc909a516ba9a80a80ca77d81e07f8555d7a81e25091c4ec02a7f68",
+      "size_bytes": 2717
+    },
+    {
+      "panel": "9e",
+      "canonical_filename": "phase12G2E_B_pd_comparator_direction_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G2E_B_pd_comparator_direction_summary_v1.csv",
+      "sha256": "e5b01f77f4a879b03b749cd2a79920d4962069cf24df11e643e612708d36a266",
+      "size_bytes": 1204
+    },
+    {
+      "panel": "9e",
+      "canonical_filename": "phase12G2E_B_pd_contrast_statistical_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G2E_B_pd_contrast_statistical_summary_v1.csv",
+      "sha256": "8a36c62059f9ac7f7de58248cc7e5c17c437e721e79e6d7bb32b34d566ca589d",
+      "size_bytes": 1934
+    },
+    {
+      "panel": "9e",
+      "canonical_filename": "phase12G2E_B_pd_donor_gene_set_scores_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/processed/phase12G2E_B_pd_donor_gene_set_scores_v1.csv",
+      "sha256": "299614335bc064819e48e39615c33148fbab20f229e310222414812aefbb77c0",
+      "size_bytes": 2766
+    },
+    {
+      "panel": "9e",
+      "canonical_filename": "phase12G2E_B_pd_gene_level_statistics_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G2E_B_pd_gene_level_statistics_v1.csv",
+      "sha256": "bc18908ab694867d40fe40299521d404007b4413a16ae393b5101ff3347e9ad6",
+      "size_bytes": 7149
+    },
+    {
+      "panel": "9e",
+      "canonical_filename": "phase12G2E_B_pd_primary_leave_one_donor_out_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G2E_B_pd_primary_leave_one_donor_out_v1.csv",
+      "sha256": "3793113ee9603f8c5c0a216adabf166bd094cc652537fcb3a75ae82208ef3b08",
+      "size_bytes": 1270
+    },
+    {
+      "panel": "9e",
+      "canonical_filename": "phase12G2E_B_pd_primary_leave_one_gene_out_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G2E_B_pd_primary_leave_one_gene_out_v1.csv",
+      "sha256": "bafbf429b75fbc76ee7d10b82a1852d80be80b9180d34a1f1364a62f971b4fbe",
+      "size_bytes": 1475
+    },
+    {
+      "panel": "9e",
+      "canonical_filename": "phase12G2E_B_pd_robustness_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G2E_B_pd_robustness_summary_v1.csv",
+      "sha256": "83fd8600337439518fcb84d4870a5f3c1b934c74436abbd2767ff430d4a2a508",
+      "size_bytes": 917
+    },
+    {
+      "panel": "9e",
+      "canonical_filename": "phase12G2E_C_pd_facet_decision_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/metadata/phase12G2E_C_pd_facet_decision_v1.csv",
+      "sha256": "c0185ccf86625da453fa6219414bcb62ad11440004da71f5ff96be8d4faabef9",
+      "size_bytes": 1839
+    },
+    {
+      "panel": "9f",
+      "canonical_filename": "phase12G3E_ad_donor_gene_set_scores_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/processed/phase12G3E_ad_donor_gene_set_scores_v1.csv",
+      "sha256": "2a3905734b6220ff268b55ee51db8b437ff84587f42355471b7f968ff53c9d49",
+      "size_bytes": 1735
+    },
+    {
+      "panel": "9f",
+      "canonical_filename": "phase12G3E_ad_gene_level_statistics_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G3E_ad_gene_level_statistics_v1.csv",
+      "sha256": "e16e07d5bcc083f54e7c12046bf6c27f3faa12747fc4a58e0ab5b44d84648ea8",
+      "size_bytes": 2651
+    },
+    {
+      "panel": "9f",
+      "canonical_filename": "phase12G3E_ad_primary_test_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G3E_ad_primary_test_summary_v1.csv",
+      "sha256": "679208bfd383631400cc66303ad6c53d023f54ed20c0f02aeb9d6fc4739f7629",
+      "size_bytes": 1197
+    },
+    {
+      "panel": "9f",
+      "canonical_filename": "phase12G3E_ad_robustness_summary_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G3E_ad_robustness_summary_v1.csv",
+      "sha256": "ab83ecce4ee408d9ba1b375005a1477baadb8a639fb90130d609795e5da45896",
+      "size_bytes": 991
+    },
+    {
+      "panel": "9f",
+      "canonical_filename": "phase12G3E_ad_well_detected_gene_rule_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/audit/phase12G3E_ad_well_detected_gene_rule_v1.csv",
+      "sha256": "24434b36edfe6bb130d5bb585058c400b510b4215f99431594f86840708dcb2b",
+      "size_bytes": 610
+    },
+    {
+      "panel": "9f",
+      "canonical_filename": "phase12G3F_ad_facet_decision_v1.csv",
+      "source_path": "/content/drive/MyDrive/neuromisfoldome_atlas/working/phase12_expression_overlay_v1/disease_specific_validation/metadata/phase12G3F_ad_facet_decision_v1.csv",
+      "sha256": "9dad5b9807d130ab50518ab77972b698a92b5935229813d27ca4763f5e5d1a8c",
+      "size_bytes": 2619
+    }
+  ]
+}

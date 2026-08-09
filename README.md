@@ -73,3 +73,8 @@ Provisional browser citation:
 A formal reuse license has not yet been assigned. The source code,
 datasets, and documentation should not be assumed to have an open
 license until a final license declaration is added.
+
+<!-- Step 3H.4B expression overlay -->
+## Human neural-expression context
+Gene Cards include an independent human neural-expression overlay derived from GTEx v10 regional profiles, donor-balanced Allen Human Whole-Brain cell-class profiles, integrated neural-context specificity, and prespecified disease-relevant neuronal contrasts. Expression variables do not contribute to Atlas state, recommended action, readiness, opportunity, or priority. Disease-specific contrasts are presented as contextual baseline transcript measurements and do not establish pathogenicity, causality, or selective vulnerability.
+

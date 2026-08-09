@@ -1,5 +1,20 @@
 # Changelog
 
+## Expression-context browser update - 2026-08-09
+
+### Added
+- Compact GTEx v10 regional-expression context in protein Gene Cards
+- Donor-balanced Allen human whole-brain cell-class context and dominant-class stability
+- Integrated neural-context specificity and context-opportunity profile
+- Collapsible disease-relevant neuronal context for ALS, Parkinsonian and Alzheimer-related proteins
+- Downloadable Figure 9 expression source-data archive with provenance
+
+### Preserved
+- 34-protein, 25-field core Atlas browser table
+- Atlas states, recommended actions, priority, readiness and opportunity
+- Existing search, filtering and protein-comparison behavior
+
+
 All notable changes to the NeuroMisfoldome Atlas Browser are recorded
 in this file.
 

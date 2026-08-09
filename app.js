@@ -7,12 +7,20 @@ const DICTIONARY_PATH =
 const METADATA_PATH =
   "data/release_metadata_v1.json";
 
+const EXPRESSION_CONTEXT_PATH =
+  "data/expression/neural_expression_context_v1.csv";
+
+const DISEASE_CONTEXT_PATH =
+  "data/expression/disease_neuronal_context_v1.csv";
+
 let atlasRows = [];
 let atlasTable = null;
 let atlasByGene = new Map();
 let dictionaryMap = new Map();
 let allBrowserColumns = [];
 let releaseMetadata = {};
+let expressionByGene = new Map();
+let diseaseContextByGene = new Map();
 
 let suppressFilterURLUpdate = false;
 
@@ -1168,6 +1176,204 @@ async function copyGeneLink(gene) {
   }
 }
 
+/* Step 3H.4B expression UI functions START */
+function expressionValue(row,key,fallback="Not available") {
+  const raw=row?.[key];
+  if(raw===undefined||raw===null||String(raw).trim()===""){return fallback;}
+  return String(raw);
+}
+function expressionNumber(row,key,digits=3) {
+  const raw=Number(row?.[key]);
+  return Number.isFinite(raw)?raw.toFixed(digits):"Not available";
+}
+function signedExpressionNumber(row,key,digits=3) {
+  const raw=Number(row?.[key]);
+  if(!Number.isFinite(raw)){return "Not available";}
+  return `${raw>=0?"+":""}${raw.toFixed(digits)}`;
+}
+function expressionCI(row) {
+  const low=Number(row?.gene_ci_low);
+  const high=Number(row?.gene_ci_high);
+  if(!Number.isFinite(low)||!Number.isFinite(high)){return "Not available";}
+  return `${low>=0?"+":""}${low.toFixed(3)} to ${high>=0?"+":""}${high.toFixed(3)}`;
+}
+function expressionProbability(row,key) {
+  const raw=Number(row?.[key]);
+  if(!Number.isFinite(raw)){return "Not available";}
+  if(raw>0&&raw<0.001){return raw.toExponential(2);}
+  return raw.toFixed(3);
+}
+function sentenceCase(text) {
+  const cleaned=String(text??"").replaceAll("_"," ").trim();
+  if(!cleaned){return "Not available";}
+  return cleaned.charAt(0).toUpperCase()+cleaned.slice(1);
+}
+function prettyPopulationLabel(text) {
+  const raw=String(text??"").trim();
+  const labels={
+    "SOX6_AGTR1":"SOX6/AGTR1",
+    "SOX6_PART1":"SOX6/PART1",
+    "SOX6_GFRA2":"SOX6/GFRA2",
+    "CALB1_GEM_TRHR_pool":"CALB1/GEM + CALB1/TRHR pool",
+    "Ex.L5_L6.THEMIS_TMEM233":"Ex.L5_L6.THEMIS/TMEM233",
+    "Ex.L5.VAT1L":"Ex.L5.VAT1L",
+    "L2/3 IT_10":"L2/3 IT_10",
+    "L2/3 IT_2":"L2/3 IT_2"
+  };
+  return labels[raw]||raw.replaceAll("_"," ");
+}
+function expressionContextHTML(row) {
+  const gene=value(row,"Gene").toUpperCase();
+  const context=expressionByGene.get(gene);
+  if(!context){return "";}
+  const retention=Number(context.allen_dominant_class_retention_n_of_4);
+  const retentionText=Number.isFinite(retention)?`${Math.round(retention)}/4 donor omissions`:"Not available";
+  return `
+    <section class="neural-context-section" aria-label="Human neural expression context">
+      <div class="neural-context-header">
+        <div>
+          <p class="neural-context-kicker">Biological overlay</p>
+          <h3>Human neural expression context</h3>
+        </div>
+        <span class="neural-overlay-badge">Independent of Atlas routing</span>
+      </div>
+      <p class="neural-context-intro">Transcript-level expression provides anatomical and cellular context and does not contribute to Atlas state, recommended action, readiness, opportunity, or priority.</p>
+      <div class="neural-context-grid">
+        <article class="neural-context-card">
+          <span class="neural-context-source">GTEx v10</span>
+          <h4>Regional context</h4>
+          <div class="neural-context-metric">
+            <span>Highest neural region</span>
+            <strong>${escapeHTML(expressionValue(context,"gtex_highest_neural_region"))}</strong>
+          </div>
+          <div class="neural-context-metric">
+            <span>Regional specificity, τ</span>
+            <strong>${expressionNumber(context,"gtex_regional_tau",3)}</strong>
+          </div>
+          <div class="neural-context-metric">
+            <span>Effective breadth</span>
+            <strong>${expressionNumber(context,"gtex_effective_breadth",2)} / 13</strong>
+          </div>
+        </article>
+        <article class="neural-context-card">
+          <span class="neural-context-source">Allen human whole brain</span>
+          <h4>Cell-class context</h4>
+          <div class="neural-context-metric">
+            <span>Highest cell class</span>
+            <strong>${escapeHTML(expressionValue(context,"allen_highest_cell_class"))}</strong>
+          </div>
+          <div class="neural-context-metric">
+            <span>Cell-class specificity, τ</span>
+            <strong>${expressionNumber(context,"allen_cell_class_tau",3)}</strong>
+          </div>
+          <div class="neural-context-metric">
+            <span>Effective breadth</span>
+            <strong>${expressionNumber(context,"allen_effective_breadth",2)} / 11</strong>
+          </div>
+          <div class="neural-context-metric">
+            <span>Dominant-class stability</span>
+            <strong>${escapeHTML(retentionText)}</strong>
+          </div>
+        </article>
+        <article class="neural-context-card neural-context-integrated">
+          <span class="neural-context-source">Integrated context</span>
+          <h4>Neural-context specificity</h4>
+          <div class="neural-context-score">${expressionNumber(context,"integrated_neural_context_specificity",3)}</div>
+          <div class="neural-context-metric neural-context-profile">
+            <span>Context-opportunity profile</span>
+            <strong>${escapeHTML(sentenceCase(expressionValue(context,"context_opportunity_profile")))}</strong>
+          </div>
+          <p>Equal-weighted integration of regional and cell-class τ-specificity percentile ranks.</p>
+        </article>
+      </div>
+      <p class="neural-context-footnote">GTEx values summarize 13 neural regions and Allen values summarize 11 donor-balanced major cell classes. These measurements provide biological context and do not establish pathogenicity, causality, or selective vulnerability.</p>
+    </section>
+  `;
+}
+function singleDiseaseContrastHTML(rows) {
+  const r=rows[0];
+  const facet=expressionValue(r,"disease_facet");
+  const q=expressionProbability(r,"gene_q_global_family");
+  const detection=expressionValue(r,"detection_status","");
+  const detectionHTML=detection&&detection!=="well detected"&&detection!=="included in well-detected sensitivity"&&detection!=="not flagged"?`<span class="disease-detection-badge">${escapeHTML(sentenceCase(detection))}</span>`:"";
+  const aggregateSupported=String(r.aggregate_shift_supported).toLowerCase()==="true";
+  const aggregateNote=`${Number(r.n_genes_in_aggregate)}-gene aggregate: Δ ${signedExpressionNumber(r,"aggregate_mean_delta_log2_cpm",3)}, exact P = ${expressionProbability(r,"aggregate_exact_p")}${aggregateSupported?".":"; aggregate shift not statistically supported."}`;
+  return `
+    <div class="disease-context-body">
+      <div class="disease-context-heading">
+        <div>
+          <span class="disease-context-facet">${escapeHTML(facet)}</span>
+          <strong>${escapeHTML(prettyPopulationLabel(expressionValue(r,"vulnerable_population")))} versus ${escapeHTML(prettyPopulationLabel(expressionValue(r,"comparator_population")))}</strong>
+        </div>
+        ${detectionHTML}
+      </div>
+      <p class="disease-reference">${escapeHTML(expressionValue(r,"reference_context"))}</p>
+      <div class="disease-metric-grid">
+        <div><span>Gene-level Δ</span><strong>${signedExpressionNumber(r,"gene_mean_delta_log2_cpm",3)}</strong></div>
+        <div><span>95% CI</span><strong>${escapeHTML(expressionCI(r))}</strong></div>
+        <div><span>FDR q</span><strong>${escapeHTML(q)}</strong></div>
+        <div><span>Direction</span><strong>${escapeHTML(sentenceCase(expressionValue(r,"gene_direction")))}</strong></div>
+      </div>
+      <p class="disease-aggregate-note">${escapeHTML(aggregateNote)}</p>
+    </div>
+  `;
+}
+function parkinsonianDiseaseHTML(rows) {
+  const order={PRIMARY:0,LINEAGE_SENSITIVITY:1,RESISTANT_SENSITIVITY:2};
+  const sorted=[...rows].sort((a,b)=>(order[a.contrast_role]??9)-(order[b.contrast_role]??9));
+  const primary=sorted.find(r=>r.contrast_role==="PRIMARY")||sorted[0];
+  const changes=String(primary.direction_changes_across_comparators).toLowerCase()==="true";
+  const tableRows=sorted.map(r=>`
+    <tr>
+      <td>${escapeHTML(prettyPopulationLabel(expressionValue(r,"comparator_population")))}</td>
+      <td>${signedExpressionNumber(r,"gene_mean_delta_log2_cpm",2)}</td>
+      <td>${escapeHTML(expressionCI(r))}</td>
+      <td>${expressionProbability(r,"gene_q_global_family")}</td>
+    </tr>
+  `).join("");
+  return `
+    <div class="disease-context-body">
+      <div class="disease-context-heading">
+        <div>
+          <span class="disease-context-facet">Parkinsonian / synucleinopathy</span>
+          <strong>${escapeHTML(prettyPopulationLabel(expressionValue(primary,"vulnerable_population")))} across three prespecified comparators</strong>
+        </div>
+        ${changes?'<span class="disease-direction-badge">Direction changes across comparators</span>':""}
+      </div>
+      <p class="disease-reference">${escapeHTML(expressionValue(primary,"reference_context"))}</p>
+      <div class="disease-table-wrap">
+        <table class="disease-context-table">
+          <thead><tr><th>Comparator</th><th>Gene Δ</th><th>95% CI</th><th>Global q</th></tr></thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </div>
+      <p class="disease-aggregate-note">Primary 7-gene aggregate versus ${escapeHTML(prettyPopulationLabel(expressionValue(primary,"comparator_population")))}: Δ ${signedExpressionNumber(primary,"aggregate_mean_delta_log2_cpm",3)}, exact P = ${expressionProbability(primary,"aggregate_exact_p")}. Direction and magnitude depend on comparator population.</p>
+    </div>
+  `;
+}
+function diseaseContextHTML(row) {
+  const gene=value(row,"Gene").toUpperCase();
+  const rows=diseaseContextByGene.get(gene)||[];
+  if(!rows.length){return "";}
+  const facet=expressionValue(rows[0],"disease_facet");
+  const content=facet.startsWith("Parkinsonian")?parkinsonianDiseaseHTML(rows):singleDiseaseContrastHTML(rows);
+  const contextLabel=facet.startsWith("Parkinsonian")?"3 prespecified comparators":`${expressionValue(rows[0],"n_paired_donors")} paired donors`;
+  return `
+    <details class="disease-context-details">
+      <summary>
+        <span>
+          <span class="disease-summary-kicker">Reference-donor overlay</span>
+          <strong>Disease-relevant neuronal context</strong>
+        </span>
+        <span class="disease-summary-meta">${escapeHTML(contextLabel)}</span>
+      </summary>
+      ${content}
+      <p class="disease-context-caution">These baseline transcript differences are comparator-dependent contextual measurements and do not establish pathogenicity, causality, or selective vulnerability.</p>
+    </details>
+  `;
+}
+/* Step 3H.4B expression UI functions END */
+
 function renderGeneCard(
   row,
   options = {}
@@ -1286,6 +1492,8 @@ function renderGeneCard(
         </ul>
       </div>
     </div>
+    ${expressionContextHTML(row)}
+    ${diseaseContextHTML(row)}
   `;
 
   const copyButton =
@@ -3459,11 +3667,15 @@ async function initializeBrowser() {
     const [
       rows,
       dictionaryRows,
-      metadata
+      metadata,
+      expressionRows,
+      diseaseRows
     ] = await Promise.all([
       parseCSV(DATA_PATH),
       parseCSV(DICTIONARY_PATH),
-      loadJSON(METADATA_PATH)
+      loadJSON(METADATA_PATH),
+      parseCSV(EXPRESSION_CONTEXT_PATH),
+      parseCSV(DISEASE_CONTEXT_PATH)
     ]);
 
     atlasRows =
@@ -3484,6 +3696,47 @@ async function initializeBrowser() {
           row
         ])
       );
+
+    expressionByGene =
+      new Map(
+        expressionRows.map(row => [
+          String(row.gene_symbol || "").trim().toUpperCase(),
+          row
+        ])
+      );
+
+    diseaseContextByGene = new Map();
+    diseaseRows.forEach(row => {
+      const gene =
+        String(row.gene_symbol || "").trim().toUpperCase();
+      if (!gene) {
+        return;
+      }
+      if (!diseaseContextByGene.has(gene)) {
+        diseaseContextByGene.set(gene, []);
+      }
+      diseaseContextByGene.get(gene).push(row);
+    });
+
+    const missingExpressionGenes =
+      [...atlasByGene.keys()].filter(
+        gene => !expressionByGene.has(gene)
+      );
+
+    if (
+      expressionByGene.size !== 34
+      || missingExpressionGenes.length !== 0
+    ) {
+      throw new Error(
+        "Neural-expression context does not match the complete 34-protein Atlas roster."
+      );
+    }
+
+    if (diseaseRows.length !== 43) {
+      throw new Error(
+        "Disease-relevant neuronal context does not contain the expected 43 contrast rows."
+      );
+    }
 
     dictionaryMap =
       new Map(

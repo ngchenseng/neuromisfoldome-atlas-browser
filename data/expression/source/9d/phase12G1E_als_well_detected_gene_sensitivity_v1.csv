@@ -1,0 +1,2 @@
+analysis_id,n_donors,n_genes,included_genes,mean_delta_log2_cpm,direction,direction_matches_primary,bootstrap_95ci_low,bootstrap_95ci_high,exact_sign_flip_two_sided_p,wilcoxon_two_sided_p
+well_detected_gene_sensitivity,12,16,KIF5A|NEK1|TARDBP|SQSTM1|VCP|TBK1|ANXA11|SOD1|OPTN|FUS|UBQLN2|TIA1|CHCHD10|HNRNPA1|HNRNPA2B1|PFN1,-0.17914261090673186,comparator_higher,True,-0.30817579237226084,-0.03864451171420382,0.0322265625,0.02685546875
