@@ -68,11 +68,17 @@ Provisional browser citation:
 > NeuroMisfoldome Atlas Browser v1.0.0 (2026).
 > https://ngchenseng.github.io/neuromisfoldome-atlas-browser/
 
-## License
+## Licensing
 
-A formal reuse license has not yet been assigned. The source code,
-datasets, and documentation should not be assumed to have an open
-license until a final license declaration is added.
+The NeuroMisfoldome Atlas is a mixed scientific resource comprising Atlas-generated data, supporting metadata, and browser software.
+
+Software and source code developed for the NeuroMisfoldome Atlas Browser are released under the [MIT License](LICENSE).
+
+Original NeuroMisfoldome Atlas-generated data, metadata, classifications, scores, rankings, and release outputs for which the Atlas authors hold the necessary rights are made available under the [Creative Commons CC0 1.0 Universal Public Domain Dedication](DATA_LICENSE.md).
+
+Third-party data and source-derived content remain subject to the licenses, terms of use, attribution requirements, and other conditions of their respective source providers. The CC0 dedication does not override those conditions.
+
+See [DATA_LICENSE.md](DATA_LICENSE.md) for the scope of the data license and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party software notices.
 
 <!-- Step 3H.4B expression overlay -->
 ## Human neural-expression context
