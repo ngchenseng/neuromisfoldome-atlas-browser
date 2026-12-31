@@ -1,8 +1,9 @@
 'use strict';
 const $=id=>document.getElementById(id), safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=(x,d=3)=>Number(x).toFixed(d);
-const paths={decision:'decision_inputs.csv',browser:'neuromisfoldome_atlas_browser_table_v1.csv',release:'neuromisfoldome_atlas_release_table_v1.csv',dict:'data_dictionary.csv',mis:'phase11_misfolding_annotation_table_v2_refined.csv',expert:'figureS10B_structured_atlas_vs_expert_master_table_v1.csv',structure:'structural_context.csv',neural:'expression/neural_expression_context_v1.csv',disease:'expression/disease_neuronal_context_v1.csv',archive:'expression/neuromisfoldome_expression_source_data_v1.zip',metadata:'release_metadata_v1.json'};
+const regionalHash='a85e34444ca58759646d59d24b699832670e69a36f9d884db760962c7cee46f2';
+const paths={regional:'expression/source/8a/figure8A_median_tpm_matrix_v1.csv',decision:'decision_inputs.csv',browser:'neuromisfoldome_atlas_browser_table_v1.csv',release:'neuromisfoldome_atlas_release_table_v1.csv',dict:'data_dictionary.csv',mis:'phase11_misfolding_annotation_table_v2_refined.csv',expert:'figureS10B_structured_atlas_vs_expert_master_table_v1.csv',structure:'structural_context.csv',neural:'expression/neural_expression_context_v1.csv',disease:'expression/disease_neuronal_context_v1.csv',archive:'expression/neuromisfoldome_expression_source_data_v1.zip',metadata:'release_metadata_v1.json'};
 const rev='cf319f36c0fc', rank='Priority rank',state='Atlas state',action='Recommended action',st='Bootstrap stability', filters={disease:'Disease class',action,cohort:'Cohort status'}, titles=['All disease classes','All recommended actions','Both cohorts'],names={A:'Discovery-first',B:'Assay-build',C:'Reference-linked'}, id=r=>r.Gene,letter=r=>r[state][6],key=x=>String(x).trim().toUpperCase(),label=x=>x==='C9ORF72'?'C9orf72':x;
-let decisions,meta,data,source,refs,neur,contrasts,dict,visible,keys,focusGene='',chosen=[],mode='Evidence',order=rank,asc=true,L='',page='',diff=false,timer;
+let regional,decisions,meta,data,source,refs,neur,contrasts,dict,visible,keys,focusGene='',chosen=[],mode='Evidence',order=rank,asc=true,L='',page='',diff=false,timer;
 const publicPath=location.protocol==="file:"?"https://ngchenseng.github.io/neuromisfoldome-atlas-browser/":location.origin+location.pathname;
 const url=new URL(location.href),params=url.searchParams,record=g=>data.find(r=>id(r)===key(g)),find=(arr,g)=>arr?.find(r=>key(r.gene_symbol)===g),badge=l=>'<span class="badge" style="--tone:var(--'+l+')">'+l+'</span>',pair=(k,v)=>'<div class="pair"><span>'+safe(k)+'</span><strong>'+safe(v)+'</strong></div>';
 function notify(msg){let e=$('notice'); $('modal').open?$('modal').append(e):document.body.append(e); e.textContent=msg;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,2600)}
@@ -14,7 +15,7 @@ async function load(k){
  if(!res.ok)throw Error('Unavailable '+k);
  const bytes=await res.arrayBuffer();
  if(!crypto.subtle)throw Error('Use HTTPS or localhost for release verification');{const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
- if(k==='metadata'?hash.slice(0,12)!==rev:hash!==meta.hashes[paths[k]])throw Error('Release mismatch in '+k)}
+ if(k==='metadata'?hash.slice(0,12)!==rev:hash!==(k==='regional'?regionalHash:meta.hashes[paths[k]]))throw Error('Release mismatch in '+k)}
  const s=new TextDecoder().decode(bytes);if(k==='metadata')return JSON.parse(s);
  const result=Papa.parse(s,{header:true,skipEmptyLines:'greedy'});if(result.errors.length)throw Error('Invalid table '+k);return result.data
 }
@@ -55,10 +56,103 @@ function evidence(r){
  rationale(r)+'<details><summary>How to read this profile</summary><p>Readiness summarizes evidence completeness, clinical anchoring, assay support and modality breadth. Opportunity combines the assay gap, model-backed discovery and record burden.</p><p>Clustering assigns the state. Separate rules select the recommended action. The priority ranking uses the mean of full-precision readiness and opportunity across this cohort.</p><p>Population representation is the gnomAD fraction of records. Stability measures retention under feature resampling. It does not measure predictive accuracy.</p></details>'+
  '<details><summary>Blinded expert comparison</summary>'+pair('Majority decision',r['Expert consensus action'])+pair('Atlas–expert comparison',r['Atlas-expert match'])+'<p>Seven experts reviewed the evidence independently of the Atlas recommendations. Uncertain majority decisions are excluded from agreement estimates.</p></details>'
 }
+// GTEx tissue categories use illustrative locators, never inferred voxel coordinates.
+const tissueNames={
+ Brain_Frontal_Cortex_BA9:'Frontal cortex (BA9)',
+ Brain_Anterior_cingulate_cortex_BA24:'Anterior cingulate cortex (BA24)',
+ Brain_Cortex:'Cortex', Brain_Hippocampus:'Hippocampus', Brain_Amygdala:'Amygdala',
+ Brain_Caudate_basal_ganglia:'Caudate', Brain_Putamen_basal_ganglia:'Putamen',
+ Brain_Nucleus_accumbens_basal_ganglia:'Nucleus accumbens',
+ Brain_Substantia_nigra:'Substantia nigra', Brain_Hypothalamus:'Hypothalamus',
+ Brain_Cerebellum:'Cerebellum', Brain_Cerebellar_Hemisphere:'Cerebellar hemisphere',
+ 'Brain_Spinal_cord_cervical_c-1':'Cervical spinal cord'
+};
+const locators={
+ Brain_Frontal_Cortex_BA9:[65,38, 'Frontal cortex','BA9'],
+ Brain_Cortex:[234,81,'Cortex',''],
+ Brain_Cerebellum:[190,151,'Cerebellum',''],
+ Brain_Cerebellar_Hemisphere:[203,154,'Cerebellar','hemisphere'],
+ 'Brain_Spinal_cord_cervical_c-1':[155,188,'Cervical spinal','cord (C1)'],
+ Brain_Substantia_nigra:[127,120,'Substantia nigra','']
+};
+const tpm=x=>Number(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:3});
+function brainLocator(k){
+ if(!locators[k])return '';
+ const [x,y,label1,label2]=locators[k];
+ const mid=k==='Brain_Substantia_nigra', spinal=k.includes('Spinal_cord'), cb=k==='Brain_Cerebellum', hemi=k==='Brain_Cerebellar_Hemisphere';
+ const cortex=k==='Brain_Cortex',ba9=k==='Brain_Frontal_Cortex_BA9';
+ const brain='M18 105 Q9 100 12 90 Q7 78 15 70 Q15 56 28 50 Q28 41 39 37 Q43 26 56 26 Q67 15 78 17 Q87 9 99 13 Q112 7 124 13 Q138 9 148 17 Q161 14 171 23 Q182 23 187 30 Q201 29 207 41 Q218 42 221 55 Q231 59 231 68 Q241 76 239 87 Q245 95 240 103 Q244 113 235 121 Q230 132 217 130 Q210 136 198 130 Q187 133 180 128 Q168 133 158 130 Q148 137 136 135 Q123 143 111 140 Q101 148 89 144 Q74 146 68 136 Q60 132 63 120 L68 113 Q54 118 44 113 Q26 119 18 105Z';
+ const folia='M145 123 C162 110 192 114 211 129 C227 143 216 162 201 166 Q192 173 178 168 Q162 168 154 157 Q142 147 145 123Z';
+ const ink='#235fa7',soft='#98c3ef';
+ return `<svg viewBox="0 0 375 211" class="locator" role="img" aria-label="${safe(tissueNames[k])}. Schematic location${mid?', with paired substantia nigra highlighted in a transverse midbrain section':''}.">
+ <g stroke="#879da9" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#dfe7ec" d="M112 102 Q121 121 116 131 C106 144 120 153 130 156 Q135 162 143 171 L148 199 L163 199 L159 170 Q149 147 150 120 L154 104Z"/>
+ <path d="M116 131 Q127 135 140 129 M130 156 Q135 151 144 151 M143 171 L159 170 M153 196 L150 174 Q141 156 143 138" fill="none"/>
+ ${spinal?'<path d="M144 174 L160 173 L163 198 L148 198Z" fill="'+soft+'" stroke="'+ink+'"/>':''}
+ <path d="${folia}" fill="${cb?soft:'#dce5eb'}" stroke="${cb?ink:'#879da9'}"/>
+ ${hemi?'<path fill="'+soft+'" stroke="'+ink+'" d="M164 130 Q195 116 214 134 Q227 152 202 165 Q180 176 164 155 Q159 147 164 130Z"/>':''}
+ <path fill="none" stroke="${cb||hemi?'#427ab2':'#a0b0ba'}" stroke-width="1.05" d="M153 132 Q180 121 204 129 M152 137 Q183 126 215 135 M154 141 Q184 132 218 140 M155 145 Q191 138 217 145 M157 149 Q195 144 217 150 M159 153 Q180 150 214 154 M164 157 Q187 155 210 159 M170 161 Q188 160 205 163 M179 165 L198 166"/>
+ <g opacity="${mid?'.62':'1'}">
+ <path fill="${cortex?'#c7dff7':'#e9eff2'}" d="${brain}" stroke="${cortex?ink:'#8499a6'}" stroke-width="1.55"/>
+ ${ba9?'<path fill="'+soft+'" stroke="'+ink+'" d="M36 43 Q44 29 57 29 Q68 19 79 20 Q85 15 96 16 Q88 28 94 35 Q85 42 70 42 Q60 49 54 47 Q46 52 36 43Z"/>':''}
+ <g fill="none" stroke="${cortex?'#6897c2':'#9aacb8'}" stroke-width="1.36">
+ <path d="M68 113 C76 99 93 96 107 94 Q126 93 136 87 C154 73 163 88 183 70 M103 95 Q100 84 91 80 M79 101 L76 91 M140 85 Q148 70 161 71 M183 70 Q199 62 196 54" stroke="#788f9e" stroke-width="2.1"/>
+ <path d="M124 13 C120 27 108 30 117 43 Q126 52 119 61 Q113 69 125 79 M148 17 Q133 24 139 36 C144 45 130 49 134 60 Q139 70 132 77" stroke="#8299a7" stroke-width="1.9"/>
+ <path d="M15 70 Q26 61 35 65 Q44 68 52 57 Q59 53 65 54 Q78 54 88 48 Q104 43 108 52 M28 50 Q29 60 45 52 M39 37 Q45 33 53 38 Q61 42 72 34 Q85 27 96 32 M78 17 Q75 24 68 27 M99 13 Q103 20 98 25 M108 23 Q99 37 108 42 M57 27 Q54 32 58 36"/>
+ <path d="M12 90 Q27 80 41 82 Q54 84 62 76 Q68 70 80 71 M22 71 Q32 75 31 82 M48 75 Q62 71 62 62 M76 66 Q86 57 98 61 Q107 64 107 75 M98 61 L100 54 M19 97 Q24 91 33 93 Q40 97 48 92 Q54 87 63 90 M44 113 Q37 106 46 102 Q52 99 57 105 Q65 108 69 98 M28 107 L31 102 M87 93 Q85 80 74 82"/>
+ <path d="M171 23 Q159 26 160 35 Q163 45 151 50 Q145 53 145 65 M139 36 Q143 32 150 35 M187 30 Q169 30 172 42 Q175 49 163 58 L157 64 M207 41 Q193 39 187 45 Q180 51 183 56 M173 67 Q177 57 188 60 M221 55 Q209 52 205 60 Q202 72 191 77 M231 68 Q217 66 214 79 M215 42 L209 46"/>
+ <path d="M64 125 Q71 113 82 112 C100 112 106 103 120 105 Q133 105 145 96 Q152 90 166 92 Q179 93 186 84 M86 112 Q87 105 94 104 M72 133 Q84 132 91 123 Q97 117 107 118 Q122 119 128 113 Q136 108 145 109 Q159 111 171 102 M80 142 Q94 139 103 130 Q111 125 121 127 Q138 129 149 120 Q157 115 166 119 M111 140 Q113 134 120 134 M154 130 Q158 123 168 129"/>
+ <path d="M183 96 Q193 97 199 88 Q207 79 221 85 Q230 88 235 80 M180 128 Q173 119 181 112 Q190 105 196 111 Q201 123 216 117 Q226 113 225 101 M207 95 Q214 91 220 95 Q232 103 240 96 M209 108 Q196 107 201 98 M217 130 L220 124 M230 109 Q237 107 240 110"/>
+ </g></g>
+ ${mid?`<path d="M73 84 Q72 55 111 50 Q153 46 172 77 Q178 90 164 100 Q162 85 151 78 Q125 58 95 72 Q84 77 88 91 Q76 95 73 84Z" fill="white"/>
+ <path d="M116 96 L115 107 L124 115 L119 128 Q128 133 143 126 L142 117 Q158 103 144 90Z" fill="#d8e3eb"/>
+ <ellipse cx="127" cy="92" rx="21" ry="13" fill="#c4d3dd"/>
+ <path d="M124 113 Q127 121 121 126 L129 128 L134 118Z" fill="${soft}" stroke="${ink}"/>`:''}
+ </g>
+ <path d="M${x} ${y} L${mid?193:240} ${y} L${mid?255:261} ${mid?54:103} H${mid?271:273}" fill="none" stroke="white" stroke-width="3.8"/>
+ <path d="M${x} ${y} L${mid?193:240} ${y} L${mid?255:261} ${mid?54:103} H${mid?271:273}" fill="none" stroke="${ink}" stroke-width="1.4"/>
+ <circle cx="${x}" cy="${y}" r="${cortex?0:5.25}" fill="${ink}" stroke="white" stroke-width="2"/>
+ ${mid?`<g transform="translate(311 54)" stroke="#889da9" stroke-width="1.15">
+ <path fill="#e9eff2" d="M0 -24 C8 -31 23 -28 26 -18 C36 -12 47 -5 44 11 Q42 28 25 30 Q13 29 6 13 Q0 6 -6 13 Q-13 29 -25 30 Q-42 28 -44 11 C-47 -5 -36 -12 -26 -18 C-23 -28 -8 -31 0 -24Z"/>
+ <ellipse cy="-13" rx="3.3" ry="2.2" fill="white"/><circle cx="-13" cy="-1" r="6" fill="#cfdae1"/><circle cx="13" cy="-1" r="6" fill="#cfdae1"/>
+ <path d="M9 12 Q25 7 38 -5 Q37 9 13 17Z M-9 12 Q-25 7 -38 -5 Q-37 9 -13 17Z" fill="${ink}" stroke="${ink}"/>
+ </g>
+ <path d="M287 65 L287 92 H311" fill="none" stroke="${ink}" stroke-width="1.2"/>`:''}
+ <g fill="${ink}" font-size="14" font-weight="700" text-anchor="middle">
+ <text x="311" y="${mid?112:(label2?79:88)}">${label1}</text>
+ ${label2?'<text x="311" y="95">'+label2+'</text>':''}
+ </g>
+ ${mid?'<text x="311" y="130" font-size="12" fill="#506a79" text-anchor="middle">Midbrain section</text>':''}
+ </svg>`;
+}
+function rankedTissues(row,n){
+ const regions=Object.keys(tissueNames);
+ if(!row||!regions.every(k=>row[k]?.trim() && Number.isFinite(+row[k]) && +row[k]>=0))return null;
+ const sorted=regions.map(k=>({k,name:tissueNames[k],value:+row[k]})).sort((a,b)=>b.value-a.value);
+ return sorted[0].k===n.gtex_highest_neural_region_key && sorted[0].value===+n.gtex_maximum_tpm && sorted[0].value>sorted[1].value ? sorted : null;
+}
+function regionalPanel(n){
+ const k=n.gtex_highest_neural_region_key;
+ const ordered=rankedTissues(find(regional,key(n.gene_symbol)),n);
+ const next=ordered?.[1];
+ const chart=ordered?`<details class="tissue-details"><summary>All 13 neural tissues</summary>
+ <p>Median RNA expression in transcripts per million (TPM). Bars start at zero and scale to the highest median for this gene.</p>
+ <ol class="tissues">${ordered.map((r,i)=>`<li><span>${r.name}</span><span class="tissue-bar" aria-hidden="true"><i style="width:${r.value/ordered[0].value*100}%"></i></span><span title="${r.value} TPM">${tpm(r.value)}</span></li>`).join('')}</ol>
+ <a href="${fileURL('regional')}" download="figure8A_median_tpm_matrix_v1.csv">Download GTEx matrix · CSV</a></details>`:'<p>Full regional profile unavailable. The peak shown comes from the reviewed expression summary.</p>';
+ return `<section class="gtex" aria-label="Regional RNA expression">
+ <div class="tissue-top">Highest median RNA expression <span>13 tissues</span></div>
+ <div class="peak"><strong>${safe(n.gtex_highest_neural_region)}</strong> <span>${tpm(n.gtex_maximum_tpm)} TPM</span></div>
+ ${brainLocator(k)}
+ ${next?`<div class="next"><span>Next highest</span><strong>${next.name}</strong> <span>${tpm(next.value)} TPM</span></div>`:''}
+ </section>
+ <p class="map-note">Blue marks the approximate location of the highest median across 13 neural tissues. A peak alone does not establish tissue specificity or selective vulnerability.</p>
+ ${chart}`;
+}
+
 function expression(r){
  const g=id(r),n=find(neur,g),s=find(refs,g),rows=contrasts?.filter(z=>key(z.gene_symbol)===g);
- let t='<div class="context"><p>These annotations were examined after priorities and recommendations were fixed.</p>';
- t+=n?'<h3>Regional expression · GTEx</h3>'+pair('Highest median TPM',n.gtex_highest_neural_region)+pair('Peak TPM',fmt(n.gtex_maximum_tpm))+pair('Regional specificity τ',fmt(n.gtex_regional_tau))+pair('Effective breadth',fmt(n.gtex_effective_breadth,2)+' / 13')+
+ let t='<div class="context"><p>Expression and annotations provide biological context. They did not determine Atlas rankings or recommendations.</p>';
+ t+=n?'<h3>Regional expression · GTEx</h3>'+regionalPanel(n)+pair('Regional specificity τ',fmt(n.gtex_regional_tau))+pair('Effective breadth',fmt(n.gtex_effective_breadth,2)+' / 13')+
  '<h3>Cell-class expression · Allen</h3>'+pair('Highest expression',n.allen_highest_cell_class)+pair('Cell-class specificity τ',fmt(n.allen_cell_class_tau))+pair('Peak class retained',n.allen_dominant_class_retention_n_of_4+' of 4 donor omissions')+
  '<h3>Integrated neural context</h3>'+pair('Specificity',fmt(n.integrated_neural_context_specificity))+pair('Entropy-based specificity',fmt(n.integrated_entropy_context_specificity))+'<p>'+safe(n.context_opportunity_profile)+'. Specificity summarizes relative expression patterns across regions and cell classes.</p>':'<p>Neural expression data unavailable.</p>';
  t+='<details><summary>Neuronal contrasts'+(rows?.length?' ('+rows.length+')':'')+'</summary>';
@@ -139,7 +233,7 @@ async function init(){
  [data,source]=await Promise.all(['browser','release'].map(load));
  keys=Object.keys(data[0]);
  if(meta.browser_version!=='1.2.0'||data.length!==34||keys.length!==25||new Set(data.map(id)).size!==34||source.length!==34||!data.every(r=>{const t=find(source,id(r));return t&&t.recommended_action===r[action]&&t.priority_rank===r[rank]&&t.comparative_state.endsWith(letter(r))&&+t.bootstrap_assignment_stability===+r[st]}))throw Error('Release mismatch');
- [decisions,refs,neur,contrasts,dict]=await Promise.all(['decision','structure','neural','disease','dict'].map(k=>load(k).catch(()=>null)));
+ [regional,decisions,refs,neur,contrasts,dict]=await Promise.all(['regional','decision','structure','neural','disease','dict'].map(k=>load(k).catch(()=>null)));
  showStates();
  $('state-demo').onclick=showStateExample;
  $('states').onclick=e=>{let s=e.target.closest('[data-s]')?.dataset.s;if(s){L=s===L?'':s;render(true)}};
