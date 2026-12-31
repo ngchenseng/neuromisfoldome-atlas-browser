@@ -30,6 +30,7 @@ function render(top=false){
  const q=$('q').value.trim().toLowerCase();
  visible=data.filter(r=>(!L||letter(r)===L)&&Object.entries(filters).every(([k,v])=>!$(k).value||r[v]===$(k).value)&&(!q||Object.values(r).some(x=>x.toLowerCase().includes(q))||Object.values(r).some(x=>x!==''&&Number.isFinite(+x)&&fmt(x)===q)||label(id(r)).toLowerCase().includes(q)||find(refs,id(r))?.uniprot_accession.toLowerCase()===q));
  visible.sort((a,b)=>(asc?1:-1)*(([rank,st].includes(order)?Number(a[order])-Number(b[order]):a[order].localeCompare(b[order])))||a[rank]-b[rank]);
+ $('state-help').textContent=L?'State '+L+' selected. Select it again to clear the state filter.':'Select a state to filter the table.';
  for(const b of $('states').children)b.setAttribute('aria-pressed',String(L===b.dataset.s));
  if(!visible.some(r=>id(r)===focusGene))focusGene=visible[0]?.Gene||'';
  $('count').textContent=visible.length+' of '+data.length+' proteins';$('num').textContent=chosen.length;$('csv').disabled=!visible.length;
@@ -85,7 +86,11 @@ function card(){
 }
 function comparison(){
  const records=chosen.map(record);
- $('body').innerHTML='<p>Choose two or three proteins. The same comparative state can lead to different recommendations.</p><div class="dialogtools">'+[0,1,2].map(i=>'<select aria-label="Protein '+(i+1)+'"><option value="">Select protein</option>'+data.map(id).sort().map(g=>'<option value="'+g+'" '+(chosen[i]===g?'selected':chosen.includes(g)?'disabled':'')+'>'+label(g)+'</option>').join('')+'</select>').join('')+'<button id="example">Try GRN and OPTN</button></div>'+
+ const examplePair=chosen.length===2&&chosen.includes('GRN')&&chosen.includes('OPTN');
+ const intro=examplePair
+  ? 'GRN and OPTN both belong to State B. GRN has stronger clinical anchoring and meets the criteria for assay development. The Atlas recommends discovery-focused follow-up for OPTN.'
+  : 'Choose two or three proteins. Proteins in the same state can have different recommended actions.';
+ $('body').innerHTML='<p>'+intro+'</p><div class="dialogtools">'+[0,1,2].map(i=>'<select aria-label="Protein '+(i+1)+'"><option value="">Select protein</option>'+data.map(id).sort().map(g=>'<option value="'+g+'" '+(chosen[i]===g?'selected':chosen.includes(g)?'disabled':'')+'>'+label(g)+'</option>').join('')+'</select>').join('')+'<button id="example">Try GRN and OPTN</button></div>'+
  (chosen.length>1?'<div class="dialogtools"><label class="check"><input type="checkbox" id="diff" '+(diff?'checked':'')+'>Differences only</label><button id="copycmp">Copy comparison link</button><button id="savecmp">Download CSV</button></div><div class="scroll"><table><thead><tr><th>Field</th>'+chosen.map(g=>'<th>'+label(g)+'</th>').join('')+'</tr></thead><tbody>'+keys.slice(1).map(k=>{
  let changed=new Set(records.map(x=>x[k])).size>1;
  return diff&&!changed?'':'<tr class="'+(changed?'changed':'')+'"><td>'+k+'</td>'+records.map(r=>'<td>'+safe(r[k])+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div><p class="note">Shading identifies differences in the 25-field browser table. Scores are rounded to three decimal places. The CSV includes all fields.</p>':'');
@@ -104,13 +109,39 @@ function openPage(p){
  $('demo').onclick=()=>{chosen=['GRN','OPTN'];openPage('compare');render()}}
  if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0
 }
+// State profiles describe the reviewed release. Count recommendations independently.
+const profiles={
+ A:'Clinical documentation is limited. Neither MaveDB nor ProteinGym has a matching assay record in this release.',
+ B:'Clinical documentation is stronger than in State A. Both groups lack assay records in MaveDB and ProteinGym.',
+ C:'Assay records in MaveDB or ProteinGym provide a reference for reviewing new evidence and tracking gaps.'
+};
+function showStates(){
+ $('states').innerHTML=Object.keys(names).map(l=>{
+  const members=data.filter(r=>letter(r)===l);
+  const counts=new Map();
+  for(const r of members)counts.set(r[action],(counts.get(r[action])||0)+1);
+  const [typical,n]=[...counts].sort((a,b)=>b[1]-a[1])[0];
+  return `<button type="button" data-s="${l}" style="--tone:var(--${l})" aria-labelledby="name-${l} total-${l}" aria-describedby="profile-${l} action-${l} state-help" aria-controls="grid">
+   <span class="state-head"><span id="name-${l}"><span class="state-tag">State ${l}</span>${names[l]}</span><span class="state-total" id="total-${l}">${members.length} proteins</span></span>
+   <span class="state-profile" id="profile-${l}">${profiles[l]}</span>
+   <span class="state-action" id="action-${l}"><span class="action-label">Typical action</span> <strong>${safe(typical)}</strong> <span class="state-ratio">${n} of ${members.length}</span></span>
+  </button>`;
+ }).join('');
+}
+function showStateExample(){
+ const previous=chosen, previousDiff=diff;
+ chosen=['GRN','OPTN'];diff=false;
+ openPage('compare');
+ $('modal').addEventListener('close',()=>{chosen=previous;diff=previousDiff;render()},{once:true});
+}
 async function init(){
  meta=await load('metadata');
  [data,source]=await Promise.all(['browser','release'].map(load));
  keys=Object.keys(data[0]);
  if(meta.browser_version!=='1.2.0'||data.length!==34||keys.length!==25||new Set(data.map(id)).size!==34||source.length!==34||!data.every(r=>{const t=find(source,id(r));return t&&t.recommended_action===r[action]&&t.priority_rank===r[rank]&&t.comparative_state.endsWith(letter(r))&&+t.bootstrap_assignment_stability===+r[st]}))throw Error('Release mismatch');
  [decisions,refs,neur,contrasts,dict]=await Promise.all(['decision','structure','neural','disease','dict'].map(k=>load(k).catch(()=>null)));
- $('states').innerHTML=Object.keys(names).map(l=>'<button data-s="'+l+'" style="--tone:var(--'+l+')" aria-label="State '+l+' '+names[l]+'" title="Filter by State '+l+'">'+badge(l)+'<span class="statename">'+names[l]+'</span><strong>'+data.filter(r=>letter(r)===l).length+'</strong></button>').join('');
+ showStates();
+ $('state-demo').onclick=showStateExample;
  $('states').onclick=e=>{let s=e.target.closest('[data-s]')?.dataset.s;if(s){L=s===L?'':s;render(true)}};
  Object.entries(filters).forEach(([k,h],i)=>{const el=$(k);el.add(new Option(titles[i],''));for(const x of [...new Set(data.map(r=>r[h]))].sort())el.add(new Option(x,x));el.value=[...el.options].find(o=>key(o.value)===key(params.get(k)||''))?.value||'';el.onchange=()=>render(true)});
  L=(params.get('state')||'').match(/^(?:State )?([ABC])(?:\b|$)/i)?.[1]?.toUpperCase()||'';
