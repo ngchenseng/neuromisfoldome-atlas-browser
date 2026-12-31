@@ -152,6 +152,7 @@ function regionalPanel(n){
 function expression(r){
  const g=id(r),n=find(neur,g),s=find(refs,g),rows=contrasts?.filter(z=>key(z.gene_symbol)===g);
  let t='<div class="context"><p>Expression and annotations provide biological context. They did not determine Atlas rankings or recommendations.</p>';
+ if(s)t+='<div class="structure-row"><div><strong>Structure and disorder</strong><small>AlphaFold DB · v'+safe(s.model_version)+' · '+safe(s.model_length)+' aa</small></div><button class="primary" id="view3d" aria-haspopup="dialog">View 3D model</button></div>';
  t+=n?'<h3>Regional expression · GTEx</h3>'+regionalPanel(n)+pair('Regional specificity τ',fmt(n.gtex_regional_tau))+pair('Effective breadth',fmt(n.gtex_effective_breadth,2)+' / 13')+
  '<h3>Cell-class expression · Allen</h3>'+pair('Highest expression',n.allen_highest_cell_class)+pair('Cell-class specificity τ',fmt(n.allen_cell_class_tau))+pair('Peak class retained',n.allen_dominant_class_retention_n_of_4+' of 4 donor omissions')+
  '<h3>Integrated neural context</h3>'+pair('Specificity',fmt(n.integrated_neural_context_specificity))+pair('Entropy-based specificity',fmt(n.integrated_entropy_context_specificity))+'<p>'+safe(n.context_opportunity_profile)+'. Specificity summarizes relative expression patterns across regions and cell classes.</p>':'<p>Neural expression data unavailable.</p>';
@@ -163,7 +164,7 @@ function expression(r){
  for(const x of rows)t+='<h4>'+safe(x.vulnerable_population)+' vs '+safe(x.comparator_population)+'</h4>'+pair('Paired donors',x.n_paired_donors)+pair('Mean paired Δ',fmt(x.gene_mean_delta_log2_cpm))+pair('95% CI',fmt(x.gene_ci_low)+' to '+fmt(x.gene_ci_high))+pair('Exact P',Number(x.gene_exact_p).toPrecision(3))+pair('Within-contrast q',Number(x.gene_q_within_contrast).toPrecision(3))+(rows.length>1?pair('Global q',Number(x.gene_q_global_family).toPrecision(3)):'')+pair(x.n_genes_in_aggregate+'-gene aggregate Δ',fmt(x.aggregate_mean_delta_log2_cpm))+pair('Aggregate exact P',Number(x.aggregate_exact_p).toPrecision(3))+'<p>'+safe(x.detection_status)+'</p>';
  t+='<p>Baseline expression alone does not establish selective vulnerability.</p>'}
  t+='</details><details><summary>Misfolding annotations · '+safe(r['Misfolding-feature burden'])+'</summary>'+keys.slice(18,23).map(k=>pair(k,r[k])).join('')+'<p>Broad aggregation or inclusion terms are descriptive and excluded from the four-component count. Annotation burden does not measure misfolding risk.</p></details>';
- if(s)t+='<details><summary>Structure and disorder</summary>'+pair('UniProt disorder coverage',s.unique_aa+' / '+s.uniprot_length+' ('+fmt(s.coverage_pct,2)+'%)')+pair('AlphaFold model',s.model_entity_id+' v'+s.model_version)+pair('Model length',s.model_length)+pair('Model pLDDT below 50',fmt(s.pct_lt50,2)+'%')+'<p>Each percentage uses its own reference length. Low model confidence does not establish disorder.</p><a target="_blank" rel="noopener" href="https://www.uniprot.org/uniprotkb/'+s.uniprot_accession+'/entry">UniProt '+s.uniprot_accession+' ↗</a></details>';else t+='<p>Structure data unavailable.</p>';
+ if(s)t+='<details><summary>Structure and disorder</summary><button id="view3d-more" aria-haspopup="dialog">View 3D model</button>'+pair('UniProt disorder coverage',s.unique_aa+' / '+s.uniprot_length+' ('+fmt(s.coverage_pct,2)+'%)')+pair('AlphaFold model',s.model_entity_id+' v'+s.model_version)+pair('Model length',s.model_length)+pair('Model pLDDT below 50',fmt(s.pct_lt50,2)+'%')+'<p>Each percentage uses its own reference length. Low model confidence does not establish disorder.</p><a target="_blank" rel="noopener" href="https://www.uniprot.org/uniprotkb/'+s.uniprot_accession+'/entry">UniProt '+s.uniprot_accession+' ↗</a></details>';else t+='<p>Structure data unavailable.</p>';
  return t+'</div>'
 }
 function card(){
@@ -176,6 +177,7 @@ function card(){
  '<details><summary>External resources</summary><p>External records may differ from the frozen release.</p><div class="links">'+[['UniProt','https://www.uniprot.org/uniprotkb/'+(find(refs,g)?.uniprot_accession||'?query='+g)],['ClinVar','https://www.ncbi.nlm.nih.gov/clinvar/?term='+g+'%5Bgene%5D'],['AlphaFold','https://alphafold.ebi.ac.uk/search/text/'+g],['PubMed','https://pubmed.ncbi.nlm.nih.gov/?term='+g+'%20neurodegeneration']].map(([k,v])=>'<a rel="noopener noreferrer" target="_blank" href="'+v+'">'+k+' ↗</a>').join('')+'</div></details>'+
  '<div class="buttonrow"><button id="save">Download '+label(g)+' CSV</button><button class="back" id="back">Back to list ↑</button></div>';
  $('add').onclick=()=>toggle(g);$('link').onclick=()=>copy(publicPath+'?gene='+g+'&tab='+encodeURIComponent(mode));$('save').onclick=()=>download([r],g);$('back').onclick=()=>$('atlas').scrollIntoView();
+ el.querySelectorAll('#view3d,#view3d-more').forEach(b=>b.onclick=()=>openStructure(find(refs,g)));
  el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{mode=b.dataset.tab;card();sync();el.querySelector('[aria-pressed=true]').focus({preventScroll:true})})
 }
 function comparison(){
@@ -256,4 +258,155 @@ async function init(){
  else if(requested&&focusGene===key(requested)){const row=document.querySelector('tr.selected');$('grid').scrollTop=Math.max(0,row.getBoundingClientRect().top-$('grid').getBoundingClientRect().top-85);if(innerWidth<=1050)$('card').scrollIntoView()}
  else if(requested)notify('Requested gene is absent or outside the current filters.')
 }
+// Version-matched AlphaFold DB monomer models. Only the selected file is requested.
+const pinnedPdb={
+ "AF-O60260-F1-model_v6.pdb": "ac3b46c4a2734d8f132c99368bc161358a2848f1f0c9517909c2f1dace257713",
+ "AF-P00441-F1-model_v6.pdb": "20ac13c6ab3dce8a05a6ff4768cb74c436413879db4d6b762a2bef91b743ab95",
+ "AF-P02649-F1-model_v6.pdb": "71e53a341103c27e4425965517fde47df4120e1a61c69c2e538b3ee64e5408ec",
+ "AF-P04062-F1-model_v6.pdb": "b1d56a3c8b08facf27930d9f9ee4b98d84aea8f4304181fb77af32a574ce68b0",
+ "AF-P04156-F1-model_v6.pdb": "054d4a47519403262b5d8da3b12c1e8da7fe700055985497f7bb61d6d55c9a8e",
+ "AF-P05067-F1-model_v6.pdb": "62a4cde3cd6fd44cc88533552d103eb06f99ac31e49f57e07f0c4714f42f1c22",
+ "AF-P07737-F1-model_v6.pdb": "9489c0e5cd7177e570c4034f2b5ac3c4ef3a004f074065783e2791a9bd6c31c9",
+ "AF-P09651-F1-model_v6.pdb": "c85a30cf62f3d79aa46d4e3d53789f86a30e9b8eaf592f5d271c9b7f87708efc",
+ "AF-P10636-9-F1-model_v6.pdb": "486e5818be3594d5476979d88158978b6773b2ffa7c55fc5d5a1071c95a0204f",
+ "AF-P22626-F1-model_v6.pdb": "881e9aff266090724f62161169fb22ba937496e4a26333ebf3901dbd11be6a68",
+ "AF-P28799-F1-model_v6.pdb": "fccb6cbe5791cc3f9cd9ce2eecb32323b78bd3c8eafc67143ad3da89d53a73ee",
+ "AF-P31483-F1-model_v6.pdb": "4518cb8636e7ba7479fea65592fba55955d00729bcde150df0ee6e9b54ccc747",
+ "AF-P35637-F1-model_v6.pdb": "166703b3c6f82c02779d2231d899c08ea088926879895a4340fa35eab7c89492",
+ "AF-P37840-F1-model_v6.pdb": "bef9b9c64f0a002d00320c22e1d220341aca3c4704b09d6bfd953f30044ed44b",
+ "AF-P43243-F1-model_v6.pdb": "d1a77c8588b00231b6f3c002309d77a323b83e4551a2f1678751ffdf5e22926f",
+ "AF-P49768-F1-model_v6.pdb": "07d7235f72948937290bd01e076effd270e361f7d288950abb00b91626626ccf",
+ "AF-P49810-F1-model_v6.pdb": "7911dde566ba4450ea9c11acc6231a336a8e2598d2e34ec806af6244e145f5fe",
+ "AF-P50995-F1-model_v6.pdb": "f5b816c326d00648013f45d8316a5db929de0c12b3a2b2c3f7f2683a23fc2b63",
+ "AF-P55072-F1-model_v6.pdb": "ab6e263d116bbe487d9322e62a17c1b2afdcb4ff62ddf6fc7a1df9536d1b6b5d",
+ "AF-Q12840-F1-model_v6.pdb": "4a4d9248ecf3233d1c02712bb976701a45d58ddedc5aafea26798dbb8a75a16d",
+ "AF-Q13148-F1-model_v6.pdb": "bc613cf7e5082034080715b783822b76348204cc79b469a36fa2ad39583fe4cb",
+ "AF-Q13501-F1-model_v6.pdb": "82dd4526160660667d9c41793d08203bacd049ae1eec5c18205dda9bfd287460",
+ "AF-Q5S007-F1-model_v6.pdb": "a17abab9d68b928eb027c5b5cef2ef937c62186fb4ba96b545212a96898e521a",
+ "AF-Q8WYQ3-F1-model_v6.pdb": "b4d241cf393635e2c18b565c9af0309ca951363e86bf00b4910aa7f8195372aa",
+ "AF-Q96CV9-F1-model_v6.pdb": "80701bffabca10c8da66783db71aa5e30ddc6a0e7ef03f34f1134452c5d94d06",
+ "AF-Q96LT7-F1-model_v6.pdb": "2b7ca70e867f97d636caf753216ad7c6e594d7094862a54237cb4c7299e25ccc",
+ "AF-Q96PY6-3-F1-model_v6.pdb": "86e488331cb99d022e8f8bf34c9d7d763c96b8a629d794f53a85858f8a3e1308",
+ "AF-Q96QK1-F1-model_v6.pdb": "c3ecc8ffc630e8c510e9f068e12181c4fbb4465c27de85628b22b0508272c4e3",
+ "AF-Q99497-F1-model_v6.pdb": "a652d67b17528da0c92a639cf99e4d52dfd3477242e09e6f514fba4c980fa217",
+ "AF-Q9BXM7-F1-model_v6.pdb": "4be3d76db0d377ae9eee96522c7c286153bb6a370ed36ea6f4aaab30a13768ba",
+ "AF-Q9NZC2-F1-model_v6.pdb": "0aa26280e415c931f88c67ccc68876c7effab51b04a6bb34a71db17782c83d26",
+ "AF-Q9UHD2-F1-model_v6.pdb": "3b5f25587294b340eaacb99bed01a7a4b5522edfda071d1d82fe681fcd27d2f2",
+ "AF-Q9UHD9-F1-model_v6.pdb": "0c0a0719a364a56d121e87fa39206ca8388b02677872b25278d8737f5291bb5a",
+ "AF-Q9UQN3-F1-model_v6.pdb": "c5bde26522e228a7f37865a1ec2b01a1cec4bac35ba9350493b5f61b28f49c1b"
+};
+const bands=[['#0053d6','Very high','90–100'],['#65cbf3','Confident','70 to <90'],['#ffdb13','Low','50 to <70'],['#ff7d45','Very low','<50']];
+const band=b=>b>=90?0:b>=70?1:b>=50?2:3;
+let mol, molTicket=0, molLib, molView, molFile, molPoints=[], molActive=false;
+function loadMolecularViewer(){
+ if(window.$3Dmol)return Promise.resolve();
+ if(!molLib)molLib=new Promise((ok,fail)=>{
+   const tag=document.createElement('script');
+   tag.src='structures/3Dmol-min.js?v=2.5.3';
+   tag.integrity='sha256-vPQiE3o0tOIGQTqKg6Z8JKGs6E4oK/OxZPa9pq60KiA=';
+   tag.onload=()=>window.$3Dmol?ok():fail(Error('Library unavailable'));
+   tag.onerror=()=>fail(Error('Library unavailable'));document.head.append(tag)
+ }).catch(err=>{molLib=null;throw err});
+ return molLib
+}
+async function modelBytes(name){
+ const res=await fetch('structures/'+name);
+ if(!res.ok)throw Error('Model unavailable');
+ return await res.arrayBuffer();
+}
+function resetMolecule(){
+ mol.removeAllShapes();mol.setView(molView.slice());mol.render();
+ $('mol-slider').value=1;$('mol-readout').textContent='Choose a position';
+}
+function inspectResidue(i){
+ const pt=molPoints[i-1];if(!pt)return;
+ $('mol-slider').value=i;
+ $('mol-readout').textContent=pt.resn+' '+i+' · pLDDT '+pt.b.toFixed(2)+' · '+bands[band(pt.b)][1];
+ if(molActive){
+  mol.removeAllShapes();
+  mol.addSphere({center:{x:pt.x,y:pt.y,z:pt.z},radius:2.1,color:'#941456',opacity:0.94});
+  mol.render();
+ }
+}
+function manipulate(cmd){
+ if(!molActive)return;
+ if(cmd==='reset'){resetMolecule();return}
+ if(cmd==='plus'||cmd==='minus')mol.zoom(cmd==='plus'?1.22:1/1.22);
+ else mol.rotate(cmd==='left'||cmd==='up'?-12:12,cmd==='up'||cmd==='down'?'x':'y');
+ mol.render();
+}
+function resetScene(){
+ molActive=false;molPoints=[];
+ if(mol && $('mol-dialog').open)mol.clear();
+ if(molFile)URL.revokeObjectURL(molFile);
+ molFile=null;$('mol-pdb').hidden=true;$('mol-pdb').removeAttribute('href');
+ $('mol-strip').hidden=true;$('mol-buttons').hidden=true;
+}
+$('mol-close').onclick=()=>$('mol-dialog').close();
+$('mol-dialog').addEventListener('close',()=>{molTicket++;resetScene()});
+$('mol-buttons').onclick=e=>{if(e.target.dataset.mol)manipulate(e.target.dataset.mol)};
+$('mol-slider').oninput=e=>inspectResidue(+e.target.value);
+$('mol-view').onkeydown=e=>{
+ const cmd={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down','+':'plus','=':'plus','-':'minus',Home:'reset'}[e.key];
+ if(cmd){e.preventDefault();manipulate(cmd)}
+};
+function residueStrip(points){
+ const track=$('mol-track'),canvas=track.getContext('2d');track.width=points.length;
+ points.forEach((p,i)=>{canvas.fillStyle=bands[band(p.b)][0];canvas.fillRect(i,0,1,track.height)});
+ $('mol-slider').max=points.length;$('mol-slider').value=1;
+ $('mol-readout').textContent='Choose a position';$('mol-length').textContent=points.length;
+ $('mol-strip').hidden=false;
+}
+async function openStructure(s){
+ const ticket=++molTicket;
+ resetScene();
+ const id=s.model_entity_id, file=id+'-model_v'+s.model_version+'.pdb';
+ const current=()=>ticket===molTicket && $('mol-dialog').open;
+ $('mol-title').textContent=label(key(s.gene_symbol))+' · Predicted structure';
+ $('mol-id').textContent=id+' · v'+s.model_version+' · '+s.model_length+' residues';
+ $('mol-source').href='https://alphafold.ebi.ac.uk/entry/'+encodeURIComponent(id);
+ $('mol-legend').innerHTML=bands.map(([c,a,b])=>'<div><i style="background:'+c+'"></i><b>'+a+'</b><span>'+b+'</span></div>').join('');
+ $('mol-stat').textContent='Residues below pLDDT 50 · '+fmt(s.pct_lt50,2)+'%';
+ $('mol-iso').hidden=s.model_length===s.uniprot_length;
+ $('mol-iso').textContent='Isoform '+id.slice(3,-3)+' has '+s.model_length+' residues. The Atlas UniProt reference has '+s.uniprot_length+'. Positions here use model numbering.';
+ $('mol-wait').hidden=false;$('mol-wait').textContent='Loading the verified model…';
+ $('mol-dialog').showModal();$('mol-dialog').scrollTop=0;
+ try{
+  if(!Object.hasOwn(pinnedPdb,file))throw Error('Unknown model');
+  const bytes=await modelBytes(file);
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(digest!==pinnedPdb[file])throw Error('Model mismatch');
+  if(!current())return;
+  const pdb=new TextDecoder().decode(bytes);
+  const points=pdb.split('\n').filter(l=>l.startsWith('ATOM  ')&&l.slice(12,16).trim()==='CA').map(l=>({resn:l.slice(17,20).trim(),resi:+l.slice(22,26),x:+l.slice(30,38),y:+l.slice(38,46),z:+l.slice(46,54),b:+l.slice(60,66)}));
+  const low=points.filter(x=>x.b<50).length;
+  if(points.length!==+s.model_length||Math.abs(low*100/points.length-Number(s.pct_lt50))>1e-6||points.some((p,i)=>p.resi!==i+1))throw Error('Residue mismatch');
+  molFile=URL.createObjectURL(new Blob([bytes],{type:'chemical/x-pdb'}));
+  $('mol-pdb').href=molFile;$('mol-pdb').download=file;$('mol-pdb').hidden=false;
+  molPoints=points;residueStrip(points);
+  $('mol-stat').innerHTML='<strong>'+low+' of '+points.length+' residues</strong> ('+fmt(s.pct_lt50,2)+'%) have pLDDT below 50.';
+  try {
+   await loadMolecularViewer();if(!current())return;
+   if(!mol)mol=window.$3Dmol.createViewer($('mol-view'),{backgroundColor:'#f8fafc',antialias:true});
+   mol.resize();mol.clear();
+   const m=mol.addModel(pdb,'pdb',{keepH:false});
+   if(m.selectedAtoms({atom:'CA'}).length!==points.length)throw Error('Renderer count mismatch');
+   mol.setStyle({},{cartoon:{colorfunc:a=>bands[band(a.b)][0],arrows:true}});
+   mol.setClickable({atom:'CA'},true,atom=>inspectResidue(atom.resi));
+   mol.setView([0,0,0,0,0,0,0,1]);mol.zoomTo();
+   // Fit the backbone in the available area with the default 3Dmol 2.5.3 camera.
+   const dims=['x','y','z'].map(k=>{const all=points.map(p=>p[k]);return [Math.min(...all),Math.max(...all)]});
+   const [cx,cy,cz]=dims.map(([lo,hi])=>(lo+hi)/2);
+   const aspect=$('mol-view').clientWidth/$('mol-view').clientHeight;
+   const distance=Math.max(...points.map(p=>p.z-cz+Math.max((Math.abs(p.x-cx)+2)/aspect,Math.abs(p.y-cy)+2)/(.79*Math.tan(Math.PI/18))));
+   mol.setView([-cx,-cy,-cz,150-distance,0,0,0,1]);mol.render();
+   molView=mol.getView();molActive=true;$('mol-wait').hidden=true;$('mol-buttons').hidden=false;
+  }catch(err){
+   if(current())$('mol-wait').textContent='3D rendering unavailable. Check WebGL and the viewer files. The confidence strip and verified PDB download remain available.';
+  }
+ }catch(err){
+  if(current())$('mol-wait').textContent='The model could not be loaded or verified. Check the structures folder or open AlphaFold DB.';
+ }
+}
+
 init().catch(err=>{console.error(err);$('app').hidden=true;$('status').hidden=false;$('status').textContent='The Atlas release could not be verified. Reload after deployment or check the files in the repository.'});

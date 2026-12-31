@@ -4,8 +4,8 @@
 <title>Protein explorer | NeuroMisfoldome Atlas</title>
 <meta name="description" content="Explore evidence profiles, research priorities and neural expression for 34 proteins associated with neurodegeneration. Compare proteins and download the versioned Atlas data.">
 <link rel="canonical" href="https://ngchenseng.github.io/neuromisfoldome-atlas-browser/">
-<link rel="stylesheet" href="style.css?v=cf319f36c0fc-guide1-map1"><link rel="icon" href="assets/mark.svg">
-<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=cf319f36c0fc-guide1-map1"></script>
+<link rel="stylesheet" href="style.css?v=cf319f36c0fc-guide1-map1-3d1"><link rel="icon" href="assets/mark.svg">
+<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=cf319f36c0fc-guide1-map1-3d1"></script>
 </head><body>
 <a class="skip" href="#q">Skip to search</a>
 <header><div class="wrap top"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="37" height="37">NeuroMisfoldome <span>Atlas</span></a>
@@ -39,4 +39,35 @@
 </div></main>
 <dialog id="modal" aria-labelledby="title"><div class="modalhead"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
 <div id="notice" role="status" hidden></div>
+<dialog id="mol-dialog" aria-labelledby="mol-title">
+ <div class="modalhead"><div><h2 id="mol-title">Predicted structure</h2><div id="mol-id"></div></div><button id="mol-close" aria-label="Close structure viewer" autofocus>×</button></div>
+ <div class="mol-layout">
+  <section class="mol-left" aria-label="Interactive model">
+   <div class="mol-frame">
+    <div id="mol-view" tabindex="0" aria-label="3D predicted structure. Arrow keys rotate. Plus and minus zoom. Home resets."></div>
+    <div id="mol-wait" role="status">Loading model…</div>
+    <div class="mol-buttons" id="mol-buttons">
+     <button data-mol="minus" aria-label="Zoom out">−</button><button data-mol="plus" aria-label="Zoom in">+</button>
+     <button data-mol="reset">Reset view</button>
+    </div>
+   </div>
+   <div class="mol-hint">Drag to rotate · Scroll or pinch to zoom · Select a residue</div>
+   <div id="mol-strip" hidden>
+    <div class="mol-row"><label for="mol-slider">Model residue</label><output id="mol-readout" for="mol-slider"></output></div>
+    <div class="mol-seq"><canvas height="22" id="mol-track" aria-hidden="true"></canvas><input type="range" id="mol-slider" min="1" value="1" aria-label="Model residue number"></div>
+    <div class="mol-row mol-ends"><span>1</span><span id="mol-length"></span></div>
+   </div>
+  </section>
+  <section class="mol-info">
+   <h3>Local model confidence</h3>
+   <p>pLDDT measures confidence in each residue’s predicted position within its local structure.</p>
+   <div id="mol-legend"></div>
+   <div id="mol-stat"></div>
+   <p id="mol-iso" hidden></p>
+   <p>Low confidence alone does not establish disorder. The model does not determine the Atlas recommendation.</p>
+   <div class="mol-links"><a id="mol-pdb" hidden>Download PDB</a><a id="mol-source" target="_blank" rel="noopener noreferrer">AlphaFold DB ↗</a></div>
+  </section>
+ </div>
+ <div class="mol-credit">Predicted model · AlphaFold DB, Google DeepMind and EMBL-EBI · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Viewer <a href="https://3dmol.org/" target="_blank" rel="noopener">3Dmol.js</a> · <a id="mol-notices" href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser/blob/main/structures/README.md" target="_blank" rel="noopener">Sources and licenses</a></div>
+</dialog>
 </body></html>
