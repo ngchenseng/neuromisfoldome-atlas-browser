@@ -1,6 +1,0 @@
-gene_order_index,gene_symbol,n_paired_donors,donors_detected_in_both_populations,minimum_raw_count_vulnerable,minimum_raw_count_comparator,median_fraction_cells_detected_vulnerable,median_fraction_cells_detected_comparator,detection_fraction,minimum_detected_donors_required,well_detected_gene_eligible
-0,APP,9,9,2701.0,178.0,1.0,1.0,1.0,8,True
-1,PSEN1,9,9,256.0,21.0,0.8561643835616438,0.7777777777777778,1.0,8,True
-2,PSEN2,9,9,15.0,1.0,0.2427184466019417,0.1521739130434782,1.0,8,True
-3,APOE,9,7,6.0,0.0,0.0726495726495726,0.074074074074074,0.7777777777777778,8,False
-4,TREM2,9,0,0.0,0.0,0.0,0.0,0.0,8,False
