@@ -1,0 +1,183 @@
+{
+  "revision": "S26a-r1",
+  "browser": "1.4.0",
+  "provenance": "Pre-generated AI-assisted text based on S26a-r1. Research considerations are suggestions. No inference service runs in the browser. No author endorsement is implied.",
+  "sources": [
+    "expression/neural_expression_context_v1.csv",
+    "atlas_views_v1.json",
+    "expression/source/8a/figure8A_median_tpm_matrix_v1.csv",
+    "neuromisfoldome_atlas_release_table_v1.csv"
+  ],
+  "proteins": {
+    "LRRK2": {
+      "gene": "LRRK2",
+      "context": "LRRK2 RNA peaked in the OPC/COP class, followed by microglia/macrophages. The leading class remained the same each time one Allen donor was omitted.",
+      "consideration": "Compare these two cell classes when choosing a model. The regional peak in frontal cortex cannot identify which cells account for that tissue signal."
+    },
+    "PRKN": {
+      "gene": "PRKN",
+      "context": "Astrocytes and OPC/COP cells had similar mean PRKN RNA levels. Astrocytes ranked first in every donor omission despite the small difference.",
+      "consideration": "Keep both glial classes in view. A consistent rank can coexist with a small difference in expression."
+    },
+    "APP": {
+      "gene": "APP",
+      "context": "Oligodendrocytes had the highest mean APP RNA expression, followed by endothelial cells. Among the GTEx tissues, frontal cortex ranked first and cervical spinal cord second.",
+      "consideration": "Check which cell classes a study samples before interpreting differences between tissues. The two reference datasets do not identify the cellular source of a regional peak."
+    },
+    "KIF5A": {
+      "gene": "KIF5A",
+      "context": "The Allen category “Other neuron” narrowly led excitatory neurons for KIF5A RNA. It retained first place in only two of four donor omissions.",
+      "consideration": "Examine both neuronal groups before choosing a model. The broad “Other neuron” label cannot resolve a specific neuronal subtype."
+    },
+    "NEK1": {
+      "gene": "NEK1",
+      "context": "NEK1 RNA peaked in astrocytes in all four donor omissions. The next highest class, ependymal/epithelial cells, had limited sampling support.",
+      "consideration": "Give the sampling difference particular attention when comparing the two leading classes. The ordering alone provides little information about disease vulnerability."
+    },
+    "TARDBP": {
+      "gene": "TARDBP",
+      "context": "Microglia/macrophages had the highest mean TARDBP RNA expression, followed by oligodendrocytes. The leading class changed in one donor omission.",
+      "consideration": "Consider both cell classes when interpreting assay coverage. A record in each assay resource does not establish that either cellular context was tested."
+    },
+    "SQSTM1": {
+      "gene": "SQSTM1",
+      "context": "Mural/VLMC and endothelial cells ranked first and second for SQSTM1 RNA. The mural/VLMC class retained its lead in all four donor omissions.",
+      "consideration": "The two vascular cell classes offer a useful comparison. Check whether existing assay records specify the cellular setting of interest."
+    },
+    "GRN": {
+      "gene": "GRN",
+      "context": "GRN RNA peaked in microglia/macrophages in the Allen reference and in cervical spinal cord among GTEx tissues. The leading cell class persisted across all four donor omissions.",
+      "consideration": "Check whether existing assays address a microglial context. The two expression profiles cannot establish which cells account for the spinal cord signal."
+    },
+    "MAPT": {
+      "gene": "MAPT",
+      "context": "Excitatory neurons and astrocytes had similar mean MAPT RNA levels. Excitatory neurons ranked first in all four donor omissions.",
+      "consideration": "The narrow gap warrants considering both cell classes. For variant work, check the MAPT isoform and residue numbering before comparing records."
+    },
+    "VCP": {
+      "gene": "VCP",
+      "context": "Endothelial cells led the VCP RNA profile, followed by mural/VLMC cells. The two highest regional medians came from the cerebellar hemisphere and cerebellum.",
+      "consideration": "Separate tissue selection from cell selection. The GTEx measurements cannot attribute the cerebellar signal to either vascular cell class."
+    },
+    "MATR3": {
+      "gene": "MATR3",
+      "context": "Mural/VLMC cells led the MATR3 RNA profile in all four donor omissions. The second-ranked lymphoid immune class had limited sampling support.",
+      "consideration": "Inspect expression levels alongside ranks. A reproducible first place does not establish that transcript abundance is sufficient for a particular readout."
+    },
+    "TBK1": {
+      "gene": "TBK1",
+      "context": "TBK1 RNA was highest in microglia/macrophages, with endothelial cells second. Microglia/macrophages retained first place in every donor omission.",
+      "consideration": "For follow-up, check which cellular settings existing TBK1 assays cover. Reference RNA levels alone cannot determine the functional effect of a variant."
+    },
+    "ANXA11": {
+      "gene": "ANXA11",
+      "context": "ANXA11 RNA levels were close in mural/VLMC cells and microglia/macrophages. Regional medians in frontal cortex and cortex were also similar.",
+      "consideration": "Both rankings depend on small differences. Examine the donor ranges before selecting a single cell class on the basis of its rank."
+    },
+    "PSEN1": {
+      "gene": "PSEN1",
+      "context": "Oligodendrocytes led the PSEN1 RNA profile in every donor omission. Cervical spinal cord had the highest regional median, followed by substantia nigra.",
+      "consideration": "Treat these as separate observations. Establishing which spinal cell types express PSEN1 would require measurements resolved by both tissue and cell class."
+    },
+    "SOD1": {
+      "gene": "SOD1",
+      "context": "The lymphoid immune class had the highest mean SOD1 RNA level and limited sampling support. Oligodendrocytes ranked second with stronger sampling support.",
+      "consideration": "Check donor coverage before prioritizing the leading class. An RNA expression rank cannot establish a cell type’s sensitivity to SOD1 variants."
+    },
+    "OPTN": {
+      "gene": "OPTN",
+      "context": "Endothelial cells ranked first for OPTN RNA, followed by excitatory neurons. Endothelial cells retained first place in three of four donor omissions.",
+      "consideration": "Keep the endothelial and neuronal profiles in view. Neither the expression rank nor the Atlas state settles which experimental setting to prioritize."
+    },
+    "FUS": {
+      "gene": "FUS",
+      "context": "Microglia/macrophages retained the highest FUS RNA level in all four donor omissions. Mural/VLMC cells ranked second in the full reference profile.",
+      "consideration": "A consistent RNA peak can guide the choice of cell classes to compare. Evaluating protein localization or aggregation requires separate evidence."
+    },
+    "PSEN2": {
+      "gene": "PSEN2",
+      "context": "Mural/VLMC cells ranked first for PSEN2 RNA in three of four donor omissions. The next highest class in the full profile, lymphoid immune cells, had limited sampling support.",
+      "consideration": "Examine donor ranges for both classes before interpreting their separation. Sampling support differs between the two groups."
+    },
+    "VPS35": {
+      "gene": "VPS35",
+      "context": "Inhibitory neurons narrowly led microglia/macrophages for VPS35 RNA. The lead persisted in three of four donor omissions.",
+      "consideration": "A comparison across neuronal and non-neuronal contexts may be more informative than selecting the first-ranked class alone."
+    },
+    "APOE": {
+      "gene": "APOE",
+      "context": "Astrocytes had the highest mean APOE RNA expression, followed by microglia/macrophages. Astrocytes retained first place in all four donor omissions.",
+      "consideration": "Both classes are candidates for comparative work. The substantia nigra peak in GTEx cannot establish where astrocytes express the most APOE."
+    },
+    "PINK1": {
+      "gene": "PINK1",
+      "context": "Endothelial cells led the PINK1 RNA profile in all four donor omissions. Excitatory neurons ranked second in the full reference profile.",
+      "consideration": "Compare endothelial and neuronal expression before extrapolating from tissue measurements. Reference RNA levels do not identify selectively vulnerable neurons."
+    },
+    "UBQLN2": {
+      "gene": "UBQLN2",
+      "context": "Endothelial cells and oligodendrocytes had similar mean UBQLN2 RNA levels. Endothelial cells retained the lead in three of four donor omissions.",
+      "consideration": "Inspect the two donor ranges together. The small difference in mean expression offers limited grounds for choosing one cellular context."
+    },
+    "SNCA": {
+      "gene": "SNCA",
+      "context": "Microglia/macrophages narrowly led excitatory neurons for SNCA RNA. The leading class retained its rank in only two of four donor omissions.",
+      "consideration": "Interpret the ordering cautiously. ProteinGym coverage does not resolve which cell class is most informative for a specific variant."
+    },
+    "TIA1": {
+      "gene": "TIA1",
+      "context": "OPC/COP cells and oligodendrocytes ranked first and second for TIA1 RNA. Their mean levels were close, and OPC/COP cells led in every donor omission.",
+      "consideration": "Include both classes when examining the glial expression profile. Cross-sectional measurements cannot establish a change during cell maturation."
+    },
+    "TREM2": {
+      "gene": "TREM2",
+      "context": "The microglia/macrophage class clearly led the TREM2 RNA profile in every donor omission. The next highest class, lymphoid immune cells, had limited sampling support.",
+      "consideration": "The leading class combines microglia and macrophages. Distinguishing their contributions requires more detailed cell annotations."
+    },
+    "CHCHD10": {
+      "gene": "CHCHD10",
+      "context": "The “Other neuron” category narrowly led inhibitory neurons for CHCHD10 RNA. It retained its position in only two of four donor omissions.",
+      "consideration": "Both cell rank and Atlas state warrant caution. The state was retained in 680 of 1,000 feature resamples, below the 0.70 stability threshold."
+    },
+    "PRNP": {
+      "gene": "PRNP",
+      "context": "Ependymal/epithelial cells had the highest mean PRNP RNA level in every donor omission, although this class had limited sampling support. Inhibitory neurons ranked second.",
+      "consideration": "Consider sample representation alongside rank stability. The combined ependymal/epithelial label also limits interpretation at finer cellular resolution."
+    },
+    "C9ORF72": {
+      "gene": "C9ORF72",
+      "context": "C9orf72 RNA peaked in microglia/macrophages in all four donor omissions. Regional medians were nearly identical in the cerebellar hemisphere and cerebellum.",
+      "consideration": "Check whether finer cell annotations support the combined microglia/macrophage signal before assigning it to either population."
+    },
+    "CHMP2B": {
+      "gene": "CHMP2B",
+      "context": "Oligodendrocytes led the CHMP2B RNA profile across all four donor omissions. Cervical spinal cord had the highest regional median in GTEx.",
+      "consideration": "The two observations motivate distinct questions. Assessing oligodendrocyte expression within spinal cord requires cell-resolved measurements from that tissue."
+    },
+    "HNRNPA1": {
+      "gene": "HNRNPA1",
+      "context": "Oligodendrocytes narrowly led mural/VLMC cells for HNRNPA1 RNA. The leading class retained its rank in three of four donor omissions.",
+      "consideration": "Compare both cell classes before selecting a model. Their similar mean RNA levels provide little basis for assuming preferential expression in either class."
+    },
+    "GBA1": {
+      "gene": "GBA1",
+      "context": "Microglia/macrophages and excitatory neurons had similar mean GBA1 RNA levels. Microglia/macrophages ranked first in three of four donor omissions.",
+      "consideration": "Inspect both classes and their donor ranges. The small separation leaves uncertainty about which cellular context to prioritize."
+    },
+    "HNRNPA2B1": {
+      "gene": "HNRNPA2B1",
+      "context": "Endothelial and lymphoid immune cells had nearly identical mean HNRNPA2B1 RNA levels. Sampling support was more limited for the lymphoid immune class.",
+      "consideration": "Assess the number of nuclei and the donor ranges together. A small difference in rank should carry little weight in selecting a model."
+    },
+    "PARK7": {
+      "gene": "PARK7",
+      "context": "Mural/VLMC cells led the PARK7 RNA profile in all four donor omissions. Endothelial cells ranked second, and the highest regional median occurred in the cerebellar hemisphere.",
+      "consideration": "Consider the two vascular classes together. Whole-tissue measurements do not establish how much either class contributes to regional expression."
+    },
+    "PFN1": {
+      "gene": "PFN1",
+      "context": "Lymphoid immune cells led the PFN1 RNA profile in all four donor omissions and had limited sampling support. Mural/VLMC cells ranked second.",
+      "consideration": "Check representation of the lymphoid immune class in an independent reference before relying on its rank for cell selection."
+    }
+  }
+}
