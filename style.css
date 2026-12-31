@@ -98,3 +98,57 @@ dialog{width:min(940px,95vw);max-height:90vh;overflow:auto;padding:0;color:var(-
 .tissue-bar i{display:block;height:100%;background:#90a7ba}
 .tissues li:first-child i{background:#235fa7}
 @media(max-width:390px){.gtex{padding:10px}.peak strong{font-size:15px}.peak span{font-size:13px}.next{grid-template-columns:1fr auto;text-align:left}.next>span:first-child{grid-column:1/-1}}
+
+/* AlphaFold structure explorer */
+.structure-row{border:1px solid #d4e4e6;border-radius:9px;margin:12px 0 14px;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#f3f9f9;padding:10px 12px}
+.structure-row strong{font-size:13px;display:block}
+.structure-row small{display:block;font-size:12px}
+.structure-row button{padding:6px 10px}
+#mol-dialog{width:min(960px,96vw);max-height:94vh;max-height:94dvh}
+#mol-title{line-height:1.25}
+#mol-id{font-size:13px;color:var(--muted);margin-top:3px}
+#mol-close{font-size:23px;line-height:1;padding:3px 8px}
+.mol-layout{display:grid;grid-template-columns:minmax(0,1fr) 294px;gap:21px;padding:18px 22px 13px}
+.mol-frame{height:clamp(315px,47vh,500px);position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f8fafc}
+#mol-view{position:absolute;inset:0;touch-action:none;cursor:grab}
+#mol-view:active{cursor:grabbing}
+#mol-view:focus-visible{outline:2px solid var(--sea);outline-offset:-3px}
+#mol-view canvas{display:block}
+#mol-wait{position:absolute;inset:0;padding:12% 10%;background:#f4f8fb;color:var(--ink2);text-align:center;align-content:center;z-index:2}
+.mol-buttons{position:absolute;bottom:10px;right:10px;display:flex;gap:5px}
+.mol-buttons button{padding:4px 10px;min-width:34px;min-height:32px;font-size:12px}
+.mol-buttons button:not(:last-child){font-size:18px;line-height:1}
+.mol-hint{font-size:12px;text-align:center;margin:8px 0 15px;color:var(--muted)}
+.mol-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:13px}
+#mol-readout{font-weight:650}
+.mol-ends{font-size:11px;color:var(--muted)}
+.mol-seq{position:relative;margin:4px 0;height:26px}
+#mol-track{position:absolute;width:calc(100% - 14px);left:7px;top:6px;height:14px;border-radius:3px}
+#mol-slider{position:absolute;inset:0;height:26px;appearance:none;background:transparent;cursor:ew-resize;padding:0;margin:0;touch-action:pan-y}
+#mol-slider::-webkit-slider-thumb{appearance:none;width:14px;height:23px;border:2px solid #112d40;background:#ffffff7a;box-shadow:0 0 0 1px white;border-radius:4px}
+#mol-slider::-moz-range-thumb{width:10px;height:20px;border:2px solid #112d40;background:#ffffff7a;box-shadow:0 0 0 1px white;border-radius:4px}
+#mol-slider::-moz-range-track{background:transparent}
+#mol-slider:focus-visible{outline:2px solid var(--sea);outline-offset:1px}
+.mol-info h3{font-size:17px;margin:0 0 5px}
+.mol-info p{font-size:13px;line-height:1.5;margin:5px 0 12px}
+#mol-legend>div{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:8px;padding:6px 0;font-size:13px;border-bottom:1px solid #eaf0f4}
+#mol-legend i{height:12px;width:12px;border-radius:3px;box-shadow:inset 0 0 0 1px #1232}
+#mol-legend span{color:var(--muted)}
+#mol-stat{padding:10px 12px;background:#f2f6fa;border-radius:7px;margin:13px 0;line-height:1.55;font-size:13px}
+#mol-iso{padding-left:9px;border-left:3px solid #b58941;color:#60460c}
+.mol-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px;font-weight:600}
+#mol-pdb{background:var(--sea);color:white;padding:8px 12px;border-radius:6px}
+.mol-credit{border-top:1px solid var(--line);color:var(--muted);padding:11px 22px;font-size:12px}
+@media(max-width:790px){
+ #mol-dialog .modalhead{padding:10px 13px}
+ #mol-title{font-size:18px}
+ #mol-id{font-size:12px}
+ .mol-layout{grid-template-columns:100%;gap:14px;padding:12px}
+ .mol-frame{height:clamp(230px,39vh,355px)}
+ .mol-credit{padding:10px 12px}
+ .mol-hint{margin:5px 0 9px}
+ .mol-buttons{bottom:6px;right:6px}
+}
+
+/* Retain a nonzero WebGL surface for the shared viewer between openings. */
+#mol-dialog:not([open]){display:block;position:fixed;visibility:hidden;pointer-events:none;inset:0}
