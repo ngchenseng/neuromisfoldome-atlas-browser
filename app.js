@@ -1,9 +1,9 @@
 'use strict';
 const $=id=>document.getElementById(id), safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=(x,d=3)=>Number(x).toFixed(d);
 const regionalHash='a85e34444ca58759646d59d24b699832670e69a36f9d884db760962c7cee46f2';
-const paths={regional:'expression/source/8a/figure8A_median_tpm_matrix_v1.csv',decision:'decision_inputs.csv',browser:'neuromisfoldome_atlas_browser_table_v1.csv',release:'neuromisfoldome_atlas_release_table_v1.csv',dict:'data_dictionary.csv',mis:'phase11_misfolding_annotation_table_v2_refined.csv',expert:'figureS10B_structured_atlas_vs_expert_master_table_v1.csv',structure:'structural_context.csv',neural:'expression/neural_expression_context_v1.csv',disease:'expression/disease_neuronal_context_v1.csv',archive:'expression/neuromisfoldome_expression_source_data_v1.zip',metadata:'release_metadata_v1.json'};
-const rev='cf319f36c0fc', rank='Priority rank',state='Atlas state',action='Recommended action',st='Bootstrap stability', filters={disease:'Disease class',action,cohort:'Cohort status'}, titles=['All disease classes','All recommended actions','Both cohorts'],names={A:'Discovery-first',B:'Assay-build',C:'Reference-linked'}, id=r=>r.Gene,letter=r=>r[state][6],key=x=>String(x).trim().toUpperCase(),label=x=>x==='C9ORF72'?'C9orf72':x;
-let regional,decisions,meta,data,source,refs,neur,contrasts,dict,visible,keys,focusGene='',chosen=[],mode='Evidence',order=rank,asc=true,L='',page='',diff=false,timer;
+const paths={views:'atlas_views_v1.json',reports:'protein_reports_v1.json',regional:'expression/source/8a/figure8A_median_tpm_matrix_v1.csv',decision:'decision_inputs.csv',browser:'neuromisfoldome_atlas_browser_table_v1.csv',release:'neuromisfoldome_atlas_release_table_v1.csv',dict:'data_dictionary.csv',mis:'phase11_misfolding_annotation_table_v2_refined.csv',expert:'figureS10B_structured_atlas_vs_expert_master_table_v1.csv',structure:'structural_context.csv',neural:'expression/neural_expression_context_v1.csv',disease:'expression/disease_neuronal_context_v1.csv',archive:'expression/neuromisfoldome_expression_source_data_v1.zip',metadata:'release_metadata_v1.json'};
+const rev='6f2b9161ffe5', rank='Priority rank',state='Atlas state',action='Recommended action',st='Bootstrap stability', filters={disease:'Disease class',action,cohort:'Cohort status'}, titles=['All disease classes','All recommended actions','Both cohorts'],names={A:'Discovery-first',B:'Assay-build',C:'Reference-linked'}, id=r=>r.Gene,letter=r=>r[state][6],key=x=>String(x).trim().toUpperCase(),label=x=>x==='C9ORF72'?'C9orf72':x;
+let atlasViews,regional,decisions,meta,data,source,refs,neur,contrasts,dict,visible,keys,focusGene='',chosen=[],mode='Evidence',order=rank,asc=true,L='',page='',diff=false,timer;
 const publicPath=location.protocol==="file:"?"https://ngchenseng.github.io/neuromisfoldome-atlas-browser/":location.origin+location.pathname;
 const url=new URL(location.href),params=url.searchParams,record=g=>data.find(r=>id(r)===key(g)),find=(arr,g)=>arr?.find(r=>key(r.gene_symbol)===g),badge=l=>'<span class="badge" style="--tone:var(--'+l+')">'+l+'</span>',pair=(k,v)=>'<div class="pair"><span>'+safe(k)+'</span><strong>'+safe(v)+'</strong></div>';
 function notify(msg){let e=$('notice'); $('modal').open?$('modal').append(e):document.body.append(e); e.textContent=msg;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,2600)}
@@ -16,7 +16,7 @@ async function load(k){
  const bytes=await res.arrayBuffer();
  if(!crypto.subtle)throw Error('Use HTTPS or localhost for release verification');{const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
  if(k==='metadata'?hash.slice(0,12)!==rev:hash!==(k==='regional'?regionalHash:meta.hashes[paths[k]]))throw Error('Release mismatch in '+k)}
- const s=new TextDecoder().decode(bytes);if(k==='metadata')return JSON.parse(s);
+ const s=new TextDecoder().decode(bytes);if(['metadata','views','reports'].includes(k))return JSON.parse(s);
  const result=Papa.parse(s,{header:true,skipEmptyLines:'greedy'});if(result.errors.length)throw Error('Invalid table '+k);return result.data
 }
 function sync(){
@@ -47,12 +47,15 @@ function render(top=false){
 function rationale(r){
  const x=find(decisions,id(r));if(!x)return '';
  const text=r[action]==='Build assay coverage'?'Assay support ('+fmt(x.assay_support_norm)+') was below 0.35 and clinical anchoring ('+fmt(x.clinical_anchor_norm)+') met the 0.50 threshold for assay development.':r[action]==='Discovery-focused follow-up'?'Clinical anchoring ('+fmt(x.clinical_anchor_norm)+') fell below the 0.50 threshold for assay development. The model-backed discovery component ('+fmt(x.model_backed_discovery_component)+') met the 0.50 discovery threshold.':'Assay support ('+fmt(x.assay_support_norm)+') exceeded the assay-sparsity cutoff of 0.35. The model-backed discovery component ('+fmt(x.model_backed_discovery_component)+') was below 0.50. No earlier rule applied.';
+ if(atlasViews)return '<button class="vx-why" data-panel="why" aria-haspopup="dialog">Why this recommendation? <span>→</span></button>';
  return '<details><summary>Why this recommendation?</summary><p>'+text+'</p><p>These are research priorities for this release. State membership alone does not determine the action.</p></details>'
 }
 function evidence(r){
  const raw=find(source,id(r));const n=Math.round(raw.evidence_completeness_score*7);
- return '<h3>Evidence profile</h3>'+['Readiness','Opportunity','Evidence completeness','Clinical anchoring','Population representation','Assay support','Assay gap',st].map(k=>'<div class="measure"><span>'+k+'</span><span class="track"><i style="width:'+r[k]*100+'%"></i></span><strong>'+fmt(r[k])+'</strong></div>').join('')+
- '<p class="note">'+n+' of 7 layers present. Baseline state retained in '+Math.round(1000*r[st]).toLocaleString('en-US')+' of 1,000 feature bootstrap replicates with fixed reference centroids.</p>'+
+ const flags=atlasViews?.[id(r)].layers;
+ const strip=flags?'<button class="vx-strip" data-panel="proof" aria-haspopup="dialog"><span>Evidence fingerprint</span><span class="vx-bars" aria-hidden="true">'+flags.map((v,i)=>'<i class="'+(v?(i<5?'foundation':'functional'):'missing')+'"></i>').join('')+'</span><b>'+n+'/7 &nbsp; →</b></button>':'';
+ return strip+'<h3>Evidence profile</h3>'+['Readiness','Opportunity','Evidence completeness','Clinical anchoring','Population representation','Assay support','Assay gap',st].map(k=>'<div class="measure"><span>'+k+'</span><span class="track"><i style="width:'+r[k]*100+'%"></i></span><strong>'+fmt(r[k])+'</strong></div>').join('')+
+ '<p class="note">'+(flags?'':n+' of 7 layers present. ')+'Baseline state retained in '+Math.round(1000*r[st]).toLocaleString('en-US')+' of 1,000 feature bootstrap replicates with fixed reference centroids.</p>'+
  rationale(r)+'<details><summary>How to read this profile</summary><p>Readiness summarizes evidence completeness, clinical anchoring, assay support and modality breadth. Opportunity combines the assay gap, model-backed discovery and record burden.</p><p>Clustering assigns the state. Separate rules select the recommended action. The priority ranking uses the mean of full-precision readiness and opportunity across this cohort.</p><p>Population representation is the gnomAD fraction of records. Stability measures retention under feature resampling. It does not measure predictive accuracy.</p></details>'+
  '<details><summary>Blinded expert comparison</summary>'+pair('Majority decision',r['Expert consensus action'])+pair('Atlas–expert comparison',r['Atlas-expert match'])+'<p>Seven experts reviewed the evidence independently of the Atlas recommendations. Uncertain majority decisions are excluded from agreement estimates.</p></details>'
 }
@@ -151,10 +154,11 @@ function regionalPanel(n){
 
 function expression(r){
  const g=id(r),n=find(neur,g),s=find(refs,g),rows=contrasts?.filter(z=>key(z.gene_symbol)===g);
- let t='<div class="context"><p>Expression and annotations provide biological context. They did not determine Atlas rankings or recommendations.</p>';
+ let t='<div class="context"><p>Expression and annotations provide context only.</p>';
  if(s)t+='<div class="structure-row"><div><strong>Structure and disorder</strong><small>AlphaFold DB · v'+safe(s.model_version)+' · '+safe(s.model_length)+' aa</small></div><button class="primary" id="view3d" aria-haspopup="dialog">View 3D model</button></div>';
+ if(atlasViews&&n)t+='<div class="structure-row vx-cells"><div><strong>Allen reference cells</strong><small>Peak · '+safe(n.allen_highest_cell_class)+'</small></div><button id="viewCells" data-panel="cell" aria-haspopup="dialog">View 11 classes</button></div>';
  t+=n?'<h3>Regional expression · GTEx</h3>'+regionalPanel(n)+pair('Regional specificity τ',fmt(n.gtex_regional_tau))+pair('Effective breadth',fmt(n.gtex_effective_breadth,2)+' / 13')+
- '<h3>Cell-class expression · Allen</h3>'+pair('Highest expression',n.allen_highest_cell_class)+pair('Cell-class specificity τ',fmt(n.allen_cell_class_tau))+pair('Peak class retained',n.allen_dominant_class_retention_n_of_4+' of 4 donor omissions')+
+ (atlasViews?'':'<h3>Reference cell classes · Allen</h3>'+pair('Highest expression',n.allen_highest_cell_class)+pair('Cell-class specificity τ',fmt(n.allen_cell_class_tau))+pair('Peak class retained',n.allen_dominant_class_retention_n_of_4+' of 4 donor omissions'))+
  '<h3>Integrated neural context</h3>'+pair('Specificity',fmt(n.integrated_neural_context_specificity))+pair('Entropy-based specificity',fmt(n.integrated_entropy_context_specificity))+'<p>'+safe(n.context_opportunity_profile)+'. Specificity summarizes relative expression patterns across regions and cell classes.</p>':'<p>Neural expression data unavailable.</p>';
  t+='<details><summary>Neuronal contrasts'+(rows?.length?' ('+rows.length+')':'')+'</summary>';
  if(!rows?.length)t+=rows?'<p>No prespecified contrast for this protein.</p>':'<p>Contrast data unavailable.</p>';
@@ -170,7 +174,7 @@ function expression(r){
 function card(){
  const r=record(focusGene),el=$('card');if(!r){el.innerHTML='<p>Clear a filter to see protein details.</p>';return}
  const g=id(r),l=letter(r);
- el.innerHTML='<div class="eyebrow">Protein record &nbsp; / &nbsp; Rank '+r[rank]+'</div><div class="genehead"><h2>'+label(g)+'</h2><div class="actions"><button class="plain" id="link">Copy link</button><button id="add">'+(chosen.includes(g)?'Remove':'+ Compare')+'</button></div></div><p>'+safe(r['Full protein name'])+'</p><div class="meta">'+safe(r['Disease class'])+' <span>·</span> '+r['Cohort status']+' cohort</div>'+
+ el.innerHTML='<div class="eyebrow">Protein record &nbsp; / &nbsp; Rank '+r[rank]+'</div><div class="genehead"><h2>'+label(g)+'</h2><div class="actions"><button class="plain" id="link">Copy link</button>'+(atlasViews?'<button data-panel="report" aria-haspopup="dialog">Report ↓</button>':'')+'<button id="add">'+(chosen.includes(g)?'Remove':'+ Compare')+'</button></div></div><p>'+safe(r['Full protein name'])+'</p><div class="meta">'+safe(r['Disease class'])+' <span>·</span> '+r['Cohort status']+' cohort</div>'+
  '<div class="summary"><div class="pair"><span>Comparative state</span><strong class="stateline">'+badge(l)+names[l]+'</strong></div>'+pair('Main limitation',r['Dominant limitation'])+pair('Recommendation',r[action])+'</div>'+
  '<div class="tabs">'+['Evidence','Context','All fields'].map(k=>'<button aria-pressed="'+(mode===k)+'" data-tab="'+k+'">'+k+'</button>').join('')+'</div>'+
  (mode==='Evidence'?evidence(r):mode==='Context'?expression(r):keys.map(k=>'<div class="field"><span>'+k+'</span>'+safe(r[k])+'</div>').join('')+'<details><summary>Full-precision release fields</summary>'+Object.entries(find(source,g)).map(([k,v])=>'<div class="field"><span>'+k+'</span>'+safe(v)+'</div>').join('')+'</details>')+
@@ -187,7 +191,7 @@ function comparison(){
   ? 'GRN and OPTN both belong to State B. GRN has stronger clinical anchoring and meets the criteria for assay development. The Atlas recommends discovery-focused follow-up for OPTN.'
   : 'Choose two or three proteins. Proteins in the same state can have different recommended actions.';
  $('body').innerHTML='<p>'+intro+'</p><div class="dialogtools">'+[0,1,2].map(i=>'<select aria-label="Protein '+(i+1)+'"><option value="">Select protein</option>'+data.map(id).sort().map(g=>'<option value="'+g+'" '+(chosen[i]===g?'selected':chosen.includes(g)?'disabled':'')+'>'+label(g)+'</option>').join('')+'</select>').join('')+'<button id="example">Try GRN and OPTN</button></div>'+
- (chosen.length>1?'<div class="dialogtools"><label class="check"><input type="checkbox" id="diff" '+(diff?'checked':'')+'>Differences only</label><button id="copycmp">Copy comparison link</button><button id="savecmp">Download CSV</button></div><div class="scroll"><table><thead><tr><th>Field</th>'+chosen.map(g=>'<th>'+label(g)+'</th>').join('')+'</tr></thead><tbody>'+keys.slice(1).map(k=>{
+ (chosen.length>1?'<div class="dialogtools"><label class="check"><input type="checkbox" id="diff" '+(diff?'checked':'')+'>Differences only</label>'+(atlasViews?'<button data-panel="proof">Fingerprint</button><button data-panel="why">Actions</button>':'')+'<button id="copycmp">Copy comparison link</button><button id="savecmp">Download CSV</button></div><div class="scroll"><table><thead><tr><th>Field</th>'+chosen.map(g=>'<th>'+label(g)+'</th>').join('')+'</tr></thead><tbody>'+keys.slice(1).map(k=>{
  let changed=new Set(records.map(x=>x[k])).size>1;
  return diff&&!changed?'':'<tr class="'+(changed?'changed':'')+'"><td>'+k+'</td>'+records.map(r=>'<td>'+safe(r[k])+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div><p class="note">Shading identifies differences in the 25-field browser table. Scores are rounded to three decimal places. The CSV includes all fields.</p>':'');
  $('body').querySelectorAll('select').forEach((el,i)=>el.onchange=()=>{chosen[i]=el.value;chosen=chosen.filter(Boolean);comparison();render()});
@@ -199,9 +203,9 @@ function openPage(p){
  if(p==='compare')comparison();
  if(p==='downloads'){
  $('body').innerHTML='<p>Atlas v1.0 · Data revision S26a-r1 · Browser '+meta.browser_version+'. The release table is the authoritative record. Browser scores are rounded for display.</p><div class="downloads">'+[
- ['release','Atlas release','34 proteins · 18 fields · Full precision'],['browser','Browser table','34 proteins · 25 fields · Includes expert comparison and annotations'],['dict','Data dictionary','Definitions and sources for all 25 browser fields'],['decision','Recommendation inputs','Cohort-wide values used to explain the three observed actions'],['expert','Expert comparison','Blinded consensus and Atlas assignments'],['mis','Misfolding annotations','Refined components and UniProt feature coverage'],['structure','Structural context','UniProt and AlphaFold identifiers and separate reference lengths'],['neural','Neural expression','Regional, cell-class and integrated summaries'],['disease','Neuronal contrasts','43 gene-level contrasts across three settings'],['archive','Expression source archive','Reviewed tables, source summaries and robustness analyses · ZIP'],['metadata','Release metadata','Versions, provenance and SHA-256 checksums · JSON']].map(([k,title,desc])=>'<a download="'+paths[k].split('/').pop()+'" href="'+fileURL(k)+'">'+title+' ↓<small>'+desc+'</small></a>').join('')+'</div><h3>Resource citation</h3><p style="overflow-wrap:anywhere">'+safe(meta.suggested_citation)+'</p><button id="cite">Copy citation</button><p class="note">Original Atlas materials are dedicated under CC0 1.0. Third-party data retain their own terms. Code is MIT licensed.</p>';$('cite').onclick=()=>copy(meta.suggested_citation)}
+ ['release','Atlas release','34 proteins · 18 fields · Full precision'],['browser','Browser table','34 proteins · 25 fields · Includes expert comparison and annotations'],['dict','Data dictionary','Definitions and sources for all 25 browser fields'],['decision','Recommendation inputs','Cohort-wide values used to explain the three observed actions'],['expert','Expert comparison','Blinded consensus and Atlas assignments'],['mis','Misfolding annotations','Refined components and UniProt feature coverage'],['structure','Structural context','UniProt and AlphaFold identifiers and separate reference lengths'],['neural','Neural expression','Regional, cell-class and integrated summaries'],['disease','Neuronal contrasts','43 gene-level contrasts across three settings'],['archive','Expression source archive','Reviewed tables, source summaries and robustness analyses · ZIP'],['views','Interactive views','Seven layers, PCA, frontier and Allen cell profiles · JSON'],['metadata','Release metadata','Versions, provenance and SHA-256 checksums · JSON']].map(([k,title,desc])=>'<a download="'+paths[k].split('/').pop()+'" href="'+fileURL(k)+'">'+title+' ↓<small>'+desc+'</small></a>').join('')+'</div><h3>Resource citation</h3><p style="overflow-wrap:anywhere">'+safe(meta.suggested_citation)+'</p><button id="cite">Copy citation</button><p class="note">Original Atlas materials are dedicated under CC0 1.0. Third-party data retain their own terms. Code is MIT licensed.</p>';$('cite').onclick=()=>copy(meta.suggested_citation)}
  if(p==='guide'){
- $('body').innerHTML='<p>Search any of the 25 browser fields, filter by state or action, then choose a protein to inspect its evidence. Select up to three checkboxes to compare records.</p><h3>Comparative states</h3>'+Object.keys(names).map((l,i)=>'<div class="legend">'+badge(l)+'<strong>'+names[l]+'</strong><span>'+['Discovery-oriented evidence profiles.','Assay-sparse profiles with stronger clinical documentation overall.','Profiles linked to existing assay resources.'][i]+'</span></div>').join('')+'<h3>State, action and rank</h3><p>Clustering grouped proteins by nine evidence features. Separate rules assigned follow-up actions. GRN and OPTN both belong to State B. Their clinical anchoring differs, leading to different recommendations.</p><button class="primary" id="demo">Compare GRN and OPTN</button><h3>How to interpret the numbers</h3><p>A lower rank indicates higher cohort-wide priority. Evidence completeness measures the fraction of seven layers present. A recorded absence counts as a populated flag in the release file. Missing assay records refer to MaveDB and ProteinGym in this release.</p><p>Stability is the proportion of 1,000 feature resamples that retained the original state with fixed reference centroids. Expert agreement compares the action with a blinded majority decision for eligible proteins. Neither measure estimates clinical accuracy.</p><p>Expression, misfolding annotations and structural confidence provide biological context. They were examined after recommendations were fixed.</p><details><summary>Browser field definitions</summary>'+(dict?.map(r=>'<div class="field"><b>'+safe(r.column_name)+'</b><p>'+safe(r.description)+'</p></div>').join('')||'<a href="data/data_dictionary.csv">Download dictionary</a>')+'</details>';
+ $('body').innerHTML='<p>Search any of the 25 browser fields, filter by state or action, then choose a protein to inspect its evidence. Select up to three checkboxes to compare records.</p><p>Atlas map shows the full cohort. Open a protein’s fingerprint, recommendation or report for more detail. In Context, explore reference cells or rotate the 3D model. Close the window to return to the same filters.</p><h3>Comparative states</h3>'+Object.keys(names).map((l,i)=>'<div class="legend">'+badge(l)+'<strong>'+names[l]+'</strong><span>'+['Discovery-oriented evidence profiles.','Assay-sparse profiles with stronger clinical documentation overall.','Profiles linked to existing assay resources.'][i]+'</span></div>').join('')+'<h3>State, action and rank</h3><p>Clustering grouped proteins by nine evidence features. Separate rules assigned follow-up actions. GRN and OPTN both belong to State B. Their clinical anchoring differs, leading to different recommendations.</p><button class="primary" id="demo">Compare GRN and OPTN</button><h3>How to interpret the numbers</h3><p>A lower rank indicates higher cohort-wide priority. Evidence completeness measures the fraction of seven layers present. A recorded absence counts as a populated flag in the release file. Missing assay records refer to MaveDB and ProteinGym in this release.</p><p>Stability is the proportion of 1,000 feature resamples that retained the original state with fixed reference centroids. Expert agreement compares the action with a blinded majority decision for eligible proteins. Neither measure estimates clinical accuracy.</p><p>Expression, misfolding annotations and structural confidence provide biological context. They were examined after recommendations were fixed.</p><details><summary>Browser field definitions</summary>'+(dict?.map(r=>'<div class="field"><b>'+safe(r.column_name)+'</b><p>'+safe(r.description)+'</p></div>').join('')||'<a href="data/data_dictionary.csv">Download dictionary</a>')+'</details>';
  $('demo').onclick=()=>{chosen=['GRN','OPTN'];openPage('compare');render()}}
  if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0
 }
@@ -234,8 +238,16 @@ async function init(){
  meta=await load('metadata');
  [data,source]=await Promise.all(['browser','release'].map(load));
  keys=Object.keys(data[0]);
- if(meta.browser_version!=='1.2.0'||data.length!==34||keys.length!==25||new Set(data.map(id)).size!==34||source.length!==34||!data.every(r=>{const t=find(source,id(r));return t&&t.recommended_action===r[action]&&t.priority_rank===r[rank]&&t.comparative_state.endsWith(letter(r))&&+t.bootstrap_assignment_stability===+r[st]}))throw Error('Release mismatch');
+ if(meta.browser_version!=='1.3.0'||data.length!==34||keys.length!==25||new Set(data.map(id)).size!==34||source.length!==34||!data.every(r=>{const t=find(source,id(r));return t&&t.recommended_action===r[action]&&t.priority_rank===r[rank]&&t.comparative_state.endsWith(letter(r))&&+t.bootstrap_assignment_stability===+r[st]}))throw Error('Release mismatch');
  [regional,decisions,refs,neur,contrasts,dict]=await Promise.all(['regional','decision','structure','neural','disease','dict'].map(k=>load(k).catch(()=>null)));
+ try{
+  const bundle=await load('views');
+  if(bundle.revision!==meta.data_revision||Object.keys(bundle.proteins).length!==34||!data.every(r=>{
+   const g=id(r),x=bundle.proteins[g],n=find(neur,g);
+   return x?.state===letter(r)&&x.action===r[action]&&x.layers.length===7&&x.layers.reduce((a,b)=>a+b)===Math.round(+r['Evidence completeness']*7)&&x.coords.length===5&&x.cl.length===11&&(!n||x.cl[0][0]===n.allen_highest_cell_class)
+  }))throw Error('Invalid views');
+  installViews(bundle);atlasViews=bundle.proteins;$('openAtlas').hidden=false
+ }catch(error){$('viewError').hidden=false;console.warn('Extended views unavailable',error)}
  showStates();
  $('state-demo').onclick=showStateExample;
  $('states').onclick=e=>{let s=e.target.closest('[data-s]')?.dataset.s;if(s){L=s===L?'':s;render(true)}};
@@ -407,6 +419,325 @@ async function openStructure(s){
  }catch(err){
   if(current())$('mol-wait').textContent='The model could not be loaded or verified. Check the structures folder or open AlphaFold DB.';
  }
+}
+
+// The main explorer owns filters and comparison selections. Dialog choices stay local.
+function installViews(bundle) {
+ const dlg=$('study'),root=$('lab').attachShadow({mode:'open'});
+ const lab=document.createElement('div'),style=document.createElement('style');
+ style.textContent=$('toolStyle').content.textContent;
+ root.append(style,lab);
+ const entries=bundle.proteins,idx=Object.keys(entries).sort(),coords=Object.fromEntries(idx.map(g=>[g,entries[g].coords]));
+ const D=Object.fromEntries(idx.map(k=>[label(k),entries[k]]));
+ const genes=Object.keys(D),f=x=>fmt(x),escapeText=safe;
+ let paired,gene,other,third,group,picked,detail,diff,section,front,zoom;
+ const panels={map:['Atlas landscape','Map'],proof:['Evidence fingerprint','Evidence'],cell:['Reference cell-class expression','Cells'],why:['Why these recommendations?','Actions'],report:['Protein report','Report']};
+ const val=(g,k)=>+find(decisions,g)[k],sym=g=>label(g),rec=g=>record(g),cl=g=>letter(rec(g)),tone=g=>'var(--'+cl(g)+')',act=g=>rec(g)[action],nLayers=g=>Math.round(+rec(g)['Evidence completeness']*7);
+const state=g=>badge(cl(g))+' '+names[cl(g)];
+const select=(g,which)=>'<select class="pickGene" aria-label="'+(which?'Comparison protein':'Selected protein')+'" data-which="'+which+'">'+idx.map(k=>'<option value="'+k+'" '+(g===k?'selected':'')+(which&&gene===k?' disabled':'')+'>'+sym(k)+'</option>').join('')+'</select>';
+function map(){
+ const g=gene,p=rec(g),c=coords[g];
+ return `<div class="map-wrap"><div class="map-main"><div class="map-tabs"><button data-do="pca" aria-pressed="${!front}">Evidence PCA</button><button data-do="front" aria-pressed="${front}">Priority frontier</button><button data-do="zoom" class="lab-zoom">${zoom?'−  Full view':'+  Zoom to selection'}</button></div>
+ <div class="map-legend">${Object.keys(names).map(l=>'<span><i style="background:var(--'+l+')"></i>'+l+' · '+names[l]+'</span>').join('')}</div>
+ <div class="drawmap">${scatter()}<div class="tip" hidden></div></div>
+ <p class="map-note2">${front?'Dashed lines mark the medians for the 28 expansion proteins. These frontier scores differ from the cohort-wide scores used for ranking.':'All 34 proteins · Nine evidence features. Select a point or choose a gene to inspect its profile.'}</p>
+ </div><div class="map-card"><div class="lab-tag">Selected protein</div>
+ <div class="choose">${select(g,0)}<span>Rank ${p[rank]} / 34</span></div><p>${safe(p['Full protein name'])}</p>
+ <div class="state-line">${state(g)}</div>
+ <div class="statbox"><div><span>${front?'Frontier readiness':'PC1'}</span><b>${fmt(c[front?2:0])}</b></div><div><span>${front?'Frontier opportunity':'PC2'}</span><b>${fmt(c[front?3:1])}</b></div></div>
+ ${front?'<div class="map-pair"><span>Quadrant</span><b>'+c[4]+'</b></div>':''}
+ <div class="map-pair"><span>Evidence layers</span><b>${nLayers(g)} of 7</b></div>
+ <div class="map-pair"><span>Bootstrap stability</span><b>${fmt(p[st])}</b></div>
+ <div class="map-rec"><span>Recommended action</span><b>${act(g)}</b></div>
+ <button data-do="why" class="primary">Why this recommendation? &nbsp; →</button>
+ <button data-do="record" class="plain">${visible.some(r=>id(r)===gene)?"Open protein record":"Clear filters and open record"}</button>
+ </div></div>`;
+}
+function scatter(){
+ const area=[59,678,14,355], [left,right,top,bottom]=area, ix=front?2:0,iy=ix+1;
+ let [xmin,xmax,ymin,ymax]=front?[.16,.91,-.065,.93]:[-2.65,7.55,-2.8,5.05];
+ let xs=front?[.2,.3,.4,.5,.6,.7,.8,.9]:[-2,0,2,4,6],ys=front?[0,.2,.4,.6,.8]:[-2,-1,0,1,2,3,4,5];
+ if(zoom){
+ const [dx,dy]=front?[.08,.09]:[.82,.95],cx=coords[gene][ix],cy=coords[gene][iy];
+ xmin=cx-dx;xmax=cx+dx;ymin=cy-dy;ymax=cy+dy;
+ const ticks=(a,b)=>Array.from({length:5},(_,j)=>+(a+(b-a)*(.1+j*.2)).toFixed(2)).filter(v=>!front||v>=0);
+ xs=ticks(xmin,xmax);ys=ticks(ymin,ymax);
+ }
+ const X=v=>left+(right-left)*(v-xmin)/(xmax-xmin),Y=v=>bottom-(bottom-top)*(v-ymin)/(ymax-ymin);
+ const line=(x,y,u,v,cl='gl')=>`<line class="${cl}" x1="${x}" y1="${y}" x2="${u}" y2="${v}"/>`;
+ const txt=(x,y,t,a='middle',cl='tick')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${cl}">${t}</text>`;
+ let s='<svg viewBox="0 0 700 412" role="group" aria-label="Interactive protein map">';
+ const x0=X(bundle.expansion_medians[0]),y0=Y(bundle.expansion_medians[1]);
+ if(front&&!zoom)s+='<rect x="'+x0+'" y="14" width="'+(right-x0)+'" height="'+(y0-top)+'" fill="#eff8f5"/>'+txt(right-8,33,'Next-wave frontier','end','quad');
+ for(let v of xs)s+=line(X(v),top,X(v),bottom)+txt(X(v),bottom+20,v);
+ for(let v of ys)s+=line(left,Y(v),right,Y(v))+txt(left-10,Y(v)+4,v,'end');
+ s+=line(left,top,left,bottom,'ax')+line(left,bottom,right,bottom,'ax')+txt(366,403,front?'Frontier readiness score':'PC1  ·  69.6% of variance','middle','axis')+'<text class="axis" transform="translate(15 190) rotate(-90)" text-anchor="middle">'+(front?'Frontier opportunity score':'PC2  ·  20.7% of variance')+'</text>';
+ if(front){
+ if(x0>=left&&x0<=right)s+=line(x0,top,x0,bottom,'md');
+ if(y0>=top&&y0<=bottom)s+=line(left,y0,right,y0,'md');
+ }
+ const notes=front?{LRRK2:[11,4],NEK1:[10,-7],PINK1:[-11,-8],SOD1:[-10,4],APP:[10,4],SNCA:[-10,5],PRKN:[-10,7],PSEN1:[10,7],CHCHD10:[-10,5]}:{LRRK2:[12,4],KIF5A:[12,4],NEK1:[-12,4],PFN1:[11,4],APOE:[20,2],SQSTM1:[11,4],VCP:[-12,4],APP:[11,4],PRKN:[12,4],TARDBP:[12,4],SNCA:[12,4],SOD1:[12,4],CHCHD10:[12,5]};
+ for(const g of [...idx.filter(g=>g!==gene),gene]){
+  const x=X(coords[g][ix]),y=Y(coords[g][iy]),sel=g===gene,c=tone(g);
+  if(x<left||x>right||y<top||y>bottom)continue;
+  s+=`<g class="map-point" data-gene="${g}" role="button" tabindex="0" aria-label="${sym(g)} · State ${cl(g)}" aria-pressed="${sel}">${sel?'<circle cx="'+x+'" cy="'+y+'" r="11" fill="white" stroke="'+c+'" stroke-width="2"/>':''}<circle class="dot-core" cx="${x}" cy="${y}" r="${sel?7:5.7}" fill="${c}" stroke="#fff" stroke-width="1.25"/></g>`;
+  if(sel){
+   const ww=innerWidth<=670?sym(g).length*12+24:sym(g).length*8.3+20;
+   const obstacles=idx.filter(k=>k!==g).map(k=>[X(coords[k][ix]),Y(coords[k][iy])]).filter(([a,b])=>a>=left&&a<=right&&b>=top&&b<=bottom);
+   const choices=[];
+   for(let dd of [32,63,96,126])for(let h of [-29,29,-57,57,-83,83])for(let side of [1,-1]){
+    let px=x+dd*side,py=y+h,start=px-(side<0?ww:0),end=start+ww;
+    if(start<left+1||end>right||py<top+14||py>bottom-14)continue;
+    let cost=dd+Math.abs(h);
+    for(let [a,b] of obstacles){
+     if(a>start-10&&a<end+10&&Math.abs(b-py)<22)cost+=2000;
+     let l=Math.max(0,Math.min(1,((a-x)*dd*side+(b-y)*h)/(dd*dd+h*h)));
+     if(l>.13&&Math.hypot(a-x-l*side*dd,b-y-l*h)<7)cost+=80;
+    }
+    choices.push([cost,side,Math.sign(h),px,py]);
+   }
+   const [,mx,my,xx,yy]=choices.sort((a,b)=>a[0]-b[0])[0];
+   const start=xx-(mx<0?ww:0);
+   s=s.replace(/<text [^>]*class="symbol">[^<]*<\/text>/g,t=>{
+    const a=+t.match(/ x="([^"]+)"/)[1],b=+t.match(/ y="([^"]+)"/)[1];
+    const l=t.includes('anchor="end"')?a-51:a;
+    return ((l<start+ww+5&&l+51>start-5&&Math.abs(b-yy-4)<23)||(l<x+12&&l+51>x-12&&Math.abs(b-y-4)<20))?'':t
+   });
+   s+=line(x+8*mx,y+8*my,xx,yy,'lead')+`<rect x="${xx-(mx<0?ww:0)}" y="${yy-(innerWidth<=670?16:12)}" width="${ww}" height="${innerWidth<=670?32:24}" rx="5" fill="#15394a"/>`+txt(xx+mx*ww/2,yy+5,sym(g),'middle','pick-note');
+  }else if(!zoom&&notes[g]){
+   const [dx,dy]=notes[g];s+=txt(x+dx,y+dy,sym(g),dx<0?'end':'start','symbol')
+  }
+ }
+ return s+'</svg>'
+}
+function compare(){
+ const a=gene,b=other;
+ const intro=cl(a)===cl(b)&&act(a)!==act(b)?`${sym(a)} and ${sym(b)} share State ${cl(a)}. Their clinical anchoring scores fall on opposite sides of the 0.50 threshold for assay development.`:'Separate rules assign actions. Select two proteins to compare the inputs.';
+ return `<div class="reason"><p class="ex-intro">${intro}</p><div class="two-cards">${reason(a,0)}${reason(b,1)}</div>
+ <div class="reason-foot"><span>Scores are rounded here. The rules used full precision, independently of state.</span><button class="plain" data-do="example">Show GRN and OPTN</button></div></div>`;
+}
+function reason(g,which){
+ const anchor=val(g,'clinical_anchor_norm'),support=val(g,'assay_support_norm'),model=val(g,'model_backed_discovery_component');
+ const b=act(g)==='Build assay coverage',d=act(g)==='Discovery-focused follow-up';
+ const why=entries[g].why;
+ function bar(name,v,q,emph){
+ return `<div class="rule ${emph?'featured':''}"><div class="rule-head"><b>${name}</b><strong>${fmt(v)}</strong></div><div class="rule-line"><span style="width:${100*v}%"></span><i style="left:${100*q}%"></i><b style="left:${100*v}%"></b></div><div class="rule-base"><span>0</span><span style="left:${100*q}%">${q.toFixed(2)} ${q===.35?'cutoff':'threshold'}</span><span>1</span></div></div>`
+ }
+ return `<div class="reason-card"><div class="rc-top">${select(g,which)}<span class="state-line">${state(g)}</span></div>
+ <div class="rc-sub">${nLayers(g)} of 7 evidence layers &nbsp; · &nbsp; ${safe(rec(g)['Cohort status'])} cohort</div>
+ ${bar('Assay support',support,.35,!b&&!d)}${bar('Clinical anchoring',anchor,.5,b||d)}${bar('Model-backed discovery',model,.5,false)}
+ <div class="decision"><span>Recommended action</span><strong>${act(g)}</strong><p>${why}</p></div>
+ <button class="plain" data-person="${g}">Locate ${sym(g)} on the map &nbsp; →</button></div>`
+}
+// Schematic morphology keyed to the 11 release labels, never used to compute expression.
+const path=(d,w=1.3,fill='none',color='currentColor')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+color+'" stroke-width="'+w+'"/>';
+const oval=(x,y,rx,ry=rx,t=0,f='currentColor',w=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+t+' '+x+' '+y+')" fill="'+f+'" stroke="currentColor" stroke-width="'+w+'"/>';
+function icon(name,mini=false){
+ let s='',i=0;
+ const small=mini?1.6:1;
+ const soma=(x,y,r)=>oval(x,y,r,r,0,'var(--wash)',small*1.25)+oval(x,y,r*.55)+oval(x-1.1,y-1.1,r*.17,r*.17,0,'white');
+ function twig(x,y,ang,len,w,depth,branch,spread){
+   const a=ang*Math.PI/180,dx=Math.cos(a)*len,dy=Math.sin(a)*len;
+   const bend=(Math.sin(++i*45.79))*.19;
+   const u=x+dx,v=y+dy;
+   s+=path('M'+x+' '+y+' q'+(dx*.54+dy*bend)+' '+(dy*.54-dx*bend)+' '+dx+' '+dy,w*small);
+   if(depth>0){
+    const m=Math.sin(43*i)*9;
+    twig(u,v,ang+spread+m,len*.66,w*.65,depth-1,branch,spread*.94);
+    twig(u,v,ang-spread+m,len*.73,w*.68,depth-1,branch,spread*.95);
+    if(branch&&depth>1&&!mini)twig(u,v,ang-m,len*.61,w*.55,depth-2,0,spread);
+   }
+ }
+ if(name==='Astrocyte'){
+  if(!mini){
+   s+=path('M10 86 Q48 81 90 88 L90 96 Q48 89 10 94 Z',.8,'var(--wash)','var(--cap)')+path('M10 90 Q48 85 90 92',.7,'none','var(--cap)');
+   for(let j of [17,38,60,81])s+=oval(j,87.8+.0019*(j-41)**2,4,1.15,0,'var(--cap)');
+   s+=path('M47 48 Q44 57 30 66 Q23 70 22 81 L28 81 Q27 71 35 68 Q48 62 51 52 M53 49 Q59 66 72 71 Q82 73 82 84 L76 83 Q78 77 67 73 Q57 69 50 55',1.25,'var(--wash)')+path('M18 82l14 -1 M73 84l13 1',3);
+  }
+  for(let [d,l] of [[-164,16],[-122,15],[-78,16],[-42,16],[-5,17],[24,13],[112,11],[155,14]])twig(49,46,d,l,mini?3:2.55,mini?1:3,true,28);
+  s+=path('M32 41Q41 45 35 32Q43 41 46 27Q50 39 57 29Q55 40 68 38Q56 45 68 51Q54 50 59 61Q49 51 45 63Q44 53 32 57Q43 48 32 41Z',1,'var(--wash)');
+  s+=oval(49,46,6.7,5.4,-25);
+ }else if(name==='Excitatory neuron'){
+  twig(50,34,-90,13,2.4,2,false,32);
+  for(let [x,y,a] of [[50,31,-148],[50,38,-32],[39,56,160],[61,56,20],[42,58,128],[59,58,48]])twig(x,y,a,11,2,2,false,28);
+  s+=path('M50 59Q49 68 51 77T49 95 M51 77L66 88M50 87L40 93',1.7*small)+path('M50 27 Q51 47 65 58 Q51 56 35 58 Q48 45 50 27Z',1.9*small,'var(--wash)')+oval(50,50,4.4);
+ }else if(name==='Other neuron'||name==='Inhibitory neuron'||name==='Microglia/macrophage'||name==='OPC/COP'){
+  const micro=name.startsWith('Micro'),opc=name==='OPC/COP',other=name==='Other neuron';
+  let dirs=micro?[-177,-121,-83,-41,14,72,116,153]:opc?[-146,-84,-20,32,102,164]:other?[-156,-85,-45,14,161]:[-176,-123,-69,-19,38,122];
+  for(let d of dirs)twig(50,48,d,(micro?15:17)+Math.sin(d)*1.6,micro?1.9:2.55,mini?1:micro?3:2,false,micro?37:28);
+  if(!micro&&!opc)s+=path('M51 55 C52 74 71 73 60 86 T42 90 M58 69L71 62 M61 85L76 88',1.7*small);
+  if(micro)s+=oval(50,48,9,6,-35,'var(--wash)',1.7*small)+oval(50,48,5,3.1,-35);else s+=soma(50,48,opc?7:10);
+ }else if(name==='Oligodendrocyte'){
+  for(let j of [19,81]){
+   s+=path('M'+j+' 7v86',1.8*small);
+   for(let y of [23,53,80]){
+    s+=path('M50 47 Q'+(j<50?33:67)+' '+(y+2)+' '+j+' '+y,1.7*small);
+    s+='<rect x="'+(j-6)+'" y="'+(y-11)+'" width="12" height="22" rx="5" fill="var(--wash)" stroke="currentColor" stroke-width="'+1.6*small+'"/>'+path('M'+(j-2)+' '+(y-6)+'v12',1.5*small);
+   }
+  }
+  s+=soma(50,47,10);
+ }else if(name==='Lymphoid immune'){
+  s+=oval(50,50,32,31,0,'var(--wash)',1.7*small)+path('M48 25C74 25 83 51 65 64C58 70 48 63 41 70C28 78 18 29 48 25Z',1.3,'currentColor')+oval(44,39,6,4,-24,'var(--wash)');
+  for(let [x,y] of [[65,69],[39,74],[70,63],[53,72]])s+=oval(x,y,1.6);
+ }else if(name==='Mural/VLMC'||name==='Endothelial'){
+  s+=path('M6 42Q49 31 94 42V65Q52 55 6 66Z',1.5*small,'var(--wash)')+path('M6 48Q49 37 94 48M6 60Q52 49 94 59M34 37l-3 6M68 37l-3 6M50 55l2 6',small);
+  for(let [x,y] of [[21,42],[48,39],[77,42],[35,58],[69,59]])s+=oval(x,y,5.5,1.8);
+  if(name==='Mural/VLMC')s+=path('M48 30Q14 26 23 69M54 30Q83 28 80 67M49 30Q38 33 43 65M57 32Q68 45 63 69',2.8*small)+soma(51,30,9);
+ }else if(name==='Ependymal/epithelial'){
+  for(let x of [20,50,80]){
+   s+=path('M'+(x-14)+' 32q14 -4 28 0l-2 39q-12 6 -24 0Z',1.5*small,'var(--wash)')+oval(x,55,6,9);
+   for(let dx of [-11,-5,1,7,12])s+=path('M'+(x+dx)+' 29q-5 -5 3 -15',1.4*small);
+  }
+  s+=path('M6 79h88',2*small);
+ }
+ if(!s)throw Error(name);
+ return '<svg aria-hidden="true" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">'+s+'</svg>'
+}
+const pick=(k)=>'<select aria-label="'+(k?'Comparison protein '+k:'Selected gene')+'" data-k="'+k+'">'+genes.map(g=>'<option '+(g===group[k]?'selected':'')+'>'+g+'</option>').join('')+'</select>';
+const src=['UniProt','ClinVar','gnomAD','AlphaFold','Domain annotation','MaveDB','ProteinGym'];
+const explanation=['This layer records whether a UniProt annotation is represented in this release.','A ClinVar record indicates clinical documentation. Its presence alone does not establish pathogenicity.','The population layer records representation in gnomAD.','This layer records the availability of a linked AlphaFold model. Model confidence varies by residue.','This layer indicates whether domain annotations are available.','This assay layer records representation in MaveDB. Coverage can differ between assay resources.','This assay layer records representation in ProteinGym. Coverage can differ between assay resources.'];
+const arrow='<svg viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
+function cells(){
+ const g=group[0],d=D[g],c=d.cl;
+ return `<div class="gene-line">${pick(0)}<span>${escapeText(d.name)}</span><span class="meta">Allen &nbsp; · &nbsp; 4 reference donors</span></div>
+ <div class="cells"><div class="left"><div id="chosen"></div><div class="stats">
+ <div><span>Cell-class specificity τ</span><b>${f(d.tau)}</b></div>
+ <div><span>Peak class retained</span><b>${d.ret} of 4</b></div></div>
+ <p class="small">Stability reflects how often the highest class stayed the same when one donor was omitted.</p></div>
+ <div class="right"><div class="chartTitle"><h2>RNA expression by cell class</h2><span>log₂(CPM + 1)</span></div>
+ <div class="chart">${c.map(([cl,x],i)=>`<button class="crow ${i===0?'peak':''}" aria-pressed="${i===picked}" data-row="${i}"><span class="rank">${i+1}</span>${icon(cl,true)}<span class="label">${cl}</span><span class="track"><i style="width:${x*10}%"></i></span><b>${f(x)}</b></button>`).join('')}</div>
+ <p class="small">Equal-donor mean of log₂(pseudobulk CPM + 1). Select a class for its donor range and sampling support.</p></div></div>
+ <footer><span>Four reference donors · No disease-specific estimates. Expression did not affect recommendations.</span><button data-go="proof">View ${g} evidence ${arrow}</button></footer>`
+}
+function inspect(){
+ const [cl,v,num,support,min,max,rk]=D[group[0]].cl[picked];
+ root.querySelector('#chosen').innerHTML=`<div class="portrait ${picked?'alt':''}">${icon(cl)}</div><div class="caps">${picked?'Selected cell class &nbsp; · &nbsp; Rank '+rk+' of 11':'Highest RNA expression'}</div><h2>${cl}</h2>
+ <div class="support">${num.toLocaleString('en-US')} nuclei &nbsp; · &nbsp; ${support[0].toUpperCase()+support.slice(1)} support</div>
+ <div class="range">Donor range &nbsp; <b>${f(min)} – ${f(max)}</b></div>`;
+ root.querySelectorAll('.crow').forEach((el,i)=>el.setAttribute('aria-pressed',picked===i));
+}
+const ticks='<svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg>',none='<svg viewBox="0 0 16 16"><path d="M4 8h8"/></svg>';
+function proof(){
+ const arr=group.slice(0,paired?2:3).map(g=>D[g]),count=arr.map(p=>p.layers.reduce((a,b)=>a+b)),ds=src.map((_,i)=>new Set(arr.map(d=>d.layers[i])).size>1);
+ let note='Each column shows the sources represented for one protein in this release.';
+ let found=false;
+ for(let i=0;i<arr.length&&!found;i++)for(let j=i+1;j<arr.length;j++)if(count[i]===count[j]&&arr[i].layers[5]!==arr[j].layers[5]){
+   const l=arr[i].layers[5]?i:j,h=l===i?j:i;
+   note=`<b>${group[l]} and ${group[h]} both have 6 of 7 layers.</b> In this release, ${group[l]} appears only in MaveDB and ${group[h]} only in ProteinGym.`;found=true;break;
+ }
+ if(!found)note=!ds.includes(true)?'<b>These proteins share the same coverage pattern.</b> Evidence depth and recommended actions can still differ.':'<b>Coverage differs across assay resources.</b> These proteins have records in the five foundational layers.';
+ return `<div class="evid ${paired?"paired":""}"><div class="intro"><span>Compare source coverage across ${paired?"two":"three"} proteins.</span><label><input id="onlyDiff" type="checkbox" ${diff?'checked':''}>Show differing layers only</label></div>
+ <div class="compare"><div class="colhead row"><div><h2>Evidence layers</h2><p>Coverage in this release</p></div>
+ ${arr.map((d,j)=>`<div class="col">${pick(j)}<div class="stripe" aria-hidden="true">${d.layers.map((on,i)=>'<i class="'+(on?(i<5?'base':'assay'):'off')+'"></i>').join('')}</div><div class="count"><b>${count[j]}</b> of 7</div></div>`).join('')}</div>
+ ${[0,5].map((start,part)=>{
+ let partRows=src.map((k,i)=>[k,i]).filter(([k,i])=>(part?i>=5:i<5)&&(!diff||ds[i]));
+ return partRows.length?`<div class="caps divider">${part?'Assay resources':'Foundational layers'}</div>`+partRows.map(([title,i])=>`<button class="row layer" data-layer="${i}" aria-expanded="${detail===i}"><span>${title}<i>${detail===i?'−':'+'}</i></span>${arr.map(d=>d.layers[i]?`<span class="yes ${part?'assay':'base'}"><i>${ticks}</i>Present</span>`:`<span class="no"><i>${none}</i>Absent</span>`).join('')}</button>${detail===i?'<p class="more">'+explanation[i]+'</p>':''}`).join(''):''
+ }).join('')}${diff&&!ds.includes(true)?'<div class="more">No layers differ for this selection.</div>':''}
+ <div class="row actions"><b>Recommended action</b>${arr.map(d=>'<span>'+d.action+'</span>').join('')}</div></div>
+ <p class="interpret">${note}</p></div>
+ <footer><span>Absent means no matched record in this release. Layer counts alone do not determine the action.</span><button data-go="cell">View ${group[0]} expression ${arrow}</button></footer>`
+}
+
+ function report(){
+  const g=gene,r=record(g),d=entries[g],n=find(neur,g),s=find(refs,g);
+  return `<div class="report"><div class="sheet"><div class="lab-tag">NeuroMisfoldome Atlas &nbsp; / &nbsp; S26a-r1</div>
+   <div class="choose">${select(g,0)} <b>Rank ${r[rank]} of 34</b></div><p>${safe(d.name)}</p>
+   <div class="state-line">${state(g)}</div>
+   <div class="map-rec"><span>Recommended action</span><b>${act(g)}</b><p>${d.why}</p></div>
+   <div class="map-pair"><span>Evidence layers</span><b>${nLayers(g)} of 7</b></div>
+   <div class="map-pair"><span>Expert majority</span><b>${safe(r['Expert consensus action'])}</b></div>
+   ${n?'<div class="map-pair"><span>Peak GTEx tissue</span><b>'+safe(n.gtex_highest_neural_region)+'</b></div>':''}
+   <div class="map-pair"><span>Peak Allen class</span><b>${safe(d.cl[0][0])}</b></div>
+   ${s?'<div class="map-pair"><span>UniProt</span><b>'+safe(s.uniprot_accession)+'</b></div>':''}</div>
+   <div class="export"><div class="lab-tag">One page &nbsp; / &nbsp; A4</div><h2>Save this record</h2><p>Includes evidence coverage, decision inputs, expert comparison and biological context, with a link back to ${label(g)}.</p>
+   <button class="primary" data-do="pdf">Download ${label(g)} PDF ↓</button>
+   <button data-do="csv">Download ${label(g)} CSV ↓</button><div role="status" id="pdfState"></div>
+   <p class="small">Research use only. Recommendations do not establish pathogenicity, diagnosis or clinical risk.</p></div></div>`
+ }
+ function draw(focus){
+  lab.innerHTML=`<div class="lab-head"><div><div class="lab-tag">NeuroMisfoldome Atlas &nbsp; / &nbsp; ${label(gene)}</div>
+   <h2 id="studyTitle">${panels[section][0]}</h2></div>
+   <div class="lab-buttons" role="group" aria-label="Protein views">${Object.entries(panels).map(([k,v])=>'<button data-view="'+k+'" aria-pressed="'+(section===k)+'">'+v[1]+'</button>').join('')}</div>
+   <button data-do="close" class="lab-close" aria-label="Close window" autofocus>×</button></div>
+   <div class="${section==='cell'||section==='proof'?'bio':''}">${({map,cell:cells,proof,why:decisions?compare:()=>'<p class="reason">Decision inputs could not be verified. Reload the page to try again.</p>',report})[section]()}</div>`;
+  if(section==='cell')inspect();
+  dlg.setAttribute('aria-label',panels[section][0]+' · '+label(gene));
+  if(focus)root.querySelector(focus)?.focus({preventScroll:true});
+  if(section==='map'){
+   const el=root.querySelector('.drawmap'),point=root.querySelector('[aria-pressed="true"].map-point');
+   if(point&&el.scrollWidth>el.clientWidth)el.scrollLeft+=point.getBoundingClientRect().left-el.getBoundingClientRect().left-el.clientWidth/2
+  }
+ }
+ function setGroup(gs){
+  [gene,other,third]=gs;group=gs.map(label);picked=0;detail=-1;
+ }
+ function open(view,g,selection){
+  paired=selection.length===2&&selection.includes(g);
+  const defaults=view==='why'?['OPTN','GRN','SNCA']:['SOD1','SNCA','APOE'];
+  const gs=[...new Set([g,...selection,...defaults].filter(k=>entries[k]))].slice(0,3);
+  setGroup(gs);section=view;zoom=false;front=false;diff=false;
+  dlg.showModal();draw('[data-do="close"]');dlg.scrollTop=0
+ }
+ function replace(i,g){
+  const gs=[gene,other,third],prev=gs.indexOf(g);
+  if(prev>=0)gs[prev]=gs[i];gs[i]=g;setGroup(gs)
+ }
+ document.addEventListener('click',evt=>{
+  const v=evt.target.closest('[data-panel]');if(!v)return;
+  const inCmp=!!v.closest('#modal');
+  open(v.dataset.panel,inCmp?chosen[0]:(focusGene||data[0].Gene),chosen);
+ });
+ lab.onchange=e=>{
+  const t=e.target;
+  if(t.id==='onlyDiff'){diff=t.checked;detail=-1;draw('#onlyDiff');return}
+  if(t.tagName!=='SELECT')return;
+  const k=t.hasAttribute('data-which')?'which':'k',j=t.dataset[k];
+  replace(+j,key(t.value));draw('[data-'+k+'="'+j+'"]')
+ };
+ lab.onkeydown=e=>{if(e.target.dataset.gene&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+ lab.onclick=e=>{
+  const t=e.target.closest('button,[data-gene]');if(!t)return;
+  const {row,go,layer,do:a,view,person,gene:sel}=t.dataset;
+  if(a==='close'){dlg.close();return}
+  if(a==='pdf'){getReport(gene,t,root.querySelector('#pdfState'));return}
+  if(a==='csv'){download([record(gene)],gene);return}
+  if(a==='record'){
+    dlg.close();if($('modal').open)$('modal').close();
+    if(!visible.some(r=>id(r)===gene))reset();
+    mode='Evidence';selectGene(gene,false);$('card').focus({preventScroll:true});$('card').scrollIntoView({block:'start'});return
+  }
+  if(row!==undefined){picked=+row;inspect();return}
+  if(layer!==undefined){detail=detail===+layer?-1:+layer;draw('[data-layer="'+layer+'"]');return}
+  if(a==='example'){paired=true;setGroup(['GRN','OPTN','SOD1'])}
+  if(person)replace(0,person);
+  if(sel)replace(0,sel);
+  if(a==='pca'||a==='front'){front=a==='front';zoom=false}
+  if(a==='zoom')zoom=!zoom;
+  const next=view||go||(person?'map':a==='why'?'why':'');
+  if(next){section=next;dlg.scrollTop=0}
+  draw(next?'[data-view="'+section+'"]':sel?'[data-gene="'+sel+'"]':'[data-do="'+a+'"]')
+ };
+ lab.onpointermove=e=>{
+ const tip=lab.querySelector('.tip');if(!tip)return;const g=e.target.closest('[data-gene]')?.dataset.gene;
+ tip.hidden=!g;if(!g)return;
+ const box=tip.parentElement.getBoundingClientRect();tip.textContent=sym(g)+' · State '+cl(g);
+ tip.style.left=Math.min(box.width-tip.offsetWidth-3,e.clientX-box.left+12)+'px';tip.style.top=Math.max(0,e.clientY-box.top-40)+'px'
+};
+
+}
+let reportFiles;
+async function getReport(g,button,status){
+ button.disabled=true;status.textContent='Preparing PDF…';
+ try{
+  reportFiles??=await load('reports');
+  const blob=new Blob([Uint8Array.from(atob(reportFiles[g]),x=>x.charCodeAt(0))],{type:'application/pdf'});
+  if(!button.isConnected)return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);link.download='NeuroMisfoldome_'+label(g)+'_S26a-r1.pdf';
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  status.textContent='';
+ }catch(e){status.textContent='The report could not be verified. Try again or download the CSV.'}
+ finally{button.disabled=false}
 }
 
 init().catch(err=>{console.error(err);$('app').hidden=true;$('status').hidden=false;$('status').textContent='The Atlas release could not be verified. Reload after deployment or check the files in the repository.'});

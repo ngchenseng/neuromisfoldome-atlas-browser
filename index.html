@@ -4,8 +4,8 @@
 <title>Protein explorer | NeuroMisfoldome Atlas</title>
 <meta name="description" content="Explore evidence profiles, research priorities and neural expression for 34 proteins associated with neurodegeneration. Compare proteins and download the versioned Atlas data.">
 <link rel="canonical" href="https://ngchenseng.github.io/neuromisfoldome-atlas-browser/">
-<link rel="stylesheet" href="style.css?v=cf319f36c0fc-guide1-map1-3d1"><link rel="icon" href="assets/mark.svg">
-<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=cf319f36c0fc-guide1-map1-3d1"></script>
+<link rel="stylesheet" href="style.css?v=6f2b9161ffe5-views13"><link rel="icon" href="assets/mark.svg">
+<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=6f2b9161ffe5-views13"></script>
 </head><body>
 <a class="skip" href="#q">Skip to search</a>
 <header><div class="wrap top"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="37" height="37">NeuroMisfoldome <span>Atlas</span></a>
@@ -27,15 +27,15 @@
 <label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg><input type="search" id="q" placeholder="Search genes, proteins or any field" aria-label="Search all 25 browser fields"></label>
 <select id="disease" aria-label="Disease class"></select><select id="action" aria-label="Recommended action"></select><select id="cohort" aria-label="Cohort"></select><button id="reset" class="plain">Reset</button>
 </div>
-<div class="workspace">
+<p id="viewError" role="alert" hidden>Extended views unavailable. Check the deployment files or reload the page.</p><div class="workspace">
 <section class="results">
-<div class="toolbar"><strong id="count" aria-live="polite"></strong><div class="actions"><button id="copy" class="plain">Copy view</button><button id="csv">Export CSV</button></div></div>
+<div class="toolbar"><strong id="count" aria-live="polite"></strong><div class="actions"><button id="openAtlas" data-panel="map" aria-haspopup="dialog" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="5" cy="13" r="2.4"/><circle cx="14" cy="5" r="2.6"/><circle cx="13" cy="15" r="1.6"/><circle cx="5" cy="5" r="1.1"/></svg>Atlas map</button><button id="copy" class="plain">Copy view</button><button id="csv">Export CSV</button></div></div>
 <div id="grid" tabindex="0" aria-label="Ranked proteins"><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table><div id="empty" hidden>No proteins match these filters. <button id="reset2">Clear filters</button></div></div>
 <div id="tray"></div>
 </section>
 <aside id="card" tabindex="-1" aria-label="Protein details"></aside>
 </div>
-<div class="foot"><span>Research use only. Recommendations guide follow-up studies and do not establish pathogenicity.</span><span>Browser 1.2.0 &nbsp; · &nbsp; <a href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser">GitHub ↗</a> &nbsp; · &nbsp; <a href="DATA_LICENSE.md">Data terms</a></span></div>
+<div class="foot"><span>Research use only. Recommendations guide follow-up studies and do not establish pathogenicity.</span><span>Browser 1.3.0 &nbsp; · &nbsp; <a href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser">GitHub ↗</a> &nbsp; · &nbsp; <a href="DATA_LICENSE.md">Data terms</a></span></div>
 </div></main>
 <dialog id="modal" aria-labelledby="title"><div class="modalhead"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
 <div id="notice" role="status" hidden></div>
@@ -70,4 +70,233 @@
  </div>
  <div class="mol-credit">Predicted model · AlphaFold DB, Google DeepMind and EMBL-EBI · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Viewer <a href="https://3dmol.org/" target="_blank" rel="noopener">3Dmol.js</a> · <a id="mol-notices" href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser/blob/main/structures/README.md" target="_blank" rel="noopener">Sources and licenses</a></div>
 </dialog>
+<template id="toolStyle">.lab-head,.map-tabs,.map-legend,.map-legend span,.state-line,.lab-buttons,.lab-buttons button,.choose,.map-pair,.rc-top,.rule-head,.rule-base,.reason-foot{display:flex;align-items:center}
+.lab-head{padding:21px 24px;border-bottom:1px solid var(--line);background:white}
+.lab-tag{font-size:11px;letter-spacing:1.35px;text-transform:uppercase;color:#526f80;font-weight:700}
+#studyTitle{font-size:25px;line-height:1.22;letter-spacing:-.75px;margin-top:4px}
+.lab-buttons{margin-left:auto;padding:3px;background:#eff4f5;border:1px solid #e1eaec;border-radius:9px}
+.lab-buttons button{gap:7px;border:0;background:none;color:#536c77}
+.lab-buttons button[aria-pressed=true]{color:#075e59;background:#fff;box-shadow:0 1px 3px #16394526}
+.map-wrap{display:grid;grid-template-columns:minmax(0,1fr) 303px}
+.map-main{padding:11px 23px 17px 20px}
+.map-tabs{gap:23px;border-bottom:1px solid #dbe7e8}
+.map-tabs button{background:white;padding:10px 1px 12px;border:none;border-radius:0;border-bottom:3px solid transparent;color:#5a717b;font-size:14px}
+.map-tabs button[aria-pressed=true]{color:var(--sea);border-bottom-color:var(--sea)}
+.map-tabs button.lab-zoom{margin-left:auto;color:var(--sea);font-size:12px}
+.map-legend{justify-content:center;gap:12px 25px;padding-top:15px;flex-wrap:wrap;margin-bottom:5px;color:#37505e;font-weight:500;font-size:13px}
+.map-legend span,.state-line{gap:7px}
+.map-legend i{height:10px;width:10px;border-radius:50%}
+.drawmap{position:relative}
+.drawmap svg{width:100%;display:block;overflow:visible}
+.gl{stroke:#e4ebef;stroke-width:.9}
+.ax{stroke:#98aeb9}
+.md{stroke:#5b7d82;stroke-dasharray:5 5}
+.drawmap text{fill:#536a78;font-size:12px;pointer-events:none}
+.drawmap .symbol{font-weight:600;fill:#365166;paint-order:stroke;stroke:white;stroke-width:3px}
+.drawmap .axis,.drawmap .quad{font-size:13px;fill:#334f5d;font-weight:600}
+.drawmap .quad{fill:var(--sea)}
+.map-point{cursor:pointer}
+.map-point:hover .dot-core,.map-point:focus .dot-core{stroke:#142f3d;stroke-width:2}
+.drawmap .pick-note{fill:white;font-size:13px;font-weight:650}
+.lead{stroke:#15394a;stroke-width:1.4}
+.tip{position:absolute;pointer-events:none;font-size:13px;color:white;background:#163948;padding:5px 9px;border-radius:5px}
+.map-note2{font-size:13px;margin:10px 4px 0;line-height:1.55}
+.map-card{background:#f6f9fa;padding:23px 21px;border-left:1px solid var(--line)}
+.choose,.map-pair,.rc-top,.rule-head,.rule-base,.reason-foot{justify-content:space-between}
+.choose{margin:12px 0 6px;gap:10px;font-size:13px;color:#456471}
+select.pickGene{font-size:20px;letter-spacing:-.5px;font-weight:700;padding:6px 9px;color:var(--ink);min-width:123px;background:white}
+.map-card p{font-size:14px;margin:9px 0 14px}
+.state-line{font-weight:600;font-size:14px}
+.statbox{margin:19px 0 5px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.statbox>div{border:1px solid #d9e4eb;background:white;padding:10px;border-radius:8px}
+.statbox span{font-size:12px;color:var(--muted)}
+.statbox b{font-size:20px;letter-spacing:-.55px;display:block}
+.map-pair{gap:7px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.map-pair b{color:var(--ink);text-align:right}
+.map-rec,.decision{margin:17px 0}
+.map-rec span,.decision>span{display:block;color:var(--muted);font-size:13px;margin-bottom:3px}
+.map-rec b,.decision>strong{font-size:17px;letter-spacing:-.32px}
+.map-card button{width:100%;padding:9px 1px;margin-bottom:6px}
+.explain{margin:4px 0 14px;display:flex;justify-content:space-between;color:var(--sea);width:100%;align-items:center;padding:10px;background:var(--tint);border-color:#c5e0dd}
+.reason{padding:20px 25px 12px}
+.ex-intro{font-size:15px;margin:0 0 18px;color:var(--ink2)}
+.two-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.reason-card{padding:18px 20px 8px;border:1px solid #d8e3e6;border-radius:11px;display:flex;flex-direction:column}
+.rc-sub{font-size:13px;color:var(--muted);margin:8px 0 4px}
+.rule{margin:10px -3px 0;padding:4px 9px 5px}
+.rule.featured{background:#eff7f6;border-radius:7px;outline:1px solid #d6ebe8}
+.rule-head{font-size:13px;color:#395361}
+.rule-head strong{font-size:16px;color:var(--ink)}
+.rule-line{background:#e6edef;height:6px;position:relative;border-radius:3px;margin:7px 5px 6px}
+.rule-line span{display:block;background:#91aaba;border-radius:3px;height:6px}
+.rule-line b{position:absolute;display:block;background:#456475;width:12px;height:12px;top:-3px;margin-left:-6px;border:1.4px solid white;border-radius:50%}
+.featured .rule-line span,.featured .rule-line b{background:#117973}
+.rule-line i{height:17px;border-left:1.6px dashed #2b414d;top:-5px;position:absolute;z-index:1}
+.rule-base{position:relative;color:var(--muted);font-size:11px;margin:0 2px}
+.rule-base span:nth-child(2){position:absolute;transform:translateX(-50%);white-space:nowrap}
+.decision{padding-top:12px;border-top:1px solid var(--line);margin:13px 0 5px;flex:1}
+.decision p{margin:4px 0 0;color:#456173;font-size:13px;line-height:1.5}
+.reason-card .plain{align-self:flex-start;padding:5px 0}
+.reason-foot{font-size:12px;gap:10px;color:var(--muted);margin-top:9px}
+@media(max-width:920px){.map-wrap{grid-template-columns:1fr}.map-card{border-left:0;border-top:1px solid var(--line)}.map-main{padding:9px 14px 15px}.reason-card{padding:12px}.reason{padding:15px}.two-cards{gap:12px}.rc-top{flex-wrap:wrap;gap:8px}.map-legend{gap:8px}}
+@media(max-width:670px){.two-cards{grid-template-columns:1fr}.lab-head{padding:13px;flex-wrap:wrap;gap:10px}.lab-head>div:first-child{width:85%}.lab-buttons{order:3;margin:0}.lab-head .lab-close{position:absolute;top:12px;right:12px}#studyTitle{font-size:20px}.map-tabs{gap:7px;justify-content:space-between;flex-wrap:wrap}.map-tabs button{font-size:12px;padding:5px 0}.map-legend{justify-content:flex-start;font-size:11px}.map-note2,.ex-intro{font-size:13px}.reason-foot{align-items:flex-start;flex-direction:column}.drawmap{overflow:auto}.drawmap svg{min-width:505px}.map-card{padding:18px}.toolbar{flex-wrap:wrap}.toolbar .actions{flex-wrap:wrap}}
+.map-main,.map-card,.reason-card{min-width:0}
+.map-card .statbox>div{padding:10px 6px}
+.drawmap .lead,.drawmap rect{pointer-events:none}
+@media(max-width:920px){.map-wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:670px){.drawmap svg{min-width:490px}.map-tabs{row-gap:0}.choose{flex-wrap:wrap}}
+
+.gene-line{gap:15px;padding:13px 26px;color:#365667;font-size:15px}
+select{border:1px solid #cedde3;border-radius:7px;background:white;padding:6px 8px;font-size:18px;letter-spacing:-.2px;font-weight:700;color:var(--ink);min-width:147px;max-width:100%}
+select:hover{border-color:#3b7e73}
+.meta{margin-left:auto;color:var(--muted);font-size:13px}
+.cells{display:grid;grid-template-columns:32% 1fr}
+.left{background:var(--soft);padding:20px 26px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+#chosen{text-align:center}
+.portrait{width:186px;height:186px;border-radius:50%;margin:0 auto 16px;color:#087c78;background:radial-gradient(#e3f6f1,#eaf5f4 67%,#deeeec 68%,transparent 69%);display:grid;place-items:center}
+.portrait svg{width:94%}
+.portrait.alt{color:#446d89;--wash:#e3eff7;--cap:#83a5b6;background:#ecf2f6}
+#chosen .caps{color:var(--sea)}
+#chosen h2{font-size:23px;margin:3px 0 7px;letter-spacing:-.75px;overflow-wrap:anywhere}
+.support,.range,.small,footer,.chartTitle>span,.colhead p{color:var(--muted);font-size:13px}
+.range{margin-top:3px}
+.range b{color:var(--ink);font-weight:500}
+.stats{margin:21px 0 10px;border-top:1px solid var(--line)}
+.stats div{border-bottom:1px solid var(--line);padding:10px 0;gap:6px}
+.stats b{font-size:16px;white-space:nowrap}
+.small{line-height:1.5;font-size:12.5px}
+.right{padding:21px 26px 18px}
+.chartTitle{margin:0 6px 12px;gap:6px}
+.chart{display:grid;gap:1px}
+.crow{display:grid;grid-template-columns:21px 35px 165px 1fr 51px;gap:9px;padding:3px 9px;min-height:41px;border-radius:6px;width:100%;color:var(--ink);text-align:left}
+.crow svg{width:34px;height:34px;color:#879da5;--wash:#e6edef;--cap:#91a4ad}
+.crow .rank{font-size:12px;color:var(--muted);text-align:center}
+.crow b{text-align:right;font-size:14px;font-weight:500}
+.track{border-radius:3px;height:10px;display:block;background:#eff3f5}
+.track i{display:block;height:100%;background:#a0b8c5;border-radius:3px}
+.crow[aria-pressed=true],.crow:hover{background:#f1f6fa}
+.crow.peak{color:var(--sea);font-weight:700;background:#ebf7f4}
+.crow.peak b{font-weight:bold}
+.crow.peak svg{color:#007570;--wash:#daefea;--cap:#7bafaf}
+.crow.peak .track{background:#d6ebe8}
+.crow.peak i{background:#087c76}
+.crow:not(.peak)[aria-pressed=true] .track i{background:#487899}
+.right .small{margin:14px 7px 0;padding-top:12px;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:16px 26px;gap:15px;flex-wrap:wrap;font-size:12.5px}
+footer button:hover{text-decoration:underline}
+footer svg{width:15px}
+.evid{padding:0 26px 17px}
+.intro{gap:8px;padding:16px 0;flex-wrap:wrap;color:var(--muted)}
+.intro label{gap:6px;font-size:13px;cursor:pointer}
+input{width:16px;height:16px;accent-color:var(--sea)}
+.row{display:grid;width:100%;grid-template-columns:27% repeat(3,minmax(0,1fr));align-items:center;text-align:left}
+.colhead{padding:15px 0 11px;background:var(--soft);border-radius:9px 9px 0 0;border:1px solid var(--line)}
+.row>:first-child{padding:0 16px}
+.colhead h2{font-size:18px;margin-bottom:4px}
+.col{flex-direction:column;gap:6px;border-left:1px solid var(--line)}
+.stripe{gap:4px;width:147px;max-width:93%;margin-top:6px}
+.stripe i{height:10px;flex:1;border-radius:2px}
+.base{--c:#396d91}
+.assay{--c:#087972}
+.stripe i,.yes i{background:var(--c)}
+.off{background:#fff!important;border:1.2px dashed #93a8b3}
+.count{color:var(--muted);font-size:13px}
+.count b{font-size:16px;color:var(--ink)}
+.divider{font-size:10.5px;padding:8px 16px;background:#edf3f6;color:#466174}
+.layer{min-height:41px;border-bottom:1px solid #e4ebef}
+.layer:hover,.layer[aria-expanded=true]{background:#f4f9fb}
+.layer span{gap:8px;justify-content:center;font-size:13px}
+.layer span:first-child{justify-content:space-between;font-weight:600;font-size:14px}
+.layer span:first-child i{font-style:normal;font-size:17px;font-weight:400;color:#6e8a98}
+.yes i,.no i{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;color:#fff}
+.yes{color:var(--c);font-weight:600}
+.no{color:#647986}
+.no i{border:1px solid #abbec7;color:#748d99}
+.layer svg{width:14px;stroke-width:2.1}
+.more{padding:12px 16px;background:var(--soft);color:var(--muted);font-size:13px}
+.actions{min-height:52px;background:var(--soft);border-radius:0 0 8px 8px;border-bottom:1px solid var(--line)}
+.actions span{justify-content:center;text-align:center;padding:8px;font-weight:600;font-size:13px}
+.interpret{margin-top:16px;border-left:3px solid #337d79;padding:10px 14px;background:#f0f8f6;font-size:13.5px;line-height:1.55;color:#294f55}
+@media(max-width:930px){.cells{grid-template-columns:1fr}.left{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border:0;padding:15px 20px;align-items:center}.stats{margin:0;align-self:end}.left .small{align-self:start;padding-top:8px}.portrait{width:128px;height:128px;margin-bottom:8px}#chosen{grid-row:1/3}.evid{padding:0 12px 12px}.col select{min-width:0;width:90%;max-width:147px;font-size:15px}.row{grid-template-columns:25% repeat(3,minmax(0,1fr))}.row>:first-child{padding:0 9px}.gene-line{flex-wrap:wrap;gap:9px}.meta{margin:0 0 0 auto}.colhead h2{font-size:15px}}
+@media(max-width:655px){
+
+.gene-line{font-size:13px;padding:10px 14px}.meta{width:100%;font-size:12px}select{font-size:16px;min-width:114px}.left{display:block;padding:14px}
+#chosen{display:grid;grid-template-columns:30% 1fr;align-items:center;text-align:left;gap:0 12px}.portrait{width:100%;height:auto;aspect-ratio:1;grid-row:1/5;margin:0}
+#chosen h2{font-size:17px;margin:1px 0}.support,.range,.small,.chartTitle>span,footer{font-size:11px}
+.stats{margin:12px 0 0;display:flex;gap:10px;justify-content:space-between}.stats div{display:grid;font-size:11px;border:0;gap:0;padding:7px 0}.stats b{font-size:15px}.left .small{padding:0}
+.right{padding:16px 8px}.chartTitle h2{font-size:13px}.crow{grid-template-columns:15px 24px 36% 1fr 37px;gap:4px;padding:2px 4px;min-height:37px;font-size:11.5px}.crow svg{width:24px;height:24px}.crow .rank,.crow b{font-size:11px}.track{height:8px}
+footer{padding:12px 15px;gap:8px}.intro{font-size:13px;padding:10px 0}.evid{padding:0 7px 10px}.row{grid-template-columns:27% repeat(3,minmax(0,1fr))}.row>:first-child{padding:0 4px;overflow-wrap:anywhere}.colhead{padding:9px 0}.colhead h2{font-size:12px}.colhead p{display:none}.col select{padding:3px 0;font-size:11px;width:98%;min-height:30px}.stripe{gap:2px;margin-top:2px}.stripe i{height:7px}.count,.count b{font-size:11px}.layer span,.layer span:first-child,.actions span,.actions b{font-size:11px;gap:2px}.layer span:first-child i{font-size:11px}.layer span:not(:first-child){flex-direction:column;font-size:10px}.layer{min-height:49px}.yes i,.no i{width:15px;height:15px}.actions span{padding:8px 2px;overflow-wrap:anywhere}.interpret,.more{font-size:12px}.divider{padding:7px}.intro label{font-size:12px}}
+
+:host{display:block;color:var(--ink);--wash:#dbf0ed;--cap:#6daaa9;font-size:14px}
+*{box-sizing:border-box}
+p,h1,h2,h3,h4{margin:0}
+p{color:var(--muted)}
+button,select,input{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer;border:1px solid #cfdbdf;border-radius:7px;background:white;min-height:34px;padding:6px 12px}
+button{font-weight:600;font-size:13px}button:hover,select:hover{background:#f1f7f7;border-color:#8da6aa}button:disabled{opacity:.65}
+button.plain{color:var(--sea);border-color:transparent;background:none}
+button.plain:hover{text-decoration:underline}
+button.primary{color:white;background:var(--sea);border-color:var(--sea)}
+button.primary:hover{background:#005450}
+button:focus-visible,select:focus-visible{outline:2px solid #128497;outline-offset:1px}
+.badge{display:inline-grid;place-items:center;color:white;width:22px;height:22px;border-radius:5px;flex:none;font-size:12px;font-weight:700;line-height:1;background:var(--tone)}
+.bio button{font-weight:400;border:0;padding:0;background:none}
+.bio footer button{font-weight:600}
+.bio .gene-line{border-bottom:1px solid var(--line)}
+.bio .caps{color:#4d6b7c;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:1.28px}
+.bio h2{font-size:17px;letter-spacing:-.35px}
+.bio .gene-line,.bio button,.bio footer,.bio .chartTitle,.bio .stats div,.bio .intro,.bio .intro label,.bio .layer span,.bio .actions>*,.bio .col,.bio .stripe{display:flex;align-items:center}
+.bio footer,.bio .chartTitle,.bio .stats div,.bio .intro{justify-content:space-between}
+.bio footer button{gap:7px;color:var(--sea);font-size:13px}
+.bio footer svg,.bio .layer svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bio .crow{display:grid}
+.bio .layer{display:grid}
+.lab-head{position:sticky;top:0;z-index:3;gap:8px;padding:16px 21px}
+.lab-head .lab-close{margin-left:6px;color:var(--muted);font-size:22px;line-height:1.2;padding:4px 10px;font-weight:400}
+.lab-buttons button{padding:6px 11px}
+#studyTitle{font-size:22px}
+.report{background:var(--soft);display:grid;grid-template-columns:1.55fr 1fr;align-items:center;padding:28px;gap:30px}
+.sheet{background:white;box-shadow:0 4px 14px #16394a09;padding:28px;border:1px solid var(--line);border-radius:6px}
+.sheet .state-line{margin-top:14px}
+.sheet p,.export p{font-size:14px;margin:8px 0 16px;line-height:1.55}
+.sheet .map-rec{padding:14px 16px;background:var(--tint);border-radius:7px}
+.sheet .map-rec p{font-size:13px;margin-bottom:0}
+.sheet .map-pair b{text-align:right}
+.export{padding:12px}
+.export h2{font-size:23px;margin-top:8px}
+.export button{display:block;width:100%;margin:8px 0;padding:10px}
+.export p.small,#pdfState{font-size:12px;margin-top:14px}
+@media(max-width:960px){
+ .lab-head{flex-wrap:wrap;gap:6px;padding:12px 16px}
+ .lab-head>div:first-child{width:calc(100% - 52px)}
+ .lab-head .lab-close{position:absolute;top:13px;right:13px}
+ .lab-buttons{order:3;margin:5px 0 0}
+ #studyTitle{font-size:19px}
+}
+@media(max-width:670px){
+ .lab-buttons{justify-content:space-around;width:100%;padding:2px}
+ .lab-buttons button{padding:4px 6px;font-size:12px;min-height:32px}
+ .lab-head{padding:11px 10px}.lab-tag{font-size:10px}
+ .report{display:flex;flex-direction:column-reverse;gap:8px;padding:12px}
+ .sheet,.export{padding:13px;width:100%}.export p{font-size:13px}
+ .map-main .lab-zoom{margin-left:0!important}
+ .choose{gap:7px}.choose .pickGene{max-width:55%}
+ .bio #chosen h2{font-size:16px}
+}
+@media(max-width:380px){.lab-buttons button{padding:3px;font-size:11px}.lab-tag{letter-spacing:.6px}.bio .crow .label{overflow-wrap:anywhere}.bio .col select{font-size:10px}}
+.bio .paired .row{grid-template-columns:30% repeat(2,minmax(0,1fr))}
+@media(max-width:670px){
+ .bio .stats div{display:grid;gap:3px}
+ .bio .stats{justify-content:space-around}
+ .drawmap svg{min-width:0}
+ .drawmap .symbol,.drawmap .quad{display:none}
+ .drawmap .axis,.drawmap text.tick{font-size:20px}
+ .drawmap .pick-note{font-size:18px}
+ .drawmap .dot-core{stroke-width:1.4px}
+ .drawmap .tip{display:none}
+ .bio .col select{padding-left:2px;padding-right:0;appearance:none;text-align:center;font-size:11px}
+}
+
+.bio button.crow{padding:3px 9px}.bio button.layer{border-bottom:1px solid #e4ebef;border-radius:0}.bio .layer:hover,.bio .layer[aria-expanded=true]{background:#f4f9fb}.bio button.crow:hover,.bio .crow[aria-pressed=true]{background:#f1f6fa}.bio button.peak{background:#ebf7f4}.bio footer button{cursor:pointer}.bio .col select{max-width:94%}.bio .intro{margin:0}.bio .small{color:var(--muted)}@media(max-width:655px){.bio button.crow{padding:2px 4px}.bio .caps{font-size:9px}.bio .gene-line{font-size:13px}}</template>
+<dialog id="study" aria-label="Protein views"><div id="lab"></div></dialog>
 </body></html>

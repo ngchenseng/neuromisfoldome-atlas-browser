@@ -11,9 +11,21 @@ The NeuroMisfoldome Atlas summarizes evidence for 34 proteins associated with ne
 - Use Context for GTEx, Allen cell classes, neuronal contrasts, misfolding-related annotations and structural confidence. These overlays were examined after the recommendations were fixed.
 - Download the full tables, filtered records, an individual protein or a comparison. Linked external resources can change after the release.
 
+## Interactive views
+
+Open **Atlas map** in the explorer or choose **Evidence fingerprint**, **Why this recommendation?**, **View 11 classes** or **Report** in a protein record. Switch between views in the same window. Closing it preserves the explorer selection. Use **Open protein record** to navigate to a different protein.
+
+- **Map** shows the original PCA and priority frontier for all 34 proteins. Frontier medians use the 28 expansion proteins. The cohort-wide priority rank uses separate scores.
+- **Evidence** compares seven sources across two or three proteins. Unfilled comparison slots start with examples. Choose a source to see its definition.
+- **Cells** shows 11 Allen cell classes in four reference donors. The values are equal-donor means of log₂(pseudobulk CPM + 1). This view provides no disease-specific estimates.
+- **Actions** compares two proteins using the decision inputs in this release. Try GRN and OPTN to see different actions within State B.
+- **Report** downloads a one-page PDF or the selected browser row as CSV. The report is a static summary of S26a-r1.
+
+The supplementary display file `data/atlas_views_v1.json` uses the Phase 6 coverage matrix, PCA coordinates and frontier plot table together with the reviewed Allen table in `reviewed/8b.csv`. The PDF bundle `data/protein_reports_v1.json` loads on the first PDF request. Both files have checksums in the release metadata.
+
 ## Release and interpretation
 
-Atlas v1.0 · Data revision S26a-r1 · Browser 1.2.0
+Atlas v1.0 · Data revision S26a-r1 · Browser 1.3.0
 
 The authoritative [18-field release](data/neuromisfoldome_atlas_release_table_v1.csv) is the reviewed Phase 9 S26a_release.csv. The [25-field browser table](data/neuromisfoldome_atlas_browser_table_v1.csv) rounds scores to three decimals and adds names, annotations and expert comparisons. See the [dictionary](data/data_dictionary.csv), [metadata](data/release_metadata_v1.json) and [change log](CHANGELOG.md). Display labels use C9orf72. Joins normalize gene-symbol case and whitespace.
 
@@ -31,6 +43,6 @@ Deploy the HTML, scripts, styles, metadata and tables together. Data checksums a
 
 ## Citation and reuse
 
-NeuroMisfoldome Atlas v1.0, data revision S26a-r1, browser 1.2.0 (2026). https://ngchenseng.github.io/neuromisfoldome-atlas-browser/
+NeuroMisfoldome Atlas v1.0, data revision S26a-r1, browser 1.3.0 (2026). https://ngchenseng.github.io/neuromisfoldome-atlas-browser/
 
 Original Atlas materials are covered by [CC0 1.0](DATA_LICENSE.md) to the extent that the authors hold the rights. Third-party data retain their own terms. Code is distributed under the [MIT License](LICENSE). See [software notices](THIRD_PARTY_NOTICES.md).
