@@ -4,8 +4,8 @@
 <title>Protein explorer | NeuroMisfoldome Atlas</title>
 <meta name="description" content="Explore evidence profiles, research priorities and neural expression for 34 proteins associated with neurodegeneration. Compare proteins and download the versioned Atlas data.">
 <link rel="canonical" href="https://ngchenseng.github.io/neuromisfoldome-atlas-browser/">
-<link rel="stylesheet" href="style.css?v=cf319f36c0fc"><link rel="icon" href="assets/mark.svg">
-<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=cf319f36c0fc"></script>
+<link rel="stylesheet" href="style.css?v=cf319f36c0fc-guide1"><link rel="icon" href="assets/mark.svg">
+<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=cf319f36c0fc-guide1"></script>
 </head><body>
 <a class="skip" href="#q">Skip to search</a>
 <header><div class="wrap top"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="37" height="37">NeuroMisfoldome <span>Atlas</span></a>
@@ -15,8 +15,14 @@
 <noscript>JavaScript is needed for interactive views. <a href="data/neuromisfoldome_atlas_browser_table_v1.csv">Download the browser table</a>.</noscript>
 <div id="status" role="status">Checking release files…</div>
 <div id="app" hidden>
-<div class="intro"><div><h1>Protein explorer</h1><p>Explore evidence gaps and research priorities across 34 neurodegeneration-associated proteins.</p></div>
-<div id="states" aria-label="Filter by comparative state"></div></div>
+<div class="intro">
+<div><h1>Protein explorer</h1><p>The Atlas groups 34 neurodegeneration-associated proteins by evidence profile. Separate rules determine each protein’s recommended action.</p></div>
+</div>
+<section class="state-guide" aria-label="Comparative states">
+<div id="states" role="group" aria-label="Filter by comparative state"></div>
+<div class="state-tools"><span id="state-help">Select a state to filter the table.</span>
+<span class="example-link">Same state, different actions <button id="state-demo" aria-haspopup="dialog">Compare GRN and OPTN <span aria-hidden="true">→</span></button></span></div>
+</section>
 <div class="filters" id="atlas">
 <label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg><input type="search" id="q" placeholder="Search genes, proteins or any field" aria-label="Search all 25 browser fields"></label>
 <select id="disease" aria-label="Disease class"></select><select id="action" aria-label="Recommended action"></select><select id="cohort" aria-label="Cohort"></select><button id="reset" class="plain">Reset</button>
