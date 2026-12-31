@@ -1,8 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id), safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=(x,d=3)=>Number(x).toFixed(d);
 const regionalHash='a85e34444ca58759646d59d24b699832670e69a36f9d884db760962c7cee46f2';
-const paths={views:'atlas_views_v1.json',reports:'protein_reports_v1.json',regional:'expression/source/8a/figure8A_median_tpm_matrix_v1.csv',decision:'decision_inputs.csv',browser:'neuromisfoldome_atlas_browser_table_v1.csv',release:'neuromisfoldome_atlas_release_table_v1.csv',dict:'data_dictionary.csv',mis:'phase11_misfolding_annotation_table_v2_refined.csv',expert:'figureS10B_structured_atlas_vs_expert_master_table_v1.csv',structure:'structural_context.csv',neural:'expression/neural_expression_context_v1.csv',disease:'expression/disease_neuronal_context_v1.csv',archive:'expression/neuromisfoldome_expression_source_data_v1.zip',metadata:'release_metadata_v1.json'};
-const rev='6f2b9161ffe5', rank='Priority rank',state='Atlas state',action='Recommended action',st='Bootstrap stability', filters={disease:'Disease class',action,cohort:'Cohort status'}, titles=['All disease classes','All recommended actions','Both cohorts'],names={A:'Discovery-first',B:'Assay-build',C:'Reference-linked'}, id=r=>r.Gene,letter=r=>r[state][6],key=x=>String(x).trim().toUpperCase(),label=x=>x==='C9ORF72'?'C9orf72':x;
+const paths={interpretations:'protein_interpretations_v1.json',views:'atlas_views_v1.json',reports:'protein_reports_v1.json',regional:'expression/source/8a/figure8A_median_tpm_matrix_v1.csv',decision:'decision_inputs.csv',browser:'neuromisfoldome_atlas_browser_table_v1.csv',release:'neuromisfoldome_atlas_release_table_v1.csv',dict:'data_dictionary.csv',mis:'phase11_misfolding_annotation_table_v2_refined.csv',expert:'figureS10B_structured_atlas_vs_expert_master_table_v1.csv',structure:'structural_context.csv',neural:'expression/neural_expression_context_v1.csv',disease:'expression/disease_neuronal_context_v1.csv',archive:'expression/neuromisfoldome_expression_source_data_v1.zip',metadata:'release_metadata_v1.json'};
+const rev='56970a1c2bd7', rank='Priority rank',state='Atlas state',action='Recommended action',st='Bootstrap stability', filters={disease:'Disease class',action,cohort:'Cohort status'}, titles=['All disease classes','All recommended actions','Both cohorts'],names={A:'Discovery-first',B:'Assay-build',C:'Reference-linked'}, id=r=>r.Gene,letter=r=>r[state][6],key=x=>String(x).trim().toUpperCase(),label=x=>x==='C9ORF72'?'C9orf72':x;
 let atlasViews,regional,decisions,meta,data,source,refs,neur,contrasts,dict,visible,keys,focusGene='',chosen=[],mode='Evidence',order=rank,asc=true,L='',page='',diff=false,timer;
 const publicPath=location.protocol==="file:"?"https://ngchenseng.github.io/neuromisfoldome-atlas-browser/":location.origin+location.pathname;
 const url=new URL(location.href),params=url.searchParams,record=g=>data.find(r=>id(r)===key(g)),find=(arr,g)=>arr?.find(r=>key(r.gene_symbol)===g),badge=l=>'<span class="badge" style="--tone:var(--'+l+')">'+l+'</span>',pair=(k,v)=>'<div class="pair"><span>'+safe(k)+'</span><strong>'+safe(v)+'</strong></div>';
@@ -16,7 +16,7 @@ async function load(k){
  const bytes=await res.arrayBuffer();
  if(!crypto.subtle)throw Error('Use HTTPS or localhost for release verification');{const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
  if(k==='metadata'?hash.slice(0,12)!==rev:hash!==(k==='regional'?regionalHash:meta.hashes[paths[k]]))throw Error('Release mismatch in '+k)}
- const s=new TextDecoder().decode(bytes);if(['metadata','views','reports'].includes(k))return JSON.parse(s);
+ const s=new TextDecoder().decode(bytes);if(['metadata','views','reports','interpretations'].includes(k))return JSON.parse(s);
  const result=Papa.parse(s,{header:true,skipEmptyLines:'greedy'});if(result.errors.length)throw Error('Invalid table '+k);return result.data
 }
 function sync(){
@@ -54,7 +54,7 @@ function evidence(r){
  const raw=find(source,id(r));const n=Math.round(raw.evidence_completeness_score*7);
  const flags=atlasViews?.[id(r)].layers;
  const strip=flags?'<button class="vx-strip" data-panel="proof" aria-haspopup="dialog"><span>Evidence fingerprint</span><span class="vx-bars" aria-hidden="true">'+flags.map((v,i)=>'<i class="'+(v?(i<5?'foundation':'functional'):'missing')+'"></i>').join('')+'</span><b>'+n+'/7 &nbsp; →</b></button>':'';
- return strip+'<h3>Evidence profile</h3>'+['Readiness','Opportunity','Evidence completeness','Clinical anchoring','Population representation','Assay support','Assay gap',st].map(k=>'<div class="measure"><span>'+k+'</span><span class="track"><i style="width:'+r[k]*100+'%"></i></span><strong>'+fmt(r[k])+'</strong></div>').join('')+
+ return strip+'<div class="profile-label"><h3>Evidence profile</h3>'+interpretationButton()+'</div>'+['Readiness','Opportunity','Evidence completeness','Clinical anchoring','Population representation','Assay support','Assay gap',st].map(k=>'<div class="measure">'+helpLabel(k)+'<span class="track"><i style="width:'+r[k]*100+'%"></i></span><strong>'+fmt(r[k])+'</strong></div>').join('')+
  '<p class="note">'+(flags?'':n+' of 7 layers present. ')+'Baseline state retained in '+Math.round(1000*r[st]).toLocaleString('en-US')+' of 1,000 feature bootstrap replicates with fixed reference centroids.</p>'+
  rationale(r)+'<details><summary>How to read this profile</summary><p>Readiness summarizes evidence completeness, clinical anchoring, assay support and modality breadth. Opportunity combines the assay gap, model-backed discovery and record burden.</p><p>Clustering assigns the state. Separate rules select the recommended action. The priority ranking uses the mean of full-precision readiness and opportunity across this cohort.</p><p>Population representation is the gnomAD fraction of records. Stability measures retention under feature resampling. It does not measure predictive accuracy.</p></details>'+
  '<details><summary>Blinded expert comparison</summary>'+pair('Majority decision',r['Expert consensus action'])+pair('Atlas–expert comparison',r['Atlas-expert match'])+'<p>Seven experts reviewed the evidence independently of the Atlas recommendations. Uncertain majority decisions are excluded from agreement estimates.</p></details>'
@@ -205,7 +205,7 @@ function openPage(p){
  $('body').innerHTML='<p>Atlas v1.0 · Data revision S26a-r1 · Browser '+meta.browser_version+'. The release table is the authoritative record. Browser scores are rounded for display.</p><div class="downloads">'+[
  ['release','Atlas release','34 proteins · 18 fields · Full precision'],['browser','Browser table','34 proteins · 25 fields · Includes expert comparison and annotations'],['dict','Data dictionary','Definitions and sources for all 25 browser fields'],['decision','Recommendation inputs','Cohort-wide values used to explain the three observed actions'],['expert','Expert comparison','Blinded consensus and Atlas assignments'],['mis','Misfolding annotations','Refined components and UniProt feature coverage'],['structure','Structural context','UniProt and AlphaFold identifiers and separate reference lengths'],['neural','Neural expression','Regional, cell-class and integrated summaries'],['disease','Neuronal contrasts','43 gene-level contrasts across three settings'],['archive','Expression source archive','Reviewed tables, source summaries and robustness analyses · ZIP'],['views','Interactive views','Seven layers, PCA, frontier and Allen cell profiles · JSON'],['metadata','Release metadata','Versions, provenance and SHA-256 checksums · JSON']].map(([k,title,desc])=>'<a download="'+paths[k].split('/').pop()+'" href="'+fileURL(k)+'">'+title+' ↓<small>'+desc+'</small></a>').join('')+'</div><h3>Resource citation</h3><p style="overflow-wrap:anywhere">'+safe(meta.suggested_citation)+'</p><button id="cite">Copy citation</button><p class="note">Original Atlas materials are dedicated under CC0 1.0. Third-party data retain their own terms. Code is MIT licensed.</p>';$('cite').onclick=()=>copy(meta.suggested_citation)}
  if(p==='guide'){
- $('body').innerHTML='<p>Search any of the 25 browser fields, filter by state or action, then choose a protein to inspect its evidence. Select up to three checkboxes to compare records.</p><p>Atlas map shows the full cohort. Open a protein’s fingerprint, recommendation or report for more detail. In Context, explore reference cells or rotate the 3D model. Close the window to return to the same filters.</p><h3>Comparative states</h3>'+Object.keys(names).map((l,i)=>'<div class="legend">'+badge(l)+'<strong>'+names[l]+'</strong><span>'+['Discovery-oriented evidence profiles.','Assay-sparse profiles with stronger clinical documentation overall.','Profiles linked to existing assay resources.'][i]+'</span></div>').join('')+'<h3>State, action and rank</h3><p>Clustering grouped proteins by nine evidence features. Separate rules assigned follow-up actions. GRN and OPTN both belong to State B. Their clinical anchoring differs, leading to different recommendations.</p><button class="primary" id="demo">Compare GRN and OPTN</button><h3>How to interpret the numbers</h3><p>A lower rank indicates higher cohort-wide priority. Evidence completeness measures the fraction of seven layers present. A recorded absence counts as a populated flag in the release file. Missing assay records refer to MaveDB and ProteinGym in this release.</p><p>Stability is the proportion of 1,000 feature resamples that retained the original state with fixed reference centroids. Expert agreement compares the action with a blinded majority decision for eligible proteins. Neither measure estimates clinical accuracy.</p><p>Expression, misfolding annotations and structural confidence provide biological context. They were examined after recommendations were fixed.</p><details><summary>Browser field definitions</summary>'+(dict?.map(r=>'<div class="field"><b>'+safe(r.column_name)+'</b><p>'+safe(r.description)+'</p></div>').join('')||'<a href="data/data_dictionary.csv">Download dictionary</a>')+'</details>';
+ $('body').innerHTML='<p>Search any of the 25 browser fields, filter by state or action, then choose a protein to inspect its evidence. Select up to three checkboxes to compare records.</p><p>Atlas map shows the full cohort. Open a protein’s fingerprint, recommendation or report for more detail. In Context, explore reference cells or rotate the 3D model. Close the window to return to the same filters.</p><h3>Scientific interpretation</h3><p>Under Evidence, hover over an information icon or tap it for a definition. Open Scientific interpretation to read how the decision rules apply to one protein. Biological context and research considerations are prewritten, AI-assisted summaries based on this release. No prompt or record is sent to an AI service. The commentary does not enter Atlas decisions.</p><h3>Comparative states</h3>'+Object.keys(names).map((l,i)=>'<div class="legend">'+badge(l)+'<strong>'+names[l]+'</strong><span>'+['Discovery-oriented evidence profiles.','Assay-sparse profiles with stronger clinical documentation overall.','Profiles linked to existing assay resources.'][i]+'</span></div>').join('')+'<h3>State, action and rank</h3><p>Clustering grouped proteins by nine evidence features. Separate rules assigned follow-up actions. GRN and OPTN both belong to State B. Their clinical anchoring differs, leading to different recommendations.</p><button class="primary" id="demo">Compare GRN and OPTN</button><h3>How to interpret the numbers</h3><p>A lower rank indicates higher cohort-wide priority. Evidence completeness measures the fraction of seven layers present. A recorded absence counts as a populated flag in the release file. Missing assay records refer to MaveDB and ProteinGym in this release.</p><p>Stability is the proportion of 1,000 feature resamples that retained the original state with fixed reference centroids. Expert agreement compares the action with a blinded majority decision for eligible proteins. Neither measure estimates clinical accuracy.</p><p>Expression, misfolding annotations and structural confidence provide biological context. They were examined after recommendations were fixed.</p><details><summary>Browser field definitions</summary>'+(dict?.map(r=>'<div class="field"><b>'+safe(r.column_name)+'</b><p>'+safe(r.description)+'</p></div>').join('')||'<a href="data/data_dictionary.csv">Download dictionary</a>')+'</details>';
  $('demo').onclick=()=>{chosen=['GRN','OPTN'];openPage('compare');render()}}
  if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0
 }
@@ -238,7 +238,7 @@ async function init(){
  meta=await load('metadata');
  [data,source]=await Promise.all(['browser','release'].map(load));
  keys=Object.keys(data[0]);
- if(meta.browser_version!=='1.3.0'||data.length!==34||keys.length!==25||new Set(data.map(id)).size!==34||source.length!==34||!data.every(r=>{const t=find(source,id(r));return t&&t.recommended_action===r[action]&&t.priority_rank===r[rank]&&t.comparative_state.endsWith(letter(r))&&+t.bootstrap_assignment_stability===+r[st]}))throw Error('Release mismatch');
+ if(meta.browser_version!=='1.4.0'||data.length!==34||keys.length!==25||new Set(data.map(id)).size!==34||source.length!==34||!data.every(r=>{const t=find(source,id(r));return t&&t.recommended_action===r[action]&&t.priority_rank===r[rank]&&t.comparative_state.endsWith(letter(r))&&+t.bootstrap_assignment_stability===+r[st]}))throw Error('Release mismatch');
  [regional,decisions,refs,neur,contrasts,dict]=await Promise.all(['regional','decision','structure','neural','disease','dict'].map(k=>load(k).catch(()=>null)));
  try{
   const bundle=await load('views');
@@ -739,5 +739,139 @@ async function getReport(g,button,status){
  }catch(e){status.textContent='The report could not be verified. Try again or download the CSV.'}
  finally{button.disabled=false}
 }
+
+// Contextual help for the cohort-wide release scores. No values are recalculated.
+const profileGlossary={
+ 'Readiness':'How much evidence is in place for follow-up? This score averages evidence completeness, clinical anchoring, assay support and the breadth of assay sources.',
+ 'Opportunity':'Where could further work fill an evidence gap? This score averages the assay gap, model-backed discovery component and record burden.',
+ 'Evidence completeness':'The fraction of seven evidence layers represented for this protein. Each layer counts once, regardless of how many records it contains.',
+ 'Clinical anchoring':'How extensively is this protein documented in ClinVar? The log-transformed record count is scaled across the 34 proteins. This score does not measure pathogenicity.',
+ 'Population representation':'The fraction of all curated source records contributed by gnomAD. It does not estimate how common a variant is in the population.',
+ 'Assay support':'How extensively is this protein covered by MaveDB and ProteinGym? This score scales the log-transformed assay record count across the cohort.',
+ 'Assay gap':'This score multiplies the scaled ClinVar and gnomAD record burden by one minus assay support. Proteins with no assay records can therefore have different gaps.',
+ 'Bootstrap stability':'How often did this protein retain its state across 1,000 feature resamples with fixed reference centroids? This measures consistency, not clinical accuracy.'
+};
+function helpLabel(k){
+ const n=Object.keys(profileGlossary).indexOf(k);
+ return '<span class="metric-name">'+k+'<button type="button" class="metric-info" data-metric="'+n+'" aria-label="About '+k+'" aria-describedby="metric-help-'+n+'"><b aria-hidden="true">i</b></button><span class="metric-popup" role="tooltip" id="metric-help-'+n+'" hidden><strong>'+k+'</strong>'+safe(profileGlossary[k])+'</span></span>'
+}
+function installMetricHelp(){
+ const card=$('card');let active,pin=false,timer;
+ function close(){
+  clearTimeout(timer);
+  if(active)active.nextElementSibling.hidden=true;
+  active=null;pin=false;
+ }
+ function position(){
+  if(!active)return;
+  if(!active.isConnected){close();return}
+  const r=active.getBoundingClientRect(),p=active.nextElementSibling;
+  const w=document.documentElement.clientWidth,h=window.innerHeight;
+  if(r.bottom<=0||r.top>=h){close();return}
+  const x=Math.min(w-12-p.offsetWidth,Math.max(12,r.left+r.width/2-p.offsetWidth/2));
+  const above=r.top-5-p.offsetHeight;
+  p.style.left=x+'px';p.style.top=Math.max(6,above>=8?above:Math.min(h-8-p.offsetHeight,r.bottom+5))+'px';
+ }
+ function show(b,hold=false){
+  clearTimeout(timer);if(b!==active)close();
+  active=b;pin=pin||hold;b.nextElementSibling.hidden=false;position()
+ }
+ function leave(){
+  clearTimeout(timer);if(!pin)timer=setTimeout(()=>{if(active&&!active.matches(':focus-visible'))close()},180)
+ }
+ card.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  if(e.target.closest('.metric-popup'))clearTimeout(timer);
+  const b=e.target.closest('.metric-info');if(b&&!pin){if(active!==b)show(b);else clearTimeout(timer)}
+ });
+ card.addEventListener('pointerout',e=>{
+  if(e.pointerType!=='touch'&&e.target.closest('.metric-info,.metric-popup'))leave()
+ });
+ card.addEventListener('focusin',e=>{if(e.target.matches('.metric-info:focus-visible'))show(e.target)});
+ card.addEventListener('focusout',e=>{if(active===e.target)close()});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('.metric-info');
+  if(b){if(pin&&active===b)close();else show(b,true)}
+  else if(!e.target.closest('.metric-popup'))close()
+ });
+ document.addEventListener('keydown',e=>{if(active&&e.key==='Escape')close()});
+ window.addEventListener('scroll',position,true);window.addEventListener('resize',position);
+ window.addEventListener('blur',close);
+ new MutationObserver(()=>{if(active&&!active.isConnected)close()}).observe(card,{childList:true})
+}
+installMetricHelp();
+
+// This release annotates the published action. The text never assigns an action or rank.
+function describeDecision(g){
+ const row=record(g),inp=find(decisions,g),layers=atlasViews?.[g]?.layers;
+ if(!row||!inp||!layers||row[action]!==inp.recommended_next_action)return '';
+ const clinical=Number(inp.clinical_anchor_norm),support=Number(inp.assay_support_norm),model=Number(inp.model_backed_discovery_component);
+ if(![clinical,support,model].every(v=>Number.isFinite(v)&&v>=0&&v<=1))return '';
+ const assays=layers.slice(5).map((on,i)=>on?['MaveDB','ProteinGym'][i]:'').filter(Boolean);
+ const word=assays.length===2?'Both MaveDB and ProteinGym contain matched records.':assays.length?'Only '+assays[0]+' contains a matched record among the two assay resources.':'Neither MaveDB nor ProteinGym contains a matched record in this release.';
+ let text='';
+ if(row[action]==='Build assay coverage'&&support<.35&&clinical>=.5)
+  text='Assay support ('+fmt(support)+') falls below 0.35 and clinical anchoring ('+fmt(clinical)+') meets the 0.50 threshold for assay development.';
+ if(row[action]==='Discovery-focused follow-up'&&clinical<.5&&model>=.5)
+  text='Clinical anchoring ('+fmt(clinical)+') falls below the 0.50 threshold for assay development. The model-backed discovery component ('+fmt(model)+') meets the 0.50 discovery threshold.';
+ if(row[action]==='Monitor and update'&&support>.35&&model<.5)
+  text='Assay support ('+fmt(support)+') exceeds 0.35 and the model-backed discovery component ('+fmt(model)+') falls below 0.50. No earlier routing rule applies.';
+ return text?word+' '+text:''
+}
+function expertNote(row){
+ const flag=row['Atlas-expert match'];
+ if(flag==='Not benchmark eligible')return 'The blinded expert majority was uncertain. This record was excluded from the agreement estimate.';
+ if(flag==='Mismatch')return 'The blinded expert majority chose a different action, “'+row['Expert consensus action']+'”.';
+ return ''
+}
+function interpretationButton(){
+ return atlasViews?'<button type="button" id="interpret-open" aria-haspopup="dialog" aria-controls="interpret-window">Scientific interpretation <span aria-hidden="true">↗</span></button>':''
+}
+function installInterpretation(){
+ const panel=$('interpret-window'),sel=$('interpret-gene'),content=$('interpret-content');
+ let bundle;
+ const lookup=()=>load('interpretations').then(x=>{
+  if(x.revision!==meta.data_revision||x.browser!==meta.browser_version||Object.keys(x.proteins).length!==data.length||!data.every(r=>{
+   const note=x.proteins[id(r)];
+   return note&&note.gene===id(r)&&note.context&&note.consideration
+  }))throw Error('Interpretation release mismatch');
+  return x
+ });
+ const line=(n,s)=>'<div class="int-row"><span>'+safe(n)+'</span><b>'+safe(s)+'</b></div>';
+ function renderNote(){
+  const g=sel.value,r=record(g),view=atlasViews[g],n=find(neur,g),rule=describeDecision(g),expert=expertNote(r),ai=bundle?.proteins?.[g];
+  const title=letter(r);
+  $('int-name').textContent=r['Full protein name'];
+  $('int-meta').innerHTML='<span>'+badge(title)+' '+names[title]+'</span><span>Rank '+r[rank]+' of 34</span><span>'+view.layers.reduce((a,b)=>a+b,0)+' of 7 layers</span>';
+  content.innerHTML='<div class="int-rule"><div class="int-kicker">Evidence interpretation · Rule-based</div><h3>'+safe(r[action])+'</h3><p>'+safe(rule||'The decision inputs could not be verified. The action above comes from the release table.')+'</p>'+
+   (expert?'<p class="int-expert">'+safe(expert)+'</p>':'')+'</div>'+
+   (ai?'<div class="int-bio"><div class="int-kicker">AI-assisted · Written in advance</div><h3>Biological context</h3><p>'+safe(ai.context)+'</p><h3>Research considerations</h3><p>'+safe(ai.consideration)+'</p></div>':
+   '<p class="int-unavailable" role="status">The AI-assisted text could not be verified. Close and reopen this window to retry.</p>')+
+   '<details class="int-source"><summary>Check sources and values</summary><div class="int-grid">'+
+   line('Atlas release','v1.0 · '+meta.data_revision)+line('Expert majority',r['Expert consensus action'])+
+   line('State retention',Math.round(+r[st]*1000)+' / 1,000 feature resamples')+
+   (n?line('GTEx · highest regional median',n.gtex_highest_neural_region+' · '+fmt(n.gtex_maximum_tpm,2)+' TPM'):'')+
+   view.cl.slice(0,2).map(([cl,v,num,level],i)=>line('Allen · '+(i+1)+' · '+cl,fmt(v)+' · '+level+' support')).join('')+
+   line('Peak class retained',view.ret+' / 4 donor omissions')+
+   '</div><p>Allen values are equal-donor means of log₂(pseudobulk CPM + 1) across four reference donors. GTEx covers 13 neural tissues. The two sources were analyzed separately.</p><p>The rules used full precision. Values here are rounded. See Downloads for the release table, recommendation inputs, expert comparison, neural expression and interactive views.</p></details>'+
+   '<p class="int-note">These reference profiles do not measure disease-specific changes. The commentary did not affect Atlas rankings or actions.</p>';
+  panel.scrollTop=0
+ }
+ $('int-close').onclick=()=>panel.close();
+ sel.onchange=renderNote;
+ document.addEventListener('click',async e=>{
+  if(!e.target.closest('#interpret-open')||panel.open)return;
+  sel.replaceChildren(...Object.keys(atlasViews).sort().map(k=>new Option(label(k),k)));
+  sel.value=focusGene;
+  panel.showModal();$('int-close').focus();
+  if(!bundle){
+   content.innerHTML='<p role="status">Checking the interpretation file…</p>';
+   $('int-name').textContent='';$('int-meta').replaceChildren();
+   try{bundle=await lookup()}catch(err){console.warn('Interpretation notes unavailable',err)}
+  }
+  if(panel.open)renderNote()
+ })
+}
+installInterpretation();
 
 init().catch(err=>{console.error(err);$('app').hidden=true;$('status').hidden=false;$('status').textContent='The Atlas release could not be verified. Reload after deployment or check the files in the repository.'});

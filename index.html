@@ -4,8 +4,8 @@
 <title>Protein explorer | NeuroMisfoldome Atlas</title>
 <meta name="description" content="Explore evidence profiles, research priorities and neural expression for 34 proteins associated with neurodegeneration. Compare proteins and download the versioned Atlas data.">
 <link rel="canonical" href="https://ngchenseng.github.io/neuromisfoldome-atlas-browser/">
-<link rel="stylesheet" href="style.css?v=6f2b9161ffe5-views13"><link rel="icon" href="assets/mark.svg">
-<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=6f2b9161ffe5-views13"></script>
+<link rel="stylesheet" href="style.css?v=56970a1c2bd7-2cceaaf7e"><link rel="icon" href="assets/mark.svg">
+<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=56970a1c2bd7-2cceaaf7e"></script>
 </head><body>
 <a class="skip" href="#q">Skip to search</a>
 <header><div class="wrap top"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="37" height="37">NeuroMisfoldome <span>Atlas</span></a>
@@ -35,7 +35,7 @@
 </section>
 <aside id="card" tabindex="-1" aria-label="Protein details"></aside>
 </div>
-<div class="foot"><span>Research use only. Recommendations guide follow-up studies and do not establish pathogenicity.</span><span>Browser 1.3.0 &nbsp; · &nbsp; <a href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser">GitHub ↗</a> &nbsp; · &nbsp; <a href="DATA_LICENSE.md">Data terms</a></span></div>
+<div class="foot"><span>Research use only. Recommendations guide follow-up studies and do not establish pathogenicity.</span><span>Browser 1.4.0 &nbsp; · &nbsp; <a href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser">GitHub ↗</a> &nbsp; · &nbsp; <a href="DATA_LICENSE.md">Data terms</a></span></div>
 </div></main>
 <dialog id="modal" aria-labelledby="title"><div class="modalhead"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
 <div id="notice" role="status" hidden></div>
@@ -299,4 +299,10 @@ button:focus-visible,select:focus-visible{outline:2px solid #128497;outline-offs
 
 .bio button.crow{padding:3px 9px}.bio button.layer{border-bottom:1px solid #e4ebef;border-radius:0}.bio .layer:hover,.bio .layer[aria-expanded=true]{background:#f4f9fb}.bio button.crow:hover,.bio .crow[aria-pressed=true]{background:#f1f6fa}.bio button.peak{background:#ebf7f4}.bio footer button{cursor:pointer}.bio .col select{max-width:94%}.bio .intro{margin:0}.bio .small{color:var(--muted)}@media(max-width:655px){.bio button.crow{padding:2px 4px}.bio .caps{font-size:9px}.bio .gene-line{font-size:13px}}</template>
 <dialog id="study" aria-label="Protein views"><div id="lab"></div></dialog>
+<dialog id="interpret-window" aria-labelledby="interpret-title">
+ <div class="int-heading"><h2 id="interpret-title">Scientific interpretation</h2><button id="int-close" aria-label="Close scientific interpretation" autofocus>×</button></div>
+ <div class="int-ident"><div><select id="interpret-gene" aria-label="Protein for interpretation"></select><strong id="int-name"></strong></div><div id="int-meta"></div></div>
+ <div id="interpret-content"></div>
+</dialog>
+
 </body></html>

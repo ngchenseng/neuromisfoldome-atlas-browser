@@ -1,5 +1,11 @@
 # Changelog
 
+## Browser 1.4.0 · S26a-r1
+
+- Restored hover, keyboard and touch definitions for eight evidence metrics.
+- Added a per-protein interpretation dialog with separate rule explanations and prewritten AI-assisted context and research considerations.
+- Updated the version in the report headers. All release CSVs and research results are unchanged.
+
 ## Browser 1.3.0 · S26a-r1
 
 - Added a shared window for PCA and frontier views, evidence fingerprints, reference cell-class profiles, decision comparisons and one-page PDF reports.
