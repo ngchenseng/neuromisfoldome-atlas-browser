@@ -1,6 +1,6 @@
 column_name,description,source
 Gene,HGNC-style gene symbol used as the primary browser key.,Release table
-Full protein name,User-facing protein name from Figure 6 landscape table or fallback mapping.,Figure 6 landscape
+Full protein name,Display name retained from the original 34-protein browser.,Browser name mapping
 Disease class,Disease class used in the expanded NeuroMisfoldome Atlas roster.,Release table
 Cohort status,Launch or expansion cohort assignment.,Release table
 Atlas state,"Clean browser label for comparative state A, B, or C.",Release table
@@ -10,10 +10,10 @@ Readiness,Normalized readiness score rounded for browser display.,Release table
 Opportunity,Normalized opportunity score rounded for browser display.,Release table
 Evidence completeness,Aggregate evidence completeness score rounded for browser display.,Release table
 Clinical anchoring,Clinical anchoring score rounded for browser display.,Release table
-Population representation,gnomAD-derived population representation fraction rounded for browser display.,Release table
+Population representation,Fraction of the total resource records contributed by gnomAD.,Release table
 Assay support,Assay support score rounded for browser display.,Release table
-Assay gap,Assay gap component rounded for browser display.,Release table
-Bootstrap stability,Bootstrap assignment stability rounded for browser display.,Release table
+Assay gap,Release assay-gap component. This is distinct from absence of assay records.,Release table
+Bootstrap stability,"Fraction of 1,000 feature bootstrap replicates retaining the baseline state with reference centroids held fixed.",Release table
 Dominant limitation,Primary limiting evidence or actionability axis.,Release table
 Misfolding-feature burden,Refined misfolding-relevant annotation burden formatted for display.,Phase 11
 Misfolding-feature burden label,Categorical refined misfolding-feature burden label.,Phase 11

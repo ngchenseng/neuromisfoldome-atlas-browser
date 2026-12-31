@@ -1,5 +1,12 @@
 # Changelog
 
+## Browser 1.2.0 · S26a-r1 · prepared 31 December 2026
+
+- Synchronized both tables and the release fields in the expert and annotation downloads with the reviewed 34-protein release. The 25-field browser table changes 22 bootstrap retention entries. All ranks, states and actions are preserved.
+- Corrected the release count of populated evidence indicators to seven and retained the separate completeness score. Updated full-precision numerical exports from the release source.
+- Linked disorder coverage to the UniProt feature reference, including 593 of 758 residues for MAPT. Local file paths were shortened to filenames. Added separate structure and decision input downloads.
+- Added a responsive explorer, explanations for observed recommendations, comparison shortcuts and file integrity checks. Neural information remains supplementary to Atlas assignments.
+
 ## Browser interface v1.1.0 - 2026-08-09
 
 ### Added
