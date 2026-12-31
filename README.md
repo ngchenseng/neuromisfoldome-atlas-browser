@@ -1,89 +1,36 @@
-# NeuroMisfoldome Atlas Browser v1
+# NeuroMisfoldome Atlas Browser
 
-A lightweight static companion interface for querying, filtering,
-comparing, and downloading the versioned NeuroMisfoldome Atlas v1
-release table.
+[Explore the 34-protein release](https://ngchenseng.github.io/neuromisfoldome-atlas-browser/) · [Compare GRN and OPTN](https://ngchenseng.github.io/neuromisfoldome-atlas-browser/?compare=GRN,OPTN) · [Data and provenance](https://ngchenseng.github.io/neuromisfoldome-atlas-browser/#downloads)
 
-## Public access
+The NeuroMisfoldome Atlas summarizes evidence for 34 proteins associated with neurodegeneration. The browser supports research prioritization. It cannot establish pathogenicity, diagnosis or clinical risk.
 
-- Public browser: https://ngchenseng.github.io/neuromisfoldome-atlas-browser/
-- Source repository: https://github.com/ngchenseng/neuromisfoldome-atlas-browser
-- Browser version: 1.0.0
-- Public release date: 2026-07-11
+## What the browser shows
 
-## Resource description
+- Search all 25 browser fields and filter by disease, state, recommended action or cohort. The state buttons show counts for the full cohort.
+- Choose a protein to review its evidence, the reason for its recommendation and the blinded expert comparison. Compare two or three proteins and optionally restrict the display to differing fields.
+- Use Context for GTEx, Allen cell classes, neuronal contrasts, misfolding-related annotations and structural confidence. These overlays were examined after the recommendations were fixed.
+- Download the full tables, filtered records, an individual protein or a comparison. Linked external resources can change after the release.
 
-NeuroMisfoldome Atlas is a versioned evidence-to-action resource for
-misfolding-relevant proteins across neurodegeneration. It organizes
-proteins by evidence architecture, comparative state, experimental
-priority, assay coverage, refined misfolding-feature annotations, and
-expert-consensus comparison.
+## Release and interpretation
 
-The browser is the Level 2 user-facing access layer. The formal
-downloadable Level 1 Atlas package remains the authoritative citable
-and reproducible release record.
+Atlas v1.0 · Data revision S26a-r1 · Browser 1.2.0
 
-## Browser capabilities
+The authoritative [18-field release](data/neuromisfoldome_atlas_release_table_v1.csv) is the reviewed Phase 9 S26a_release.csv. The [25-field browser table](data/neuromisfoldome_atlas_browser_table_v1.csv) rounds scores to three decimals and adds names, annotations and expert comparisons. See the [dictionary](data/data_dictionary.csv), [metadata](data/release_metadata_v1.json) and [change log](CHANGELOG.md). Display labels use C9orf72. Joins normalize gene-symbol case and whitespace.
 
-The browser supports:
+State describes a cluster. An independent set of rules determines the recommended action. Priority rank is based on the full-precision cohort-wide readiness and opportunity scores. The decision input extract contains the measures relevant to the three actions observed in this release. It is not a general classifier. Evidence completeness measures layers present. The field evidence_layer_nonmissing_count counts populated indicators, including explicit absence.
 
-- search across all 25 browser-facing fields
-- filtering by disease class, Atlas state, recommended action, and
-  cohort status
-- protein-level gene cards
-- evidence-profile visualization
-- accessible data-dictionary definitions
-- comparison of two or three proteins
-- show-only-differences comparison mode
-- shareable protein, comparison, and filtered-view URLs
-- filtered, single-protein, and comparison CSV downloads
-- direct access to release tables and supporting annotations
+Stability is the fraction of 1,000 feature bootstrap replicates retaining the original state using fixed centroids. It is distinct from agreement between recommendations and the blinded majority. Two uncertain decisions are excluded from that comparison.
 
-## Atlas scope
+In the annotation download, disorder_region_fraction uses unique annotated residues divided by uniprot_length. The legacy sequence_length describes the separately selected sequence for composition analysis. AlphaFold summaries use model_length. For MAPT the three lengths differ. The expression ZIP contains reviewed analysis tables in reviewed/ alongside the original source summaries in source/. For overlapping statistics use the reviewed tables. Expression directories 8a through 8f and reviewed files 8a.csv through 8f.csv correspond to Figure 8 of the manuscript. Historical column labels and upstream file identifiers within the CSVs retain the original analysis nomenclature for reproducibility.
 
-The Atlas prioritizes evidence architecture and experimental
-actionability. It is not a pathogenicity classifier, diagnostic tool,
-or substitute for clinical variant interpretation.
+## Running locally
 
-Links to UniProt, ClinVar, AlphaFold, and PubMed query current external
-resources. Those resources may contain information updated after the
-frozen Atlas v1 release.
+Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root, then open http://localhost:8000/. Use HTTPS when deploying. Opening index.html directly from disk does not provide the required web origin. No server-side application, external font service or login is required. CSV parsing uses the local Papa Parse library.
 
-## Architecture
+Deploy the HTML, scripts, styles, metadata and tables together. Data checksums and asset revisions are coupled. An incomplete deployment can produce a release verification warning.
 
-This is a fully static browser built from HTML, CSS, JavaScript, CSV,
-and JSON files. It requires no backend database, hosted API, login, or
-server-side application.
+## Citation and reuse
 
-Version-pinned copies of jQuery, DataTables, and Papa Parse are stored
-under `assets/vendor/`.
+NeuroMisfoldome Atlas v1.0, data revision S26a-r1, browser 1.2.0 (2026). https://ngchenseng.github.io/neuromisfoldome-atlas-browser/
 
-## Citation
-
-Formal archived dataset DOI and manuscript citation will be added
-after archival deposition and publication.
-
-Provisional browser citation:
-
-> NeuroMisfoldome Atlas Browser v1.0.0 (2026).
-> https://ngchenseng.github.io/neuromisfoldome-atlas-browser/
-
-## Licensing
-
-The NeuroMisfoldome Atlas is a mixed scientific resource comprising Atlas-generated data, supporting metadata, and browser software.
-
-Software and source code developed for the NeuroMisfoldome Atlas Browser are released under the [MIT License](LICENSE).
-
-Original NeuroMisfoldome Atlas-generated data, metadata, classifications, scores, rankings, and release outputs for which the Atlas authors hold the necessary rights are made available under the [Creative Commons CC0 1.0 Universal Public Domain Dedication](DATA_LICENSE.md).
-
-Third-party data and source-derived content remain subject to the licenses, terms of use, attribution requirements, and other conditions of their respective source providers. The CC0 dedication does not override those conditions.
-
-See [DATA_LICENSE.md](DATA_LICENSE.md) for the scope of the data license and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party software notices.
-
-<!-- Step 3H.4B expression overlay -->
-## Human neural-expression context
-Gene Cards include an independent human neural-expression overlay derived from GTEx v10 regional profiles, donor-balanced Allen Human Whole-Brain cell-class profiles, integrated neural-context specificity, and prespecified disease-relevant neuronal contrasts. Expression variables do not contribute to Atlas state, recommended action, readiness, opportunity, or priority. Disease-specific contrasts are presented as contextual baseline transcript measurements and do not establish pathogenicity, causality, or selective vulnerability.
-
-<!-- Step 3H.4D versioning -->
-## Versioning
-The scientific Atlas release remains **v1.0**. The browser interface is **v1.1.0**, reflecting the addition of independent human neural-expression context without changing Atlas states, recommended actions, priority, readiness or opportunity assignments.
+Original Atlas materials are covered by [CC0 1.0](DATA_LICENSE.md) to the extent that the authors hold the rights. Third-party data retain their own terms. Code is distributed under the [MIT License](LICENSE). See [software notices](THIRD_PARTY_NOTICES.md).

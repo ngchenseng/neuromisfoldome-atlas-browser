@@ -1,0 +1,3 @@
+minimum_nuclei_per_population_per_donor,analysis_role,n_eligible_donors,eligible_donors,mean_delta_log2_cpm,direction,direction_matches_primary,bootstrap_95ci_low,bootstrap_95ci_high,exact_sign_flip_two_sided_p,wilcoxon_two_sided_p,minimum_donor_count_for_interpretation_met
+10,PRIMARY,12,301|302|303|304|306|307|309|317|322|324|325|328,-0.18420951678629416,comparator_higher,True,-0.2982117557075334,-0.06174533252102128,0.01708984375,0.01220703125,True
+20,SENSITIVITY,7,301|302|303|304|309|324|328,-0.2036076027125567,comparator_higher,True,-0.37787076133692926,-0.011745662733519319,0.109375,0.109375,True

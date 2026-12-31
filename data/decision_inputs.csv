@@ -1,0 +1,35 @@
+gene_symbol,clinical_anchor_norm,assay_support_norm,model_backed_discovery_component,recommended_next_action
+LRRK2,1.0,0.0,1.0,Build assay coverage
+PRKN,0.4804187147910074,1.0,0.0,Monitor and update
+APP,0.5394072099063512,0.7497022228727538,0.2502977771272462,Monitor and update
+KIF5A,0.7385281311910005,0.0,1.0,Build assay coverage
+NEK1,0.6540732624144465,0.0,1.0,Build assay coverage
+TARDBP,0.3756650345185646,0.7712053512856085,0.22879464871439148,Monitor and update
+SQSTM1,0.6369917874255424,0.7092992469384154,0.2907007530615846,Monitor and update
+GRN,0.5952866964272671,0.0,1.0,Build assay coverage
+MAPT,0.5369163379604102,0.0,1.0,Build assay coverage
+VCP,0.5789998573666686,0.754468672083632,0.245531327916368,Monitor and update
+MATR3,0.5301199596590763,0.0,1.0,Build assay coverage
+TBK1,0.5575479638583115,0.0,1.0,Build assay coverage
+ANXA11,0.5013880855708719,0.0,1.0,Build assay coverage
+PSEN1,0.6056568266900718,0.0,1.0,Build assay coverage
+SOD1,0.4375026220793482,0.8141650849178088,0.1858349150821912,Monitor and update
+OPTN,0.48152047891037675,0.0,1.0,Discovery-focused follow-up
+FUS,0.4973646052092631,0.0,1.0,Discovery-focused follow-up
+PSEN2,0.4455370521096829,0.0,1.0,Discovery-focused follow-up
+VPS35,0.3951027479625372,0.0,1.0,Discovery-focused follow-up
+APOE,0.43055440508101134,0.0,1.0,Discovery-focused follow-up
+PINK1,0.2918274890172354,0.0,1.0,Discovery-focused follow-up
+UBQLN2,0.4233588692649116,0.0,1.0,Discovery-focused follow-up
+SNCA,0.18285683329053673,0.798547179428588,0.201452820571412,Monitor and update
+TIA1,0.42770684792884656,0.0,1.0,Discovery-focused follow-up
+TREM2,0.34573266322675295,0.0,1.0,Discovery-focused follow-up
+CHCHD10,0.42040738304267633,0.0,1.0,Discovery-focused follow-up
+PRNP,0.37192097908242217,0.0,1.0,Discovery-focused follow-up
+C9orf72,0.02248684430252114,0.0,1.0,Discovery-focused follow-up
+CHMP2B,0.31058547041390083,0.0,1.0,Discovery-focused follow-up
+HNRNPA1,0.2648310179926303,0.0,1.0,Discovery-focused follow-up
+GBA1,0.0,0.0,1.0,Discovery-focused follow-up
+HNRNPA2B1,0.27114944520716694,0.0,1.0,Discovery-focused follow-up
+PARK7,0.24101844293600183,0.0,1.0,Discovery-focused follow-up
+PFN1,0.1779849538007652,0.0,1.0,Discovery-focused follow-up

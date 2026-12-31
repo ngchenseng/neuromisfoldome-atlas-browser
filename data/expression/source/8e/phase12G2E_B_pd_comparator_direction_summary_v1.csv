@@ -1,0 +1,8 @@
+gene_symbol,LINEAGE_SENSITIVITY,PRIMARY,RESISTANT_SENSITIVITY,primary_direction,lineage_sensitivity_direction,resistant_sensitivity_direction,same_direction_all_three,direction_changes_across_comparators,n_contrasts_vulnerable_higher,n_contrasts_comparator_higher
+GBA1,0.07493545319030114,-0.2601506366791234,0.14078748783419065,comparator_higher,vulnerable_higher,vulnerable_higher,False,True,2,1
+LRRK2,-0.45889929255242695,-0.5506612292769689,0.7858186115814852,comparator_higher,comparator_higher,vulnerable_higher,False,True,1,2
+PARK7,-0.528319334615514,-0.2510029452255131,-0.6369679000341013,comparator_higher,comparator_higher,comparator_higher,True,False,0,3
+PINK1,-0.2387886773470869,-0.2743481416451339,-0.28827443656878493,comparator_higher,comparator_higher,comparator_higher,True,False,0,3
+PRKN,-0.04872409865439587,0.09286203317553997,0.2297690832223669,vulnerable_higher,comparator_higher,vulnerable_higher,False,True,2,1
+SNCA,0.4816465558756558,0.0294650756295621,0.758918535760798,vulnerable_higher,vulnerable_higher,vulnerable_higher,True,False,3,0
+VPS35,-0.19404364029261117,-0.20626949225505592,-0.3645046620733914,comparator_higher,comparator_higher,comparator_higher,True,False,0,3

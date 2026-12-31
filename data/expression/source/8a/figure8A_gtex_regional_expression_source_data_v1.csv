@@ -1,0 +1,647 @@
+gene_order_index,gene_symbol,atlas_state,recommended_action,disease_class,cohort,region_name,region_order,region_display_label,anatomical_group,median_tpm,log2_median_tpm_plus_1,gene_centered_zscore,gene_centered_zscore_clipped,relative_region_rank,expression_used_for_atlas_derivation
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,3.50864,2.1726923201441704,1.6932994335043223,1.6932994335043223,1.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,2.77681,1.917168207936801,0.5097171824595854,0.5097171824595854,4.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,3.29984,2.1042829771400418,1.376428812231568,1.376428812231568,2.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,1.84703,1.5094576952660566,-1.378789237513123,-1.378789237513123,11.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Amygdala,5,Amygdala,Limbic,2.50475,1.8093115379238687,0.010127381789438259,0.010127381789438259,8.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,2.40629,1.7682012664173823,-0.18029452113931474,-0.18029452113931474,9.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,1.81259,1.4918992618323392,-1.4601195275932737,-1.4601195275932737,13.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,2.52178,1.8163047891173598,0.042519972524657466,0.042519972524657466,7.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,2.65763,1.8709091417451171,0.295446172098154,0.295446172098154,5.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,2.62788,1.8591267363879098,0.24087032117380894,0.24087032117380894,6.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,2.08896,1.6271211891347728,-0.8337744373994475,-0.8337744373994475,10.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,1.84367,1.507754053921165,-1.3866804679748623,-1.3866804679748623,12.0,False
+0,LRRK2,B,build assay coverage,Synucleinopathy,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,3.10789,2.038397550064276,1.0712489158384888,1.0712489158384888,3.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,4.12656,2.357991080091701,1.6159184170770566,1.6159184170770566,1.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,3.15725,2.0556295083460436,0.8365276792931625,0.8365276792931625,4.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,3.31607,2.1097182633045946,0.9759510669596962,0.9759510669596962,3.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,1.82587,1.4986950981314282,-0.5990698351937006,-0.5990698351937006,9.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Amygdala,5,Amygdala,Limbic,1.7306,1.4492179921398964,-0.7266058772889895,-0.7266058772889895,10.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,2.65937,1.8715952943810241,0.36214675525056994,0.36214675525056994,6.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,2.12094,1.6419806217446204,-0.22972590925136097,-0.22972590925136097,8.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,3.44374,2.1517744081572814,1.0843582616168748,1.0843582616168748,2.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,1.22852,1.1560859085706443,-1.4822059674795207,-1.4822059674795207,12.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,1.72704,1.4473358617414074,-0.7314574032002181,-0.7314574032002181,11.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,2.51967,1.8154401698621245,0.2173969324591087,0.2173969324591087,7.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,2.82732,1.936334528942882,0.5290236486911651,0.5290236486911651,5.0,False
+1,PRKN,C,monitor and update,Synucleinopathy,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,1.01744,1.0125257674363184,-1.8522577689338477,-1.8522577689338477,13.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,548.194,9.101172053756589,2.001789196387752,2.001789196387752,1.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,294.385,8.206452755975372,-0.35142703621993876,-0.35142703621993876,8.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,245.798,7.947186893006897,-1.0333265311916495,-1.0333265311916495,12.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,287.566,8.172757515518574,-0.4400494533301866,-0.4400494533301866,9.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Amygdala,5,Amygdala,Limbic,253.328,7.990546492689151,-0.9192857207780565,-0.9192857207780565,10.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,302.849,8.247210733599724,-0.2442287956189631,-0.2442287956189631,7.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,252.724,7.987116181558676,-0.9283078396204093,-0.9283078396204093,11.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,367.673,8.526197953392693,0.4895401707316874,0.4895401707316874,4.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,306.584,8.26483664846778,-0.19787058127740495,-0.19787058127740495,6.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,337.429,8.402709388148597,0.16475082395613924,0.16475082395613924,5.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,229.185,7.8466500131202075,-1.2977502653301518,-1.2977502653301518,13.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,445.362,8.802070401652674,1.2151169242280204,1.2151169242280204,3.0,False
+2,APP,C,monitor and update,Alzheimer related,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,485.398,8.925993486409814,1.5410491080632103,1.5410491080632103,2.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,764.376,9.580024852704518,1.4390834218762856,1.4390834218762856,2.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,614.212,9.264939833795607,1.1924561119556731,1.1924561119556731,3.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,813.025,9.668929292401595,1.5086718233763516,1.5086718233763516,1.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,192.912,7.59925827534838,-0.11132711254276764,-0.11132711254276764,8.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,447.379,8.808574900332596,0.835244409946383,0.835244409946383,4.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,217.936,7.77436538847446,0.025734929974506663,0.025734929974506663,6.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,213.705,7.74621197850849,0.003698338742580592,0.003698338742580592,7.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,220.105,7.7885878399566435,0.03686730612388285,0.03686730612388285,5.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,46.4043,5.566946025473058,-1.7020841242252491,-1.7020841242252491,13.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,99.218,6.646997841805994,-0.8566923789767429,-0.8566923789767429,11.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,147.803,7.217259802521028,-0.41032976291767437,-0.41032976291767437,10.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,156.007,7.29468507144041,-0.3497264823821831,-0.3497264823821831,9.0,False
+3,KIF5A,B,build assay coverage,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,50.3592,5.68255082528719,-1.6115964809510617,-1.6115964809510617,12.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,4.72681,2.5177317395543524,-0.1342302835855685,-0.1342302835855685,6.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,3.97972,2.3160646246290937,-0.7185205256587182,-0.7185205256587182,10.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,4.5274,2.4666010194880648,-0.2823713467230954,-0.2823713467230954,8.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,3.35041,2.121151372706882,-1.283242796769216,-1.283242796769216,13.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,3.92965,2.3014852203984995,-0.7607614414884177,-0.7607614414884177,11.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,4.64945,2.498110421351575,-0.19107913951700795,-0.19107913951700795,7.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,3.5027,2.1707903588855655,-1.1394237350379173,-1.1394237350379173,12.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,5.19398,2.6308667246419914,0.19355577041881383,0.19355577041881383,4.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,4.49122,2.457126712511626,-0.30982126149373346,-0.30982126149373346,9.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,4.78817,2.5331072948059314,-0.0896826789685055,-0.0896826789685055,5.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,8.76641,3.287828344486816,2.0969710299377735,2.0969710299377735,1.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,8.46158,3.2420811209673506,1.9644275742818056,1.9644275742818056,2.0,False
+4,NEK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,5.91558,2.7898502532606084,0.6541788346037842,0.6541788346037842,3.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,47.3082,5.594196192752502,-0.06960514675039244,-0.06960514675039244,4.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,35.7143,5.198270188496103,-0.7314275378051955,-0.7314275378051955,11.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Cortex,3,Cortex,Cerebral cortex,39.9483,5.355731653408611,-0.4682179428630522,-0.4682179428630522,9.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Hippocampus,4,Hippocampus,Limbic,36.0379,5.210930396901465,-0.7102649738209855,-0.7102649738209855,10.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Amygdala,5,Amygdala,Limbic,34.8386,5.163442375907127,-0.7896450480345011,-0.7896450480345011,13.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,40.2461,5.366185807538986,-0.45074297731737084,-0.45074297731737084,8.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,35.4476,5.1877519140460535,-0.7490096856597588,-0.7490096856597588,12.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,42.4904,5.442625072840011,-0.3229685528336591,-0.3229685528336591,6.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,42.8294,5.453827024195984,-0.3042435836444951,-0.3042435836444951,5.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,42.2689,5.435258539319063,-0.33528231039493733,-0.33528231039493733,7.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Cerebellum,11,Cerebellum,Cerebellum,115.426,6.86326946350561,2.051753636063092,2.051753636063092,2.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,131.153,7.046065365688724,2.3573117953081817,2.3573117953081817,1.0,False
+5,TARDBP,C,monitor and update,ALS / motor neuron,launch,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,60.748,5.948320503863062,0.5223423277530784,0.5223423277530784,3.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,39.8712,5.353012697155497,0.4305272121528401,0.4305272121528401,3.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,30.1468,4.961012044291469,-0.36757926394724805,-0.36757926394724805,7.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,36.7383,5.237957530098919,0.1962769034716347,0.1962769034716347,5.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,22.9752,4.583470945075698,-1.136246341607882,-1.136246341607882,13.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,25.4895,4.727348707400927,-0.8433137328492292,-0.8433137328492292,11.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,27.2796,4.821689809019909,-0.6512368992663963,-0.6512368992663963,10.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,24.8758,4.693531561873859,-0.9121648499358489,-0.9121648499358489,12.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,29.3813,4.925111698217374,-0.4406717409281689,-0.4406717409281689,9.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,30.1432,4.960845285513078,-0.3679187819047011,-0.3679187819047011,8.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,30.3896,4.97221473955466,-0.34477077224192987,-0.34477077224192987,6.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,67.7263,6.102790386342796,1.9570614793886336,1.9570614793886336,2.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,74.8614,6.2452940912811785,2.247196531329554,2.247196531329554,1.0,False
+6,SQSTM1,C,monitor and update,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,37.211,5.255916109090578,0.23284025633872749,0.23284025633872749,4.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,26.723,4.793011479741126,0.09578092529787141,0.09578092529787141,6.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,19.3982,4.350369944846521,-1.1835079234943302,-1.1835079234943302,13.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,25.4631,4.72591016983204,-0.09815016959245051,-0.09815016959245051,7.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,19.8758,4.383759580326398,-1.0870077422702296,-1.0870077422702296,12.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Amygdala,5,Amygdala,Limbic,20.4008,4.4195928230306185,-0.9834452335723307,-0.9834452335723307,11.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,22.0331,4.5256366898500175,-0.6769653268975901,-0.6769653268975901,9.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,21.9378,4.519655121755776,-0.6942527993962475,-0.6942527993962475,10.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,23.208,4.59741198755465,-0.46952582849141467,-0.46952582849141467,8.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,28.5813,4.886613550378484,0.3663025003207475,0.3663025003207475,5.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,31.9614,5.042705615629452,0.817427898004123,0.817427898004123,3.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,32.4224,5.062743429237345,0.875339660642616,0.875339660642616,2.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,29.5255,4.931943021274903,0.4973102844258869,0.4973102844258869,4.0,False
+7,GRN,B,build assay coverage,Tauopathy / FTD,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,48.8308,5.638965830593898,2.5406937550233484,2.5,1.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,145.722,7.196941399649228,0.9851779733756049,0.9851779733756049,4.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,101.432,6.678522676883494,0.21260828989888003,0.21260828989888003,5.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Cortex,3,Cortex,Cerebral cortex,151.75,7.255028569818729,1.071741950911943,1.071741950911943,3.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Hippocampus,4,Hippocampus,Limbic,72.0575,6.190960480953676,-0.513977681717217,-0.513977681717217,9.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Amygdala,5,Amygdala,Limbic,73.5183,6.2195228570688865,-0.4714128110718272,-0.4714128110718272,7.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,64.6775,6.037327307169855,-0.7429283874488195,-0.7429283874488195,10.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,58.0713,5.884385457024312,-0.9708488532200398,-0.9708488532200398,11.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,72.2144,6.194055524345218,-0.5093653160977931,-0.5093653160977931,8.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,56.8021,5.853050002916952,-1.0175462829196655,-1.0175462829196655,12.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,86.4442,6.45029079111279,-0.12751259695583247,-0.12751259695583247,6.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Cerebellum,11,Cerebellum,Cerebellum,208.778,7.712719576197364,1.75381260229903,1.75381260229903,1.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,198.944,7.6434521785990714,1.6505873731786846,1.6505873731786846,2.0,False
+8,MAPT,B,build assay coverage,Tauopathy / FTD,launch,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,49.2088,5.649868339615559,-1.3203362602329742,-1.3203362602329742,13.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,52.7721,5.748785910194725,0.804506125961752,0.804506125961752,4.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,36.8244,5.241245292362024,-0.37518031962094767,-0.37518031962094767,8.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,47.6432,5.604166234694249,0.46836382531003207,0.46836382531003207,5.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,29.0459,4.909096232139069,-1.1472007855518338,-1.1472007855518338,11.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,27.78,4.846994686965573,-1.291544604582025,-1.291544604582025,13.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,31.9449,5.041983242543055,-0.8383289446398542,-0.8383289446398542,10.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,27.8521,4.850604424133382,-1.283154422871712,-1.283154422871712,12.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,36.8903,5.243756657452349,-0.36934310531164327,-0.36934310531164327,7.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,36.4048,5.225151511841273,-0.4125874040422596,-0.4125874040422596,9.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,44.7535,5.515810204174868,0.26299619969161747,0.26299619969161747,6.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,64.5318,6.0341232545020125,1.4677212178597296,1.4677212178597296,2.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,71.9999,6.189822582584087,1.8296161686699561,1.8296161686699561,1.0,False
+9,VCP,C,monitor and update,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,54.0643,5.783045370030585,0.8841360491271756,0.8841360491271756,3.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,15.7767,4.068387058469544,0.9545397688566664,0.9545397688566664,3.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,10.8741,3.5697462630894505,-0.14871308843405331,-0.14871308843405331,6.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,10.0868,3.4707711131986727,-0.3676976118213611,-0.3676976118213611,8.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,8.94269,3.3136362264987973,-0.7153617306376848,-0.7153617306376848,10.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,8.66541,3.2728309318592705,-0.8056442713378129,-0.8056442713378129,11.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,11.7383,3.6711008493090604,0.07553598601455365,0.07553598601455365,5.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,10.2421,3.4908396479374213,-0.32329557232259626,-0.32329557232259626,7.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,13.8875,3.8960296029767516,0.5731954083278914,0.5731954083278914,4.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,6.77965,2.959705251018327,-1.4984411810161418,-1.4984411810161418,13.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,9.80069,3.4330515765150103,-0.45115285055731713,-0.45115285055731713,9.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,17.5413,4.212670495150824,1.2737697942640513,1.2737697942640513,2.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,24.8481,4.691986332049617,2.334265789583084,2.334265789583084,1.0,False
+10,MATR3,B,build assay coverage,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,8.38094,3.2297324926118387,-0.9010004409192757,-0.9010004409192757,12.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,7.19557,3.034844291920951,0.7601792723648622,0.7601792723648622,3.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,4.47592,2.4531013698159834,-0.4901215859282058,-0.4901215859282058,8.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,5.70116,2.744410853987086,0.13597025678839766,0.13597025678839766,6.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,3.89303,2.2907281282069936,-0.8390994516372728,-0.8390994516372728,10.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,3.53768,2.1819548728509157,-1.0728784790450114,-1.0728784790450114,12.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,3.96044,2.3104680959476007,-0.796673669266851,-0.796673669266851,9.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,3.51536,2.174841015283106,-1.0881678137061421,-1.0881678137061421,13.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,3.85754,2.280225875906149,-0.8616712347510979,-0.8616712347510979,11.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,4.67681,2.5050804561372018,-0.3784064386161387,-0.3784064386161387,7.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,6.0235,2.812190143677934,0.2816437164126658,0.2816437164126658,5.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,10.0282,3.463125431329949,1.6806550630392572,1.6806550630392572,2.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,11.5806,3.653128824448165,2.0890165513659444,2.0890165513659444,1.0,False
+11,TBK1,B,build assay coverage,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,6.73179,2.950802453628699,0.5795538129796078,0.5795538129796078,4.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,30.4374,4.974410000708635,1.2385897011834017,1.2385897011834017,1.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,22.3929,4.547998817470206,0.5451235667495146,0.5451235667495146,5.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,30.3588,4.970798448116854,1.232716287179327,1.232716287179327,2.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,14.2237,3.928247131976049,-0.46276933696030337,-0.46276933696030337,10.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,17.0391,4.173055456877189,-0.06464121692105104,-0.06464121692105104,8.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,19.856,4.3823905828734695,0.27579736989880005,0.27579736989880005,7.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,14.6342,3.9666334935196015,-0.4003421708798478,-0.4003421708798478,9.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,21.9887,4.522852979534949,0.5042292663288956,0.5042292663288956,6.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,8.83686,3.2981978698971837,-1.4874090355688887,-1.4874090355688887,12.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,6.68202,2.9414857199042888,-2.0675246739124016,-2.0675246739124016,13.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,25.2038,4.711704137322863,0.811355081791671,0.811355081791671,4.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,26.0129,4.755576625183389,0.8827042531093113,0.8827042531093113,3.0,False
+12,ANXA11,B,build assay coverage,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,11.0678,3.5930907868559157,-1.0078290919984136,-1.0078290919984136,11.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,9.47373,3.3887034143460024,-0.4810736078843437,-0.4810736078843437,9.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,7.30536,3.0540427038840243,-1.0791927352617527,-1.0791927352617527,13.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,8.74418,3.2845407837685494,-0.6672372648619378,-0.6672372648619378,12.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,12.2396,3.7267876304211844,0.12316414688471367,0.12316414688471367,4.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Amygdala,5,Amygdala,Limbic,9.13268,3.340943898971922,-0.5664313411541965,-0.5664313411541965,11.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,10.4777,3.5207616662531938,-0.24505377070453457,-0.24505377070453457,7.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,11.2297,3.612317109233388,-0.08142218817914111,-0.08142218817914111,6.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,9.22767,3.354405612178699,-0.5423720240472447,-0.5423720240472447,10.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,15.0112,4.001009533233199,0.6132645981485593,0.6132645981485593,2.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,9.53788,3.3975127511300065,-0.4653292056724777,-0.4653292056724777,8.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,11.7731,3.6750368009670047,0.030672976016576172,0.030672976016576172,5.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,12.7885,3.7853936148091494,0.22790712729862206,0.22790712729862206,3.0,False
+13,PSEN1,B,build assay coverage,Alzheimer related,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,41.5449,5.410914296465117,3.1331032894171496,2.5,1.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,363.635,8.510309236897712,2.0221960968704087,2.0221960968704087,1.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,297.499,8.221582288107493,0.8209134404712732,0.8209134404712732,4.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Cortex,3,Cortex,Cerebral cortex,257.949,8.01652417690606,-0.032255110550356264,-0.032255110550356264,7.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Hippocampus,4,Hippocampus,Limbic,209.841,7.720011629544542,-1.2659306716387704,-1.2659306716387704,11.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Amygdala,5,Amygdala,Limbic,230.868,7.8571599177929095,-0.6953089796979227,-0.6953089796979227,10.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,245.654,7.946344873552988,-0.3242444115472405,-0.3242444115472405,9.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,205.149,7.687543652705577,-1.4010175335629615,-1.4010175335629615,13.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,278.845,8.128484161057886,0.4335676598417178,0.4335676598417178,5.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,259.384,8.024496990698234,0.0009167252320977412,0.0009167252320977412,6.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,314.763,8.302698320935463,1.1584062993832496,1.1584062993832496,2.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Cerebellum,11,Cerebellum,Cerebellum,208.157,7.708442472223761,-1.314065520487622,-1.314065520487622,12.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,247.878,7.959294896213871,-0.2703643089531541,-0.2703643089531541,8.0,False
+14,SOD1,C,monitor and update,ALS / motor neuron,launch,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,299.809,8.232703921887104,0.8671863146392362,0.8671863146392362,3.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,67.9836,6.108181514591098,1.231575627458347,1.231575627458347,3.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,43.6376,5.480187555719818,-0.13839341285609122,-0.13839341285609122,8.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,51.8933,5.725013082463935,0.3956935591284,0.3956935591284,5.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,31.6721,5.029987281901418,-1.1205054672153714,-1.1205054672153714,12.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,36.9118,5.244575050193735,-0.6523821758400495,-0.6523821758400495,9.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,33.783,5.120310463945627,-0.9234654140822903,-0.9234654140822903,10.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,31.7134,5.031809805644836,-1.1165296310334303,-1.1165296310334303,11.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,28.9875,4.906289347406072,-1.3903525544613204,-1.3903525544613204,13.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,43.8642,5.487492780749326,-0.12245706190624385,-0.12245706190624385,7.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,43.9421,5.489995633486216,-0.11699708778775388,-0.11699708778775388,6.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,60.1815,5.935023573081827,0.8538315176604642,0.8538315176604642,4.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,78.418,6.31139412451815,1.6748840068923265,1.6748840068923265,1.0,False
+15,OPTN,B,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,72.3585,6.19689223457434,1.425098094043021,1.425098094043021,2.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,155.855,7.293287707864323,0.01999626301156959,0.01999626301156959,4.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,119.187,6.909137045475969,-0.5732046147928227,-0.5732046147928227,9.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Cortex,3,Cortex,Cerebral cortex,142.303,7.162925002025299,-0.18130827478586276,-0.18130827478586276,6.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Hippocampus,4,Hippocampus,Limbic,110.75,6.804131021183318,-0.7353536669326278,-0.7353536669326278,12.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Amygdala,5,Amygdala,Limbic,100.763,6.669069297165739,-0.9439143726382642,-0.9439143726382642,13.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,128.163,7.01304904493541,-0.41274494277113405,-0.41274494277113405,8.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,114.141,6.847257837007853,-0.6687577515566971,-0.6687577515566971,11.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,140.923,7.148964600857923,-0.20286576000664006,-0.20286576000664006,7.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,114.718,6.85446948370088,-0.6576216126206825,-0.6576216126206825,10.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,142.518,7.165087880558511,-0.1779683835137531,-0.1779683835137531,5.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Cerebellum,11,Cerebellum,Cerebellum,405.95,8.66870773811566,2.143903493112892,2.143903493112892,2.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,443.793,8.796990273374023,2.3419958562735306,2.3419958562735306,1.0,False
+16,FUS,B,discovery-focused follow-up,ALS / motor neuron,launch,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,157.828,7.311321459310071,0.04784376722050261,0.04784376722050261,3.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,3.27968,2.0975029275440966,0.13802053971694514,0.13802053971694514,4.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,2.42446,1.7758765087321084,-0.3274451071993451,-0.3274451071993451,6.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,2.99885,1.999585165540433,-0.0036884486304130967,-0.0036884486304130967,5.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,1.70375,1.4349617601872542,-0.8208252982945807,-0.8208252982945807,13.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Amygdala,5,Amygdala,Limbic,1.75312,1.461067493926171,-0.7830444397199231,-0.7830444397199231,12.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,2.06785,1.6172279451790141,-0.5570452020527121,-0.5570452020527121,9.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,1.88843,1.5302855319373208,-0.6828703963060017,-0.6828703963060017,11.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,2.20177,1.6788696751941752,-0.46783577751436706,-0.46783577751436706,7.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,2.08321,1.6244331559519711,-0.5466176441860707,-0.5466176441860707,8.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,3.41712,2.1431060266396154,0.20401846395553735,0.20401846395553735,3.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,11.1105,3.598186524959182,2.3098466728674296,2.3098466728674296,1.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,10.1379,3.4774053396674494,2.1350491772052442,2.1350491772052442,2.0,False
+17,PSEN2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,2.00889,1.5892313651108307,-0.5975625398417401,-0.5975625398417401,10.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,33.3959,5.104164700448708,1.655641763441543,1.655641763441543,2.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,20.5773,4.431442444406937,-0.005852456679557189,-0.005852456679557189,7.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,22.3501,4.545356823374555,0.27549408796580166,0.27549408796580166,5.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,14.6854,3.971350415312623,-1.142191027610567,-1.142191027610567,11.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Amygdala,5,Amygdala,Limbic,13.7226,3.8799605676324447,-1.3679063244283012,-1.3679063244283012,12.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,17.9999,4.247919920291809,-0.45911769406511166,-0.45911769406511166,9.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,13.4496,3.852957650865653,-1.4345983206146886,-1.4345983206146886,13.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,19.8721,4.383503856246132,-0.12425152321051086,-0.12425152321051086,8.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,16.8658,4.159128611676023,-0.6784151005908715,-0.6784151005908715,10.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,25.2682,4.715245439628235,0.6950862025937636,0.6950862025937636,4.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,26.2164,4.7664043444763005,0.8214388302188987,0.8214388302188987,3.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,34.4382,5.1472334223405944,1.7620131995709423,1.7620131995709423,1.0,False
+18,VPS35,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,20.6289,4.434888389641756,0.002658363408652963,0.002658363408652963,6.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,676.441,9.40395149385907,-0.9230779477781081,-0.9230779477781081,10.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,827.527,9.69440490246756,-0.44973080957430184,-0.44973080957430184,7.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,639.4,9.322829497628895,-1.0552811295031752,-1.0552811295031752,12.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,698.879,9.450961710133493,-0.8464661722563611,-0.8464661722563611,9.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Amygdala,5,Amygdala,Limbic,1347.74,10.397396547801595,0.6959231013033106,0.6959231013033106,5.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,1709.7,10.740371065845245,1.2548630268857368,1.2548630268857368,3.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,1612.23,10.65573642446024,1.1169353451813795,1.1169353451813795,4.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,1789.22,10.80592117573039,1.3616889617980779,1.3616889617980779,2.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,1881.12,10.878142898852765,1.4793875149667346,1.4793875149667346,1.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,1063.0,10.055282435501189,0.13838536479558,0.13838536479558,6.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,778.282,9.60600168286364,-0.5938000811590015,-0.5938000811590015,8.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,658.173,9.36451334011768,-0.9873496576504879,-0.9873496576504879,11.0,False
+19,APOE,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,603.357,9.239257206178142,-1.1914775170094096,-1.1914775170094096,13.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,69.5559,6.140694823278176,1.9561901862384876,1.9561901862384876,1.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,54.0591,5.782909122616899,0.7806170754837416,0.7806170754837416,4.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,62.1031,5.979638975606607,1.4270105026944693,1.4270105026944693,2.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,33.3711,5.103124118816089,-1.452946116352994,-1.452946116352994,13.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Amygdala,5,Amygdala,Limbic,46.1542,5.559314371605624,0.04595390557800994,0.04595390557800994,7.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,39.7825,5.349878311317203,-0.6421881874190705,-0.6421881874190705,9.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,39.9816,5.356904405908176,-0.6191026145202618,-0.6191026145202618,8.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,46.3922,5.566577728962331,0.06981905051411509,0.06981905051411509,6.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,50.4632,5.685469262036732,0.4604598422516067,0.4604598422516067,5.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,39.0365,5.3232439538427885,-0.7297004452071293,-0.7297004452071293,10.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,35.7824,5.200943711535937,-1.1315412008018777,-1.1315412008018777,12.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,37.0589,5.250161959508271,-0.9698252664652174,-0.9698252664652174,11.0,False
+20,PINK1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,54.346,5.790407148322497,0.8052532680061291,0.8052532680061291,3.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,51.8981,5.725143999271936,1.1904283468809815,1.1904283468809815,2.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,34.8157,5.16252023396837,0.03071977998200493,0.03071977998200493,5.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,27.429,4.829291447493579,-0.6561482519854235,-0.6561482519854235,8.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,25.5932,4.732985484206186,-0.8546589754128046,-0.8546589754128046,12.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,26.4479,4.778623869783396,-0.7605868263190447,-0.7605868263190447,10.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,33.4601,5.1068549830229095,-0.08402025124508053,-0.08402025124508053,7.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,26.3573,4.773853946864675,-0.7704188327386534,-0.7704188327386534,11.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,44.6375,5.5121478585475225,0.7513899266300252,0.7513899266300252,4.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,21.0237,4.460984958123628,-1.4153202196614763,-1.4153202196614763,13.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,34.5909,5.153436510149215,0.011995948921058453,0.011995948921058453,6.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,48.1314,5.618573444179433,0.9707597275625794,0.9707597275625794,3.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,75.5283,6.2579214468707365,2.288616173869637,2.288616173869637,1.0,False
+21,UBQLN2,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,26.9869,4.806679788932514,-0.7027565464838129,-0.7027565464838129,9.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,59.1132,5.909609915832778,1.5112287502046144,1.5112287502046144,2.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,47.5411,5.601134896960331,1.0792380884646056,1.0792380884646056,3.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Cortex,3,Cortex,Cerebral cortex,35.9539,5.2076547248541,0.5282055914051632,0.5282055914051632,5.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Hippocampus,4,Hippocampus,Limbic,19.0027,4.322122845572507,-0.7118996979016111,-0.7118996979016111,10.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Amygdala,5,Amygdala,Limbic,24.8931,4.694495794265756,-0.19042591014380794,-0.19042591014380794,7.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,13.5232,3.860287462510741,-1.3586573299233429,-1.3586573299233429,12.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,12.4157,3.745850427918998,-1.518915786123625,-1.518915786123625,13.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,21.6256,4.49988414589191,-0.46296147905512525,-0.46296147905512525,8.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,20.8146,4.447222115092397,-0.5367097703002621,-0.5367097703002621,9.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,18.4956,4.285076650941414,-0.7637794585128025,-0.7637794585128025,11.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Cerebellum,11,Cerebellum,Cerebellum,44.5813,5.510370166414833,0.9521304991553522,0.9521304991553522,4.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,61.8832,5.9746027302107185,1.6022451605256116,1.6022451605256116,1.0,False
+22,SNCA,C,monitor and update,Synucleinopathy,launch,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,25.6832,4.7378597879201285,-0.1296986577947683,-0.1296986577947683,6.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,19.521,4.359029130895129,-0.3302577660493655,-0.3302577660493655,6.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,15.7957,4.070020019395983,-0.7011926910684985,-0.7011926910684985,11.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,20.0208,4.393745670660825,-0.28570008062514624,-0.28570008062514624,5.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,18.0835,4.254253887277455,-0.4647337932361347,-0.4647337932361347,8.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,14.9481,3.9953126515511816,-0.7970774600508427,-0.7970774600508427,13.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,17.8074,4.2332285143826835,-0.4917192577350439,-0.4917192577350439,10.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,14.973,3.9975633956548777,-0.7941886943956317,-0.7941886943956317,12.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,18.421,4.279545582868854,-0.43227262563093966,-0.43227262563093966,7.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,18.0493,4.251666079215754,-0.46805517083683323,-0.46805517083683323,9.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,21.7759,4.509436158788784,-0.13721464943382458,-0.13721464943382458,4.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,79.7757,6.335849442787816,2.2069345403266896,2.2069345403266896,2.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,82.1393,6.3774586959795485,2.2603388262079087,2.2603388262079087,1.0,False
+23,TIA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,30.0254,4.955377905542633,0.43513882252766084,0.43513882252766084,3.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,5.08392,2.605001182588693,-0.456127277762495,-0.456127277762495,10.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,5.58472,2.7191220945136885,-0.3475514239699691,-0.3475514239699691,9.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,3.53125,2.1799090900149345,-0.8605644322954172,-0.8605644322954172,11.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,9.84852,3.4394263325525523,0.3377537170093249,0.3377537170093249,4.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Amygdala,5,Amygdala,Limbic,8.93623,3.312698568890415,0.2171835699018663,0.2171835699018663,5.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,7.91123,3.155624577923203,0.06774169820464938,0.06774169820464938,6.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,6.55693,2.9178002591409893,-0.15852689734754824,-0.15852689734754824,7.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,6.20288,2.848573869186471,-0.22438962370944585,-0.22438962370944585,8.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,20.6947,4.43927073121465,1.2890163507653638,1.2890163507653638,2.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,10.9312,3.5766672466367897,0.4683261876513079,0.4683261876513079,3.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,1.51667,1.3315160545696536,-1.667734622414873,-1.667734622414873,13.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,2.85013,1.944907159363111,-1.084147777652695,-1.084147777652695,12.0,False
+24,TREM2,A,discovery-focused follow-up,Alzheimer related,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,48.4187,5.626985154760428,2.419020531619932,2.419020531619932,1.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,144.054,7.180446269527081,1.389745137023977,1.389745137023977,1.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,117.536,6.8891814694375135,0.5912319675168467,0.5912319675168467,5.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,127.059,7.000664839032558,0.8968677284302781,0.8968677284302781,3.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,86.9596,6.4587691383784644,-0.5887592794969505,-0.5887592794969505,9.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,84.5262,6.418294536171139,-0.6997218911244903,-0.6997218911244903,11.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,126.0,6.9886846867721655,0.8640237000764158,0.8640237000764158,4.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,112.788,6.830204609867971,0.42954473635135737,0.42954473635135737,6.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,135.106,7.088586856759515,1.1379091760168913,1.1379091760168913,2.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,92.8113,6.551689807308931,-0.3340138456595186,-0.3340138456595186,8.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,107.226,6.757903320778913,0.23132809124971396,0.23132809124971396,7.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,85.6991,6.437945112183653,-0.6458491137426448,-0.6458491137426448,10.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,79.0941,6.323624067680635,-0.9592644648575009,-0.9592644648575009,12.0,False
+25,CHCHD10,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,55.8789,5.829821659354355,-2.3130419417843973,-2.3130419417843973,13.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,415.541,8.702314696375147,1.3222935591099794,1.3222935591099794,2.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,283.051,8.15000617176331,0.2443319059518365,0.2443319059518365,4.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Cortex,3,Cortex,Cerebral cortex,278.639,8.127421770741618,0.20025306744750623,0.20025306744750623,5.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Hippocampus,4,Hippocampus,Limbic,189.018,7.569992278229508,-0.8877033744519985,-0.8877033744519985,12.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Amygdala,5,Amygdala,Limbic,208.897,7.713537736509354,-0.6075402181446887,-0.6075402181446887,9.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,232.506,7.867315810626292,-0.3074056744834779,-0.3074056744834779,8.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,191.711,7.59029511321178,-0.8480775555735592,-0.8480775555735592,11.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,251.937,7.982634281786119,-0.08233420759188645,-0.08233420759188645,7.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,148.822,7.227105675790829,-1.5569282593482536,-1.5569282593482536,13.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,196.365,7.624722359896251,-0.7808845826319276,-0.7808845826319276,10.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Cerebellum,11,Cerebellum,Cerebellum,402.036,8.654764898755865,1.2294888020495294,1.2294888020495294,3.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,557.903,9.126454108689382,2.150102657999229,2.150102657999229,1.0,False
+26,PRNP,A,discovery-focused follow-up,Prion disorder,launch,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,252.543,7.986086633752559,-0.07559612033233683,-0.07559612033233683,6.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,9.93261,3.450565959259478,0.09604727587001882,0.09604727587001882,5.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,6.33143,2.874094624374832,-0.4749940237856566,-0.4749940237856566,8.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,7.79872,3.137293661935485,-0.21427417288997708,-0.21427417288997708,6.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,5.17494,2.626425118539745,-0.720330622396319,-0.720330622396319,11.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Amygdala,5,Amygdala,Limbic,4.70164,2.511376950778703,-0.8342951012275444,-0.8342951012275444,12.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,5.21404,2.6355315281697473,-0.7113099900150851,-0.7113099900150851,10.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,4.05445,2.3375541138014233,-1.0064806250007339,-1.0064806250007339,13.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,5.92714,2.792259831515398,-0.5560579789966392,-0.5560579789966392,9.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,6.7721,2.9583044635295312,-0.39157739387756724,-0.39157739387756724,7.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,11.0304,3.588612706513786,0.23279370053155513,0.23279370053155513,4.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,45.5253,5.539943547850282,2.1657441045927883,2.1657441045927883,2.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,45.7436,5.546696943730892,2.1724338872886184,2.1724338872886184,1.0,False
+27,C9orf72,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,11.1107,3.598210350286431,0.24230093990653637,0.24230093990653637,3.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,14.7076,3.97339085969491,0.15012801038636334,0.15012801038636334,4.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,11.8739,3.686377262535335,-0.4167976538624695,-0.4167976538624695,8.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,10.5518,3.5300457646016468,-0.7255925652749601,-0.7255925652749601,12.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,10.8888,3.5715311984135325,-0.6436481648938938,-0.6436481648938938,11.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Amygdala,5,Amygdala,Limbic,11.6866,3.665233574596683,-0.4585618749583289,-0.4585618749583289,9.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,11.8935,3.6885720379690214,-0.4124624079614612,-0.4124624079614612,7.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,10.3094,3.4994504866389677,-0.7860261072866502,-0.7860261072866502,13.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,12.3754,3.7415101317759003,-0.3078960588666982,-0.3078960588666982,6.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,18.0844,4.254321924844994,0.70503910970196,0.70503910970196,2.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,15.6278,4.055525395259408,0.31236484025607575,0.31236484025607575,3.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,11.4001,3.632279850090026,-0.523653955404338,-0.523653955404338,10.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,13.6977,3.877518504492669,-0.039244546154612425,-0.039244546154612425,5.0,False
+28,CHMP2B,A,discovery-focused follow-up,Tauopathy / FTD,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,43.9506,5.490268467829474,3.146351374318999,2.5,1.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,99.904,6.656839556149426,-0.3791783969230076,-0.3791783969230076,7.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,86.8616,6.457160866695086,-0.7045785740982645,-0.7045785740982645,11.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,83.2119,6.395952210102047,-0.8043253610711875,-0.8043253610711875,12.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,88.6708,6.486566363717247,-0.65665881877993,-0.65665881877993,10.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,89.5311,6.500341578886581,-0.6342104670355467,-0.6342104670355467,8.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,88.9237,6.490629492788636,-0.6500374666299895,-0.6500374666299895,9.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,80.0789,6.34125461073571,-0.8934616057726397,-0.8934616057726397,13.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,103.235,6.7036959764890005,-0.3028202861904024,-0.3028202861904024,6.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,116.88,6.8811751553492755,-0.013596852263274626,-0.013596852263274626,4.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,111.244,6.810494517577682,-0.1287793593028948,-0.1287793593028948,5.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,251.724,7.981418866470782,1.7793811541191686,1.7793811541191686,2.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,309.243,8.277254849028937,2.261481078764622,2.261481078764622,1.0,False
+29,HNRNPA1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,190.468,7.580959484802399,1.12678495518336,1.12678495518336,3.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,12.5584,3.761115033814441,1.3708098224890797,1.3708098224890797,2.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,8.83652,3.298148003904258,-0.46494758499900724,-0.46494758499900724,10.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,10.7709,3.5571527275744157,0.5620582476714958,0.5620582476714958,4.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,7.05802,3.010425386259037,-1.6058256443859749,-1.6058256443859749,12.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Amygdala,5,Amygdala,Limbic,6.80677,2.964725766183933,-1.7870338312595395,-1.7870338312595395,13.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,9.93098,3.4503508442741526,0.13856729532404033,0.13856729532404033,6.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,8.17124,3.1971168069836957,-0.8655566049767185,-0.8655566049767185,11.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,10.8417,3.56580430469833,0.5963634913834758,0.5963634913834758,3.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,9.13933,3.3418904180754585,-0.2915001132605303,-0.2915001132605303,9.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,10.7489,3.554453784542909,0.5513563956120995,0.5513563956120995,5.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,9.61807,3.4084496525108037,-0.02757935917329932,-0.02757935917329932,8.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,9.68043,3.4168978267798162,0.005919351300962388,0.005919351300962388,7.0,False
+30,GBA1,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,13.6592,3.8737344679685584,1.8173685342739057,1.8173685342739057,1.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,115.75,6.867278739709662,-0.14693405155792416,-0.14693405155792416,4.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,93.4502,6.561481946436981,-0.6751629441364735,-0.6751629441364735,10.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,100.058,6.659039723303218,-0.5066430722144502,-0.5066430722144502,9.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,92.4125,6.545543712074631,-0.702694416251599,-0.702694416251599,12.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,93.1113,6.556296053496862,-0.6841209794888828,-0.6841209794888828,11.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,102.325,6.691045553487178,-0.4513566708980879,-0.4513566708980879,8.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,86.2273,6.446707828635149,-0.8734220707097209,-0.8734220707097209,13.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,103.144,6.702435914226808,-0.43168112893058236,-0.43168112893058236,7.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,109.809,6.791931252822996,-0.27708819454538747,-0.27708819454538747,5.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,106.9,6.7535510546006545,-0.343385585655878,-0.343385585655878,6.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,277.991,8.124074772528843,2.024036969780442,2.024036969780442,2.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,309.809,8.279884469798905,2.2931803540558073,2.2931803540558073,1.0,False
+31,HNRNPA2B1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,168.032,7.4011525834484075,0.775271790552731,0.775271790552731,3.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,234.524,7.879730268367714,0.9850608991568328,0.9850608991568328,3.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,203.221,7.673987415628584,0.18558369663223404,0.18558369663223404,5.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,187.709,7.560019420056683,-0.257274040898448,-0.257274040898448,8.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,147.583,7.215125250343751,-1.5974665302033173,-1.5974665302033173,13.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Amygdala,5,Amygdala,Limbic,179.088,7.49255824155043,-0.5194152212755697,-0.5194152212755697,9.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,173.558,7.447562666950971,-0.6942593805153263,-0.6942593805153263,11.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,152.931,7.266139993517206,-1.3992330381678086,-1.3992330381678086,12.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,206.327,7.6957641992736825,0.27020409455507927,0.27020409455507927,4.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,178.782,7.490104773415224,-0.5289489271375417,-0.5289489271375417,10.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,196.637,7.626709251674753,0.0018698336469965195,0.0018698336469965195,7.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,241.561,7.92220379617039,1.1501048690296958,1.1501048690296958,2.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,292.947,8.199412243713732,2.2272836444165733,2.2272836444165733,1.0,False
+32,PARK7,A,discovery-focused follow-up,Synucleinopathy,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,202.89,7.6716472083651555,0.17649010076056548,0.17649010076056548,6.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Frontal_Cortex_BA9,1,"Frontal cortex
+(BA9)",Cerebral cortex,99.0709,6.644878698122324,-0.28502223610734706,-0.28502223610734706,6.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Anterior_cingulate_cortex_BA24,2,"Anterior cingulate
+(BA24)",Cerebral cortex,84.8168,6.423188200702118,-0.8970478257248441,-0.8970478257248441,13.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cortex,3,Cortex,Cerebral cortex,90.3888,6.51394546395039,-0.6464923522247366,-0.6464923522247366,8.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hippocampus,4,Hippocampus,Limbic,97.143,6.616813466751749,-0.36250250692278896,-0.36250250692278896,7.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Amygdala,5,Amygdala,Limbic,89.2401,6.49569676135439,-0.6968719268841834,-0.6968719268841834,10.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Caudate_basal_ganglia,6,Caudate,Basal ganglia,89.5062,6.499944720264136,-0.6851444979385931,-0.6851444979385931,9.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Putamen_basal_ganglia,7,Putamen,Basal ganglia,87.8546,6.473374561354057,-0.7584972909649358,-0.7584972909649358,12.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Nucleus_accumbens_basal_ganglia,8,"Nucleus
+accumbens",Basal ganglia,88.8783,6.489900931857742,-0.7128725945099367,-0.7128725945099367,11.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Substantia_nigra,9,"Substantia
+nigra",Diencephalon/midbrain,129.828,7.031527531360633,0.782407278875667,0.782407278875667,3.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Hypothalamus,10,Hypothalamus,Diencephalon/midbrain,104.052,6.714959818350322,-0.09154782278012075,-0.09154782278012075,5.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellum,11,Cerebellum,Cerebellum,128.173,7.013160736301817,0.731701683885959,0.731701683885959,4.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Cerebellar_Hemisphere,12,"Cerebellar
+hemisphere",Cerebellum,132.379,7.059387727505817,0.85932150465908,0.85932150465908,2.0,False
+33,PFN1,A,discovery-focused follow-up,ALS / motor neuron,expansion,Brain_Spinal_cord_cervical_c-1,13,"Cervical
+spinal cord",Spinal cord,214.089,7.748789934660094,2.7625685866368173,2.5,1.0,False
