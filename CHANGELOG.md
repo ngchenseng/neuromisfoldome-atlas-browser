@@ -1,5 +1,11 @@
 # Changelog
 
+## Browser 1.3.0 · S26a-r1
+
+- Added a shared window for PCA and frontier views, evidence fingerprints, reference cell-class profiles, decision comparisons and one-page PDF reports.
+- Preserved the original release and browser CSVs, ranks, assignments, recommendations, regional map and local 3D models.
+- Added two verified display files and updated the browser version and release manifest. Data revision remains S26a-r1.
+
 ## Browser 1.2.0 · S26a-r1 · prepared 31 December 2026
 
 - Synchronized both tables and the release fields in the expert and annotation downloads with the reviewed 34-protein release. The 25-field browser table changes 22 bootstrap retention entries. All ranks, states and actions are preserved.
