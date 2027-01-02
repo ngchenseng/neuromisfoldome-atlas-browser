@@ -288,7 +288,7 @@ function openPage(p){
  $('body').innerHTML='<p>Atlas v'+safe(meta.atlas_release_version)+' · Browser '+safe(meta.browser_version)+'. The release table is the authoritative record. Browser scores are rounded for display.</p><div class="downloads">'+[
  ['release','Atlas release','34 proteins · 18 fields · Full precision'],['browser','Browser table','34 proteins · 25 fields · Includes expert comparison and annotations'],['dict','Data dictionary','Definitions and sources for all 25 browser fields'],['decision','Recommendation inputs','Cohort-wide values used to explain the three observed actions'],['expert','Expert comparison','Blinded consensus and Atlas assignments'],['mis','Misfolding annotations','Refined components and UniProt feature coverage'],['structure','Structural context','UniProt and AlphaFold identifiers and separate reference lengths'],['neural','Neural expression','Regional, cell-class and integrated summaries'],['disease','Neuronal contrasts','43 gene-level contrasts across three settings'],['archive','Expression source archive','Reviewed tables, source summaries and robustness analyses · ZIP'],['views','Interactive views','Seven layers, PCA, frontier and Allen cell profiles · JSON'],['metadata','Release metadata','Versions, provenance and SHA-256 checksums · JSON']].map(([k,title,desc])=>'<a href="#downloads" data-download="'+k+'">'+title+' ↓<small>'+desc+'</small></a>').join('')+'</div><h3>Resource citation</h3><p style="overflow-wrap:anywhere">'+safe(meta.suggested_citation)+'</p><button id="cite">Copy citation</button><p class="note">Original Atlas materials are dedicated under CC0 1.0. Third-party data retain their own terms. Code is MIT licensed.</p>';$('cite').onclick=()=>copy(meta.suggested_citation)}
  if(p==='guide'){
- $('body').innerHTML='<p>Search all 25 fields or filter by state, disease class, action or cohort. Select a protein to view its evidence. Check two or three proteins to compare them.</p><p>The Atlas map shows the full cohort. Explore evidence coverage, recommendations and protein reports. The Context tab includes cell-class expression and the interactive 3D model. Closing a window preserves your filters.</p><h3>Scientific interpretation</h3><p>In Evidence, hover over, focus or tap ⓘ for a definition. Scientific interpretation explains each recommendation and presents AI-assisted commentary on biological context and research considerations. These summaries are part of the release and do not influence rankings or actions. The browser sends no data to an AI service.</p><h3>Comparative states</h3>'+Object.keys(names).map((l,i)=>'<div class="legend">'+badge(l)+'<strong>'+names[l]+'</strong><span>'+['Discovery-oriented evidence profiles.','Assay-sparse profiles with stronger clinical documentation overall.','Profiles linked to existing assay resources.'][i]+'</span></div>').join('')+'<h3>State, action and rank</h3><p>Clustering grouped proteins by nine evidence features. Separate rules assigned follow-up actions. GRN and OPTN both belong to State B. Their clinical anchoring differs, leading to different recommendations.</p><button class="primary" id="demo">Compare GRN and OPTN</button><h3>How to interpret the numbers</h3><p>Rank 1 indicates the highest priority in this cohort. Evidence completeness measures the fraction of seven layers present. A recorded absence counts as a populated flag in the release file. Missing assay records refer to MaveDB and ProteinGym in this release.</p><p>Stability is the proportion of 1,000 feature resamples that retained the original state with fixed reference centroids. Expert agreement compares the action with a blinded majority decision for eligible proteins. Neither measure estimates clinical accuracy.</p><p>Expression, misfolding annotations and structural confidence provide biological context. They were examined after recommendations were fixed.</p><details><summary>Browser field definitions</summary>'+(dict?.map(r=>'<div class="field"><b>'+safe(displayName(r.column_name))+'</b><p>'+safe(r.description)+'</p></div>').join('')||'<span>Dictionary unavailable.</span>')+'</details>';
+ $('body').innerHTML='<p>Use the magnifying glass in the header to find tools such as Download report or View 3D model. You can also press Ctrl+K or ⌘K.</p><p>Search all 25 fields or filter by state, disease class, action or cohort. Select a protein to view its evidence. Check two or three proteins to compare them.</p><p>The Atlas map shows the full cohort. Explore evidence coverage, recommendations and protein reports. The Context tab includes cell-class expression and the interactive 3D model. Closing a window preserves your filters.</p><h3>Scientific interpretation</h3><p>In Evidence, hover over, focus or tap ⓘ for a definition. Scientific interpretation explains each recommendation and presents AI-assisted commentary on biological context and research considerations. These summaries are part of the release and do not influence rankings or actions. The browser sends no data to an AI service.</p><h3>Comparative states</h3>'+Object.keys(names).map((l,i)=>'<div class="legend">'+badge(l)+'<strong>'+names[l]+'</strong><span>'+['Discovery-oriented evidence profiles.','Assay-sparse profiles with stronger clinical documentation overall.','Profiles linked to existing assay resources.'][i]+'</span></div>').join('')+'<h3>State, action and rank</h3><p>Clustering grouped proteins by nine evidence features. Separate rules assigned follow-up actions. GRN and OPTN both belong to State B. Their clinical anchoring differs, leading to different recommendations.</p><button class="primary" id="demo">Compare GRN and OPTN</button><h3>How to interpret the numbers</h3><p>Rank 1 indicates the highest priority in this cohort. Evidence completeness measures the fraction of seven layers present. A recorded absence counts as a populated flag in the release file. Missing assay records refer to MaveDB and ProteinGym in this release.</p><p>Stability is the proportion of 1,000 feature resamples that retained the original state with fixed reference centroids. Expert agreement compares the action with a blinded majority decision for eligible proteins. Neither measure estimates clinical accuracy.</p><p>Expression, misfolding annotations and structural confidence provide biological context. They were examined after recommendations were fixed.</p><details><summary>Browser field definitions</summary>'+(dict?.map(r=>'<div class="field"><b>'+safe(displayName(r.column_name))+'</b><p>'+safe(r.description)+'</p></div>').join('')||'<span>Dictionary unavailable.</span>')+'</details>';
  $('demo').onclick=()=>{chosen=['GRN','OPTN'];openPage('compare');render()}}
  if(p==='guide'||p==='downloads'){
   const manual=document.createElement('a');
@@ -354,6 +354,7 @@ async function init(){
  focusGene=record(requested)?.Gene||'';diff=params.get('diff')==='1';if(keys.includes(params.get('sort')))order=params.get('sort');asc=params.get('dir')!=='desc';
  if(['Context','All fields'].includes(params.get('tab')))mode=params.get('tab');
  $('status').hidden=true;$('app').hidden=false;render();
+ installToolFinder();
  if(['compare','downloads','guide'].includes(modal))openPage(modal);
  else if(requested&&focusGene===key(requested)){const row=document.querySelector('tr.selected');$('grid').scrollTop=Math.max(0,row.getBoundingClientRect().top-$('grid').getBoundingClientRect().top-85);if(innerWidth<=1050)$('card').scrollIntoView()}
  else if(requested)notify('Requested gene is absent or outside the current filters.')
@@ -460,6 +461,7 @@ function residueStrip(points){
 async function openStructure(s){
  const ticket=++molTicket;
  resetScene();
+ $('mol-dialog').dataset.gene=key(s.gene_symbol);
  const id=s.model_entity_id, file=id+'-model_v'+s.model_version+'.pdb';
  const current=()=>ticket===molTicket && $('mol-dialog').open;
  $('mol-title').textContent=label(key(s.gene_symbol))+' · Predicted structure';
@@ -749,6 +751,7 @@ function proof(){
    <button data-do="close" class="lab-close" aria-label="Close window" autofocus>×</button></div>
    <div class="${section==='cell'||section==='proof'?'bio':''}">${({map,cell:cells,proof,why:decisions?compare:()=>'<p class="reason">Decision inputs could not be verified. Reload the page to try again.</p>',report})[section]()}</div>`;
   if(section==='cell')inspect();
+  dlg.dataset.gene=gene;
   dlg.setAttribute('aria-label',panels[section][0]+' · '+label(gene));
   if(focus)root.querySelector(focus)?.focus({preventScroll:true});
   if(section==='map'){
@@ -970,3 +973,250 @@ init().catch(err=>{
  $('retry-release').onclick=()=>location.reload();
  document.querySelector('header nav').hidden=true
 });
+
+// The finder only navigates to existing controls. It never runs the record filter.
+function installToolFinder(){
+ const opener=$('find-tools'),dialog=$('tool-picker'),input=$('tool-query'),list=$('tool-list'),empty=$('tool-empty');
+ const shortcut=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K';
+ $('tool-key').textContent=shortcut;
+ opener.title='Search tools and features ('+shortcut+')';
+ opener.disabled=false;
+ const icons={
+  file:'M6 3h8l5 5v13H6z M14 3v6h5M9 13h7M9 17h5',
+  model:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
+  cell:'M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M12 6a6 6 0 1 0 .01 0M12 10a2 2 0 1 0 .01 0',
+  text:'M4 4h16v13H9l-5 4zM8 9h8M8 13h5',
+  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  chart:'M4 3v17h17M8 15v-4m5 4V5m5 10V8',
+  down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  grid:'M3 4h18v16H3zM3 10h18M3 15h18M10 4v16',
+  filter:'M3 5h18l-7 8v6l-4 2v-8z',
+  map:'M3 3v18h18M9 8a2 2 0 1 0 .01 0M17 5a2 2 0 1 0 .01 0M14 14a2 2 0 1 0 .01 0'
+ };
+ let options=[],matches=[],index=0,gene='',outside='',mark,expire;
+ function point(el,focus=el){
+  if(!el)return notify('This tool is unavailable. Reload the page and try again.');
+  if(!focus.matches('input,select,button,a,summary,[tabindex]'))focus.tabIndex=-1;
+  focus.focus({preventScroll:true});
+  el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+  clearTimeout(expire);mark?.classList.remove('tool-arrival');
+  mark=el;el.classList.add('tool-arrival');
+  expire=setTimeout(()=>el.classList.remove('tool-arrival'),2300)
+ }
+ const click=el=>el?el.click():notify('This tool is unavailable. Reload the page and try again.');
+ function tab(name){
+  if(mode!==name){mode=name;card();sync()}
+ }
+ const inCard=sel=>$('card').querySelector(sel);
+ function detail(tabName,title){
+  tab(tabName);
+  const summary=[...$('card').querySelectorAll('summary')].find(x=>x.textContent.startsWith(title));
+  if(!summary)return point(null);
+  summary.parentElement.open=true;point(summary)
+ }
+ function inPage(pageName,sel,expand=false){
+  openPage(pageName);
+  const el=$('body').querySelector(sel);
+  if(expand&&el)el.parentElement.open=true;
+  point(el)
+ }
+ function showPanel(name){
+  if(name==='map')click($('openAtlas'));
+  else if(name==='report')click(inCard('[data-panel="report"]'));
+  else {
+   tab(name==='cell'?'Context':'Evidence');
+   click(inCard('[data-panel="'+name+'"]'))
+  }
+ }
+ const norm=v=>v.toLowerCase().replace(/3[ -]+d\b/g,'3d').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/τ/g,' tau ').replace(/[^a-z0-9]+/g,' ').trim();
+ const stop=new Set('a an of in i me the this my can do for how where is on to find view show open get see please and are you we want click go looking what does means mean as about from'.split(' '));
+ const words=text=>norm(text).split(' ').filter(x=>x&&!stop.has(x));
+ const singular=w=>w.length>4&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w;
+ function catalog(){
+  const result=[],extended=!!atlasViews;
+  const add=(id,title,place,hint,aliases,icon,run,local=false)=>{
+   const dict=[title,aliases,place,hint].map(x=>norm(x).split(' ').map(singular));
+   result.push({id,title,place,hint,icon,run,local,dict})
+  };
+  const protein=(...args)=>add(...args,true);
+  if(extended)protein('report','Download report','Record › Report','Save a one-page protein evidence profile as PDF.','print export protein profile summary save document pdf reports individual','file',()=>showPanel('report'));
+  if(refs)protein('model','Interactive 3D structure','Context › 3D','Rotate the AlphaFold model and inspect residues.','3d model protein structure pdb coordinates 3dmol plddt confidence viewer rotate zoom alphafold download residue amino acid','model',()=>{tab('Context');click($('view3d'))});
+  if(extended&&neur)protein('cells','Cell-class expression','Context › Cells','Compare 11 Allen cell classes across four donors.','cell types cellular allen expression rna astrocyte microglia neuron neurons neuronal oligodendrocyte endothelial donor stability specificity single nucleus cpm '+(atlasViews[gene]?.cl||[]).map(c=>c[0]).join(' '),'cell',()=>showPanel('cell'));
+  if(extended)protein('interpret','Scientific interpretation','Evidence','Read the rule-based explanation and AI-assisted context.','AI biology biological context interpretation research considerations reasons summary decision rules sources values','text',()=>{tab('Evidence');click($('interpret-open'))});
+  add('guide','User guide','Guide','Read the instructions or download the illustrated PDF.','help instructions manual tutorial pdf download documentation how to guide','book',()=>openPage('guide'));
+  protein('single','Download protein CSV','Record','Save the selected protein’s 25 browser fields.','individual export download file csv single row','down',()=>click($('save')));
+  if(neur){
+   protein('regional','Regional expression','Context › GTEx','Locate the highest median RNA expression across neural tissues.','brain region tissue regional expression peaks gtex brain map highest median tpm anatomical anatomy cortex substantia nigra spinal cord '+Object.values(tissueNames).join(' '),'chart',()=>{tab('Context');point(inCard('.gtex'))});
+   if(regional)protein('tissues','All 13 neural tissues','Context › GTEx','See the ranked tissues and download the GTEx matrix.','brain regions tissue expression rna gtex tpm matrix csv download specificity breadth','chart',()=>detail('Context','All 13 neural tissues'));
+   protein('integrated','Integrated neural context','Context','Review regional and cell-class specificity together.','integrated neural context expression entropy specificity tau cell brain region','chart',()=>{tab('Context');point([...$('card').querySelectorAll('h3')].find(x=>x.textContent.includes('Integrated neural')))});
+  }
+  protein('neurons','Neuronal contrasts','Context','Check available comparisons with vulnerable neurons.','expression disease als ad alzheimer pd parkinson vulnerability statistics neuronal delta contrast comparator q value differential','chart',()=>detail('Context','Neuronal contrasts'));
+  if(refs)protein('structure','Structure and disorder','Context','Check UniProt disorder and AlphaFold confidence.','plddt structural confidence disorder model sequence length disordered regions uniprot isoform','model',()=>detail('Context','Structure and disorder'));
+  protein('misfold','Misfolding annotations','Context','Inspect the four components and descriptive terms.','aggregation inclusion low complexity bias composition proxy keyword burden disorder misfolding features','grid',()=>detail('Context','Misfolding annotations'));
+  if(extended){
+   protein('layers','Evidence fingerprint','Evidence','Compare seven evidence layers across proteins.','seven 7 coverage evidence flag layers sources assays mavedb proteingym gnomad clinvar uniprot domain compare','grid',()=>showPanel('proof'));
+   if(decisions)protein('why','Why this recommendation?','Evidence › Actions','Compare the inputs and thresholds behind the action.','why explanation reason recommended action recommendation criteria decision inputs rule route routing threshold follow up','chart',()=>showPanel('why'));
+   add('map','Atlas map','Explore › Map','Explore the evidence PCA for all 34 proteins.','cluster clusters pca landscape principal components interactive map scatter plot','map',()=>showPanel('map'));
+   add('frontier','Priority frontier','Explore › Map','Locate proteins relative to the expansion medians.','opportunity readiness frontier landscape priority quadrant map next wave','map',()=>{showPanel('map');click($('lab').shadowRoot.querySelector('[data-do=front]'))});
+  }
+  protein('expert','Blinded expert comparison','Evidence','Check the majority decision and agreement.','expert consensus validation blind blinded adjudication agreement benchmark match mismatch uncertain','grid',()=>detail('Evidence','Blinded expert comparison'));
+  protein('evidence','Evidence profile','Evidence','Read score definitions and how priorities are ranked.','score scores ranking rank priority state meaning profile numbers evidence guide','chart',()=>detail('Evidence','How to read this profile'));
+  const hints=['How much evidence is in place for follow-up?','Where could further research fill a gap?','Fraction of the seven layers represented.','Relative extent of ClinVar documentation.','Share of curated records contributed by gnomAD.','Coverage by MaveDB and ProteinGym.','Record burden adjusted for assay support.','State retention across 1,000 feature resamples.'];
+  Object.keys(profileGlossary).forEach((k,i)=>protein('metric'+i,k,'Evidence › Scores',hints[i],['readiness ready','opportunity','completeness coverage layers','clinical clinvar','population gnomad','assay mavedb proteingym','assay gap','reliability stability bootstrap resampling robust robustness retention'][i]+' score definition metric meaning', 'chart',()=>{
+   tab('Evidence');const b=inCard('[data-metric="'+i+'"]');if(!b)return point(null);point(b.closest('.measure'),b);b.click()
+  }));
+  protein('fields','All fields','Protein record','Inspect all 25 displayed values for this protein.','fields record table all protein data details','grid',()=>{tab('All fields');point(inCard('.tabs [aria-pressed=true]'))});
+  protein('precision','Full-precision release fields','All fields','Check unrounded values for the selected protein.','raw full precision release scores original values decimals','grid',()=>detail('All fields','Full-precision'));
+  protein('links','External resources','Protein record','Find UniProt, ClinVar, AlphaFold and PubMed links.','links references pubmed literature database accession uniprot clinvar alphafold','book',()=>detail(mode,'External resources'));
+  protein('share','Copy protein link','Protein record','Go to Copy link for this protein and tab.','link share bookmark url record','file',()=>point($('link')));
+  add('viewlink','Copy view link','Explore','Go to Copy view link to share the current filters.','link share bookmark url table view','file',()=>point($('copy')));
+  add('reset','Reset filters','Explore','Go to Reset to clear filters and restore rank order.','reset clear start again filter search remove','filter',()=>point($('reset')));
+  add('example','Compare GRN and OPTN','Compare','Go to the example comparing two State B proteins.','example pair demo compare grn optn state b','grid',()=>point($('state-demo')));
+  add('compare','Compare proteins','Compare','Compare two or three proteins side by side.','comparison differences compare csv table two three side by side','grid',()=>openPage('compare'));
+  add('data','Downloads','Downloads','Browse release files, source data and provenance.','download data dataset csv raw files source tables archive export datasets','down',()=>openPage('downloads'));
+  add('export','Export filtered CSV','Explore','Download the rows matching your current filters.','download export filtered results selection table csv','down',()=>click($('csv')),true);
+  add('search','Search all fields','Explore','Find a protein by name, gene, accession or keyword.','protein proteins gene symbol find record accession search all fields','filter',()=>point($('q').parentElement,$('q')));
+  add('filter','Filter proteins','Explore','Narrow results by disease, action or cohort.','filter disease class cohort launch expansion recommended action reset clear filters','filter',()=>point($('atlas'),$('disease')));
+  add('state','Comparative states','Explore','Read the three state cards and filter the table.','a b c state states cluster discovery first assay build reference linked','grid',()=>point($('states'),$('states').firstElementChild));
+  add('defs','Browser field definitions','Guide','Look up the meaning of each browser field.','definitions glossary column description fields dictionary','book',()=>inPage('guide','details summary',true));
+  add('citation','Cite the Atlas','Downloads','Find the suggested citation and copy it.','copy citation cite reference attribution license reuse','book',()=>inPage('downloads','#cite'));
+  [
+   ['release','Atlas release','Full-precision scores for all 34 proteins.','csv precision raw authoritative'],
+   ['browser','Browser table','All 25 fields, including expert comparisons.','csv records'],
+   ['dict','Data dictionary','Field definitions and sources.','csv glossary'],
+   ['decision','Recommendation inputs','Cohort-wide inputs to the decision rules.','csv thresholds action'],
+   ['expert','Expert comparison','Blinded consensus and Atlas assignments.','csv validation agreement'],
+   ['mis','Misfolding annotations CSV','Components and UniProt coverage.','csv disorder'],
+   ['structure','Structural context','Identifiers and separate reference lengths.','csv structure alphafold'],
+   ['neural','Neural expression','Regional, cell-class and integrated summaries.','csv gtex allen'],
+   ['disease','Neuronal contrasts CSV','Gene-level comparisons across three settings.','csv disease vulnerable expression'],
+   ['archive','Expression source archive','Reviewed tables and source summaries.','zip gtex allen matrix'],
+   ['views','Interactive views','Coverage, PCA, frontier and Allen profiles.','json coordinates'],
+   ['metadata','Release metadata','Versions, provenance and checksums.','json sha version']
+  ].forEach(([key,title,hint,terms])=>add('file-'+key,title,'Downloads',hint,'download source data dataset file '+terms,'down',()=>inPage('downloads','[data-download="'+key+'"]')));
+  return result
+ }
+ function score(item,terms,query){
+  let total=0;
+  for(const term of terms){
+   let best=0;
+   item.dict.forEach((words,i)=>{
+    const weight=[60,42,23,14][i];
+    for(const word of words){
+     if(word===term)best=Math.max(best,weight+20);
+     else if(word.startsWith(term))best=Math.max(best,weight);
+     else if(term.length>=4&&word.includes(term))best=Math.max(best,weight/2)
+    }
+   });
+   if(!best)return 0;
+   total+=best
+  }
+  if(norm(item.title)===query)total+=110;
+  if(item.id==='report'&&['pdf','print','report','download report','protein report'].includes(query))total+=65;
+  if(item.id==='data'&&['data','csv','dataset','source data','download','downloads'].includes(query))total+=90;
+  if(item.id==='guide'&&['help','guide','manual','tutorial','user guide'].includes(query))total+=70;
+  if(item.id==='why'&&['why','recommendation','action','decision'].includes(query))total+=40;
+  if(item.id.startsWith('file-')&&!terms.some(t=>['download','dataset','data','file','csv','zip','json','metadata','archive'].includes(t)))total*=.55;
+  if(item.id==='structure'&&['confidence','plddt'].includes(query))total+=30;
+  if(item.id==='compare'&&query==='compare')total+=60;
+  if(item.id==='state'&&terms[0]==='state')total+=55;
+  return total
+ }
+ function choose(i,scroll=true){
+  if(!matches.length)return;
+  list.children[index]?.setAttribute('aria-selected','false');
+  index=(i+matches.length)%matches.length;
+  const option=list.children[index];
+  option.setAttribute('aria-selected','true');
+  input.setAttribute('aria-activedescendant',option.id);
+  if(scroll)option.scrollIntoView({block:'nearest',behavior:'instant'})
+ }
+ function renderHits(){
+  const q=norm(input.value);
+  const browse=/^(?:(?:show|browse|list) )?(?:all )?(?:tools|features|tools and features)$/.test(q);
+  const terms=words(q).map(singular).filter(w=>!gene||w!==gene.toLowerCase());
+  if(q&&!terms.length)terms.push(singular(q));
+  matches=browse?options:!q?options.filter(o=>['report','model','cells','interpret','guide'].includes(o.id)):
+   options.map(o=>({o,n:score(o,terms,q)})).filter(r=>r.n>0).sort((a,b)=>b.n-a.n).map(r=>r.o);
+  if(!gene&&!q)matches=options.filter(o=>['search','filter','compare','data','guide'].includes(o.id));
+  $('tool-clear').hidden=!input.value;
+  $('tool-count').textContent=q?matches.length+(matches.length===1?' result':' results'):'Quick access';
+  index=0;input.removeAttribute('aria-activedescendant');
+  list.innerHTML=matches.map((o,i)=>{
+   const unavailable=o.local&&!gene;
+   return '<div class="tool-hit" id="tool-opt-'+o.id+'" role="option" aria-selected="false" data-index="'+i+'">'+
+    '<span class="tool-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" aria-hidden="true"><path d="'+icons[o.icon]+'"/></svg></span>'+
+    '<span class="tool-copy"><strong>'+safe(o.title)+'</strong><small>'+safe(unavailable?'Select a matching protein first. Go to filters.':o.hint)+'</small></span>'+
+    '<span class="tool-loc">'+safe(unavailable?'Filters':o.place)+'</span><span class="tool-chevron" aria-hidden="true">›</span></div>'
+  }).join('');
+  empty.hidden=!!matches.length;list.hidden=!matches.length;
+  if(!matches.length){
+   empty.innerHTML='<strong>No matching tools</strong><p>Try “report”, “structure” or “expression”. For genes or proteins, use Search all fields.</p><button type="button">Go to protein search</button>';
+   empty.querySelector('button').onclick=()=>run(options.find(o=>o.id==='search'))
+  }
+  list.scrollTop=0;choose(0,false)
+ }
+ function open(){
+  if(dialog.open){input.focus();return}
+  const active=$('study').open?$('study').dataset.gene:$('interpret-window').open?$('interpret-gene').value:$('mol-dialog').open?$('mol-dialog').dataset.gene:'';
+  outside=active&&!visible.some(r=>r.Gene===active)?active:'';
+  gene=outside?'':(active||focusGene);
+  $('tool-scope').innerHTML=gene?'Protein &nbsp;<b>'+safe(label(gene))+'</b>':outside?('Outside filters · '+safe(label(outside))):'No matching proteins';
+  options=catalog();input.value='';renderHits();
+  input.setAttribute('aria-expanded','true');dialog.showModal();input.focus();
+  resize()
+ }
+ async function run(item){
+  if(!item||!dialog.open)return;
+  dialog.close();
+  // Finish closing any earlier window before dispatching to the existing control.
+  for(const id of ['study','interpret-window','mol-dialog','modal']){
+   const d=$(id);
+   if(d.open)await new Promise(done=>{d.addEventListener('close',done,{once:true});d.close()})
+  }
+  if(item.local&&!gene){point($('q').parentElement,$('q'));return}
+  if(gene&&gene!==focusGene&&visible.some(r=>r.Gene===gene)&&(item.local||['map','frontier'].includes(item.id)))selectGene(gene,false);
+  item.run()
+ }
+ function resize(){
+  if(!dialog.open)return;
+  const vv=window.visualViewport;
+  if(!vv)return;
+  const gap=vv.height<570||vv.width<540?12:Math.min(96,Math.round(vv.height*.1));
+  dialog.style.marginTop=(vv.offsetTop+gap)+'px';
+  dialog.style.maxHeight=Math.min(660,vv.height-gap-12)+'px'
+ }
+ window.visualViewport?.addEventListener('resize',resize);
+ window.visualViewport?.addEventListener('scroll',resize);
+ opener.onclick=open;
+ $('tool-close').onclick=()=>dialog.close();
+ $('tool-clear').onclick=()=>{input.value='';renderHits();input.focus()};
+ input.oninput=renderHits;
+ input.onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==='Enter'){e.preventDefault();run(matches[index])}
+  if(['ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault();choose(index+(e.key==='ArrowUp'?-1:1))
+  }
+ };
+ list.onpointermove=e=>{
+  const row=e.target.closest('[data-index]');
+  if(row&&e.pointerType==='mouse'&&(e.movementX||e.movementY))choose(+row.dataset.index,false)
+ };
+ list.onmousedown=e=>{if(e.target.closest('[data-index]'))e.preventDefault()};
+ list.onclick=e=>{
+  e.stopPropagation();
+  const row=e.target.closest('[data-index]');if(row)run(matches[+row.dataset.index])
+ };
+ dialog.addEventListener('close',()=>{if(!dialog.open)input.setAttribute('aria-expanded','false')});
+ dialog.onclick=e=>{
+  if(e.target!==dialog)return;
+  const b=dialog.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
+ };
+ document.addEventListener('keydown',e=>{
+  if(!e.isComposing&&!e.altKey&&!e.shiftKey&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+   e.preventDefault();if(!e.repeat)open()
+  }
+ })
+}

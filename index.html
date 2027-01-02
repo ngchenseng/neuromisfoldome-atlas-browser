@@ -5,13 +5,13 @@
 <meta name="description" content="Explore evidence profiles, research priorities and neural expression for 34 proteins associated with neurodegeneration. Compare proteins and download the versioned Atlas data.">
 <link rel="canonical" href="https://ngchenseng.github.io/neuromisfoldome-atlas-browser/">
 <meta name="atlas-integrity" data-release="040d30bbbea33a865ccfe703e976021235c9c61f2ca9a7d07b53385029109368" data-backup="c7b1944bbec8c9166e143938d501e115f0d8f90d014b0e827eab5c5a764e68d3">
-<link rel="stylesheet" href="style.css?v=040d30bbbea3-4985ea213"><link rel="icon" href="assets/mark.svg">
-<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=040d30bbbea3-4985ea213"></script>
+<link rel="stylesheet" href="style.css?v=040d30bbbea3-b6ffc45e6"><link rel="icon" href="assets/mark.svg">
+<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=040d30bbbea3-b6ffc45e6"></script>
 </head><body>
 <a class="skip" href="#q">Skip to search</a>
 <header><div class="wrap top"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="37" height="37"><div class="wordmark"><div>NeuroMisfoldome <span>Atlas</span></div><small class="brand-credit">Developed by Chen Seng Ng Lab, <em>Monash University</em></small></div></a>
 <nav><a href="#atlas" class="active" id="explore">Explore</a><a href="#compare" id="compare">Compare <b id="num">0</b></a><a href="#downloads" id="downloads">Downloads</a><a href="#guide" id="guide">Guide</a></nav>
-<span class="version" id="atlasVersion"></span></div></header>
+<div class="atlas-utilities"><button id="find-tools" aria-label="Search tools and features" aria-haspopup="dialog" aria-controls="tool-picker" aria-keyshortcuts="Control+k Meta+k" title="Search tools and features" disabled><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button><span class="version" id="atlasVersion"></span></div></div></header>
 <main class="wrap">
 <noscript>JavaScript is needed for interactive views. <a href="data/neuromisfoldome_atlas_browser_table_v1.csv">Download the browser table</a>.</noscript>
 <div id="status" role="status">Checking release files…</div>
@@ -307,4 +307,13 @@ button:focus-visible,select:focus-visible{outline:2px solid #128497;outline-offs
  <div id="interpret-content"></div>
 </dialog>
 
+
+<dialog id="tool-picker" aria-labelledby="tool-title">
+ <div class="tool-heading"><h2 id="tool-title">Search tools and features</h2><button id="tool-close" aria-label="Close feature search">×</button></div>
+ <div class="tool-entry"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input id="tool-query" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="120" role="combobox" aria-label="Search tools and features" aria-autocomplete="list" aria-controls="tool-list" aria-expanded="false" aria-describedby="tool-scope" placeholder="Try report, 3D or expression" autofocus><button id="tool-clear" aria-label="Clear keywords" hidden>Clear</button></div>
+ <div class="tool-meta"><span id="tool-count" role="status"></span><span id="tool-scope"></span></div>
+ <div id="tool-list" role="listbox" aria-label="Matching tools"></div>
+ <div id="tool-empty" hidden></div>
+ <div class="tool-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span><kbd id="tool-key"></kbd></div>
+</dialog>
 </body></html>
