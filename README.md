@@ -31,7 +31,7 @@ The supplementary display file `data/atlas_views_v1.json` uses the Phase 6 cover
 
 ## Release and interpretation
 
-Atlas v1.0 · Data revision S26a-r1 · Browser 1.4.1
+Atlas v1.0 · Data revision S26a-r1 · Browser 1.4.2
 
 The authoritative [18-field release](data/neuromisfoldome_atlas_release_table_v1.csv) is the reviewed Phase 9 S26a_release.csv. The [25-field browser table](data/neuromisfoldome_atlas_browser_table_v1.csv) rounds scores to three decimals and adds names, annotations and expert comparisons. See the [dictionary](data/data_dictionary.csv), [metadata](data/release_metadata_v1.json) and [change log](CHANGELOG.md). Display labels use C9orf72. Joins normalize gene-symbol case and whitespace.
 

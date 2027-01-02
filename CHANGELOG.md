@@ -1,5 +1,9 @@
 # Changelog
 
+## Browser 1.4.2 · S26a-r1
+
+- Revised the research considerations for LRRK2, HNRNPA2B1, CHCHD10 and OPTN. All scientific datasets and analytical results are unchanged.
+
 ## Browser 1.4.1 · S26a-r1
 
 - Completed the neural context descriptions and clarified the GRN and TBK1 research considerations.
