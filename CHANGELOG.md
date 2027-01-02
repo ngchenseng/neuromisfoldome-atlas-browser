@@ -1,5 +1,14 @@
 # Changelog
 
+## Browser 1.4.1 · S26a-r1
+
+- Completed the neural context descriptions and clarified the GRN and TBK1 research considerations.
+- Standardized score precision and comparative state labels. State cards now identify the most common action.
+- Simplified the public citation and header. Release metadata retains the data revision and supplies the browser version.
+- Added verified fallback records, download checks and recovery messages.
+- Updated software notices and manifests for Papa Parse and 3Dmol.js. Removed unused standalone libraries.
+- Updated the version in all 34 report headers. The scientific CSVs, scores, states, ranks and recommendations are unchanged.
+
 ## Browser 1.4.0 · S26a-r1
 
 - Restored hover, keyboard and touch definitions for eight evidence metrics.

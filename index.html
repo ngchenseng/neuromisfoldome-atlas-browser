@@ -4,16 +4,18 @@
 <title>Evidence landscape | NeuroMisfoldome Atlas</title>
 <meta name="description" content="Explore evidence profiles, research priorities and neural expression for 34 proteins associated with neurodegeneration. Compare proteins and download the versioned Atlas data.">
 <link rel="canonical" href="https://ngchenseng.github.io/neuromisfoldome-atlas-browser/">
-<link rel="stylesheet" href="style.css?v=56970a1c2bd7-aa4bf008b"><link rel="icon" href="assets/mark.svg">
-<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=56970a1c2bd7-aa4bf008b"></script>
+<meta name="atlas-integrity" data-release="9251a8e0e549e00837e3321fd8f1cf967d94145866bf4d7c606ede190bf237f0" data-backup="3dffd887ece8423c8fc2b51a114a375e721a51add8b64dd3c34df5591f93375f">
+<link rel="stylesheet" href="style.css?v=9251a8e0e549-6533fa52e"><link rel="icon" href="assets/mark.svg">
+<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=9251a8e0e549-6533fa52e"></script>
 </head><body>
 <a class="skip" href="#q">Skip to search</a>
 <header><div class="wrap top"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="37" height="37"><div class="wordmark"><div>NeuroMisfoldome <span>Atlas</span></div><small class="brand-credit">Developed by Chen Seng Ng Lab, <em>Monash University</em></small></div></a>
 <nav><a href="#atlas" class="active" id="explore">Explore</a><a href="#compare" id="compare">Compare <b id="num">0</b></a><a href="#downloads" id="downloads">Downloads</a><a href="#guide" id="guide">Guide</a></nav>
-<span class="version">Atlas v1.0 <i>·</i> S26a-r1</span></div></header>
+<span class="version" id="atlasVersion"></span></div></header>
 <main class="wrap">
 <noscript>JavaScript is needed for interactive views. <a href="data/neuromisfoldome_atlas_browser_table_v1.csv">Download the browser table</a>.</noscript>
 <div id="status" role="status">Checking release files…</div>
+<p id="release-warning" role="status" hidden></p>
 <div id="app" hidden>
 <div class="intro">
 <div><h1>Evidence landscape</h1><p>The Atlas groups 34 neurodegeneration-associated proteins by evidence profile. Separate rules guide follow-up for each protein.</p></div>
@@ -35,7 +37,7 @@
 </section>
 <aside id="card" tabindex="-1" aria-label="Protein details"></aside>
 </div>
-<div class="foot"><span>Research use only. Recommendations guide follow-up studies and do not establish pathogenicity.</span><span>Browser 1.4.0 &nbsp; · &nbsp; <a href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser">GitHub <svg class="external-arrow" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M3 2h9v9"/></svg></a> &nbsp; · &nbsp; <a href="DATA_LICENSE.md">Data terms</a></span></div>
+<div class="foot"><span>Research use only. Recommendations guide follow-up studies and do not establish pathogenicity.</span><span><span id="browserVersion"></span> &nbsp; · &nbsp; <a href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser">GitHub <svg class="external-arrow" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M3 2h9v9"/></svg></a> &nbsp; · &nbsp; <a href="DATA_LICENSE.md">Data terms</a></span></div>
 </div></main>
 <dialog id="modal" aria-labelledby="title"><div class="modalhead"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
 <div id="notice" role="status" hidden></div>

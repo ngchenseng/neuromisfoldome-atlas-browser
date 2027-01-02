@@ -1,7 +1,7 @@
 {
   "revision": "S26a-r1",
-  "browser": "1.4.0",
-  "provenance": "Pre-generated AI-assisted text based on S26a-r1. Research considerations are suggestions. No inference service runs in the browser. No author endorsement is implied.",
+  "browser": "1.4.1",
+  "provenance": "AI-assisted commentary based on the Atlas release. Research considerations are suggestions and do not affect scores, rankings or recommended actions. No AI service runs in the browser.",
   "sources": [
     "expression/neural_expression_context_v1.csv",
     "atlas_views_v1.json",
@@ -47,7 +47,7 @@
     "GRN": {
       "gene": "GRN",
       "context": "GRN RNA peaked in microglia/macrophages in the Allen reference and in cervical spinal cord among GTEx tissues. The leading cell class persisted across all four donor omissions.",
-      "consideration": "Check whether existing assays address a microglial context. The two expression profiles cannot establish which cells account for the spinal cord signal."
+      "consideration": "For GRN assay development, consider whether a microglial model addresses the research question. The two reference datasets cannot identify which cells account for the spinal cord signal."
     },
     "MAPT": {
       "gene": "MAPT",
@@ -67,7 +67,7 @@
     "TBK1": {
       "gene": "TBK1",
       "context": "TBK1 RNA was highest in microglia/macrophages, with endothelial cells second. Microglia/macrophages retained first place in every donor omission.",
-      "consideration": "For follow-up, check which cellular settings existing TBK1 assays cover. Reference RNA levels alone cannot determine the functional effect of a variant."
+      "consideration": "For TBK1 assay development, consider which cellular context best fits the question. Reference RNA levels alone cannot establish the functional effect of a variant."
     },
     "ANXA11": {
       "gene": "ANXA11",
