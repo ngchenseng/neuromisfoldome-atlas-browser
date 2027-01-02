@@ -1,6 +1,6 @@
 {
   "revision": "S26a-r1",
-  "browser": "1.4.1",
+  "browser": "1.4.2",
   "provenance": "AI-assisted commentary based on the Atlas release. Research considerations are suggestions and do not affect scores, rankings or recommended actions. No AI service runs in the browser.",
   "sources": [
     "expression/neural_expression_context_v1.csv",
@@ -12,7 +12,7 @@
     "LRRK2": {
       "gene": "LRRK2",
       "context": "LRRK2 RNA peaked in the OPC/COP class, followed by microglia/macrophages. The leading class remained the same each time one Allen donor was omitted.",
-      "consideration": "Compare these two cell classes when choosing a model. The regional peak in frontal cortex cannot identify which cells account for that tissue signal."
+      "consideration": "Compare these two cell classes when choosing a model. GTEx levels were low and similar in frontal cortex and cortex, so the regional data add little guidance on the cellular source."
     },
     "PRKN": {
       "gene": "PRKN",
@@ -87,7 +87,7 @@
     "OPTN": {
       "gene": "OPTN",
       "context": "Endothelial cells ranked first for OPTN RNA, followed by excitatory neurons. Endothelial cells retained first place in three of four donor omissions.",
-      "consideration": "Keep the endothelial and neuronal profiles in view. Neither the expression rank nor the Atlas state settles which experimental setting to prioritize."
+      "consideration": "Keep the endothelial and neuronal profiles in view. Neither the expression rank nor the comparative state settles which experimental setting to prioritize."
     },
     "FUS": {
       "gene": "FUS",
@@ -137,7 +137,7 @@
     "CHCHD10": {
       "gene": "CHCHD10",
       "context": "The “Other neuron” category narrowly led inhibitory neurons for CHCHD10 RNA. It retained its position in only two of four donor omissions.",
-      "consideration": "Both cell rank and Atlas state warrant caution. The state was retained in 680 of 1,000 feature resamples, below the 0.70 stability threshold."
+      "consideration": "Both the cell-class ranking and the comparative state warrant caution. The state was retained in 680 of 1,000 feature resamples, below the 0.70 stability threshold."
     },
     "PRNP": {
       "gene": "PRNP",
@@ -167,7 +167,7 @@
     "HNRNPA2B1": {
       "gene": "HNRNPA2B1",
       "context": "Endothelial and lymphoid immune cells had nearly identical mean HNRNPA2B1 RNA levels. Sampling support was more limited for the lymphoid immune class.",
-      "consideration": "Assess the number of nuclei and the donor ranges together. A small difference in rank should carry little weight in selecting a model."
+      "consideration": "Assess the number of nuclei and the donor ranges together. A difference this small in mean expression should carry little weight in selecting a model."
     },
     "PARK7": {
       "gene": "PARK7",
