@@ -209,7 +209,7 @@ html:has(dialog[open]){overflow:hidden}
 #interpret-content .int-rule h3{font-size:19px;margin-top:6px}
 #interpret-content .int-expert{font-size:13px;font-weight:600;border-top:1px solid #ccdfdd;margin-top:10px;padding-top:9px}
 .int-bio{padding:20px 2px 17px}
-.int-bio .int-kicker{color:#526785}
+.int-bio .int-kicker{color:#526785;text-transform:none;font-size:12px;font-weight:600;letter-spacing:.2px;line-height:1.4;text-wrap:balance}
 #interpret-content .int-bio p+h3{margin-top:14px}
 .int-source{border-block:1px solid var(--line);margin:0;padding:0 2px}
 .int-source summary{color:var(--sea);font-size:13px;padding:11px 0;font-weight:600}
