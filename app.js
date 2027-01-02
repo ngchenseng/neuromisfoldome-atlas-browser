@@ -925,7 +925,7 @@ function installInterpretation(){
   $('int-meta').innerHTML='<span>'+badge(title)+' '+names[title]+'</span><span>Rank '+r[rank]+' of 34</span><span>'+view.layers.reduce((a,b)=>a+b,0)+' of 7 layers</span>';
   content.innerHTML='<div class="int-rule"><div class="int-kicker">Rule-based recommendation</div><h3>'+safe(r[action])+'</h3><p>'+safe(rule||'The decision inputs could not be verified. The action above comes from the release table.')+'</p>'+
    (expert?'<p class="int-expert">'+safe(expert)+'</p>':'')+'</div>'+
-   (ai?'<div class="int-bio"><div class="int-kicker">AI-assisted</div><h3>Biological context</h3><p>'+safe(ai.context)+'</p><h3>Research considerations</h3><p>'+safe(ai.consideration)+'</p></div>':
+   (ai?'<div class="int-bio"><div class="int-kicker">AI-Assisted · reviewed by the authors</div><h3>Biological context</h3><p>'+safe(ai.context)+'</p><h3>Research considerations</h3><p>'+safe(ai.consideration)+'</p></div>':
    '<p class="int-unavailable" role="status">The AI-assisted text could not be verified. Close and reopen this window to retry.</p>')+
    '<details class="int-source"><summary>Sources and values</summary><div class="int-grid">'+
    line('Atlas release','v'+meta.atlas_release_version)+line('Expert majority',r['Expert consensus action'])+
