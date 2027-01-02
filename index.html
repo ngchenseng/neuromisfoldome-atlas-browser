@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Protein explorer | NeuroMisfoldome Atlas</title>
+<title>Evidence landscape | NeuroMisfoldome Atlas</title>
 <meta name="description" content="Explore evidence profiles, research priorities and neural expression for 34 proteins associated with neurodegeneration. Compare proteins and download the versioned Atlas data.">
 <link rel="canonical" href="https://ngchenseng.github.io/neuromisfoldome-atlas-browser/">
-<link rel="stylesheet" href="style.css?v=56970a1c2bd7-2cceaaf7e"><link rel="icon" href="assets/mark.svg">
-<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=56970a1c2bd7-2cceaaf7e"></script>
+<link rel="stylesheet" href="style.css?v=56970a1c2bd7-aa4bf008b"><link rel="icon" href="assets/mark.svg">
+<script defer src="assets/vendor/papaparse-5.4.1.min.js"></script><script defer src="app.js?v=56970a1c2bd7-aa4bf008b"></script>
 </head><body>
 <a class="skip" href="#q">Skip to search</a>
-<header><div class="wrap top"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="37" height="37">NeuroMisfoldome <span>Atlas</span></a>
-<nav><a href="#atlas" class="active" id="explore">Explorer</a><a href="#compare" id="compare">Compare <b id="num">0</b></a><a href="#downloads" id="downloads">Downloads</a><a href="#guide" id="guide">Guide</a></nav>
+<header><div class="wrap top"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="37" height="37"><div class="wordmark"><div>NeuroMisfoldome <span>Atlas</span></div><small class="brand-credit">Developed by Chen Seng Ng Lab, <em>Monash University</em></small></div></a>
+<nav><a href="#atlas" class="active" id="explore">Explore</a><a href="#compare" id="compare">Compare <b id="num">0</b></a><a href="#downloads" id="downloads">Downloads</a><a href="#guide" id="guide">Guide</a></nav>
 <span class="version">Atlas v1.0 <i>·</i> S26a-r1</span></div></header>
 <main class="wrap">
 <noscript>JavaScript is needed for interactive views. <a href="data/neuromisfoldome_atlas_browser_table_v1.csv">Download the browser table</a>.</noscript>
 <div id="status" role="status">Checking release files…</div>
 <div id="app" hidden>
 <div class="intro">
-<div><h1>Protein explorer</h1><p>The Atlas groups 34 neurodegeneration-associated proteins by evidence profile. Separate rules determine each protein’s recommended action.</p></div>
+<div><h1>Evidence landscape</h1><p>The Atlas groups 34 neurodegeneration-associated proteins by evidence profile. Separate rules guide follow-up for each protein.</p></div>
 </div>
 <section class="state-guide" aria-label="Comparative states">
 <div id="states" role="group" aria-label="Filter by comparative state"></div>
@@ -24,18 +24,18 @@
 <span class="example-link">Same state, different actions <button id="state-demo" aria-haspopup="dialog">Compare GRN and OPTN <span aria-hidden="true">→</span></button></span></div>
 </section>
 <div class="filters" id="atlas">
-<label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg><input type="search" id="q" placeholder="Search genes, proteins or any field" aria-label="Search all 25 browser fields"></label>
+<label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg><input type="search" id="q" placeholder="Search all fields" aria-label="Search all 25 browser fields"></label>
 <select id="disease" aria-label="Disease class"></select><select id="action" aria-label="Recommended action"></select><select id="cohort" aria-label="Cohort"></select><button id="reset" class="plain">Reset</button>
 </div>
 <p id="viewError" role="alert" hidden>Extended views unavailable. Check the deployment files or reload the page.</p><div class="workspace">
 <section class="results">
-<div class="toolbar"><strong id="count" aria-live="polite"></strong><div class="actions"><button id="openAtlas" data-panel="map" aria-haspopup="dialog" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="5" cy="13" r="2.4"/><circle cx="14" cy="5" r="2.6"/><circle cx="13" cy="15" r="1.6"/><circle cx="5" cy="5" r="1.1"/></svg>Atlas map</button><button id="copy" class="plain">Copy view</button><button id="csv">Export CSV</button></div></div>
+<div class="toolbar"><strong id="count" aria-live="polite"></strong><div class="actions"><button id="openAtlas" data-panel="map" aria-haspopup="dialog" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="5" cy="13" r="2.4"/><circle cx="14" cy="5" r="2.6"/><circle cx="13" cy="15" r="1.6"/><circle cx="5" cy="5" r="1.1"/></svg>Atlas map</button><button id="copy" class="plain">Copy view link</button><button id="csv">Export CSV</button></div></div>
 <div id="grid" tabindex="0" aria-label="Ranked proteins"><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table><div id="empty" hidden>No proteins match these filters. <button id="reset2">Clear filters</button></div></div>
 <div id="tray"></div>
 </section>
 <aside id="card" tabindex="-1" aria-label="Protein details"></aside>
 </div>
-<div class="foot"><span>Research use only. Recommendations guide follow-up studies and do not establish pathogenicity.</span><span>Browser 1.4.0 &nbsp; · &nbsp; <a href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser">GitHub ↗</a> &nbsp; · &nbsp; <a href="DATA_LICENSE.md">Data terms</a></span></div>
+<div class="foot"><span>Research use only. Recommendations guide follow-up studies and do not establish pathogenicity.</span><span>Browser 1.4.0 &nbsp; · &nbsp; <a href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser">GitHub <svg class="external-arrow" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M3 2h9v9"/></svg></a> &nbsp; · &nbsp; <a href="DATA_LICENSE.md">Data terms</a></span></div>
 </div></main>
 <dialog id="modal" aria-labelledby="title"><div class="modalhead"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
 <div id="notice" role="status" hidden></div>
@@ -51,7 +51,7 @@
      <button data-mol="reset">Reset view</button>
     </div>
    </div>
-   <div class="mol-hint">Drag to rotate · Scroll or pinch to zoom · Select a residue</div>
+   <div class="mol-hint">Drag to rotate · Scroll or pinch to zoom</div>
    <div id="mol-strip" hidden>
     <div class="mol-row"><label for="mol-slider">Model residue</label><output id="mol-readout" for="mol-slider"></output></div>
     <div class="mol-seq"><canvas height="22" id="mol-track" aria-hidden="true"></canvas><input type="range" id="mol-slider" min="1" value="1" aria-label="Model residue number"></div>
@@ -60,12 +60,12 @@
   </section>
   <section class="mol-info">
    <h3>Local model confidence</h3>
-   <p>pLDDT measures confidence in each residue’s predicted position within its local structure.</p>
+   <p>pLDDT estimates confidence in the local structure around each residue.</p>
    <div id="mol-legend"></div>
    <div id="mol-stat"></div>
    <p id="mol-iso" hidden></p>
-   <p>Low confidence alone does not establish disorder. The model does not determine the Atlas recommendation.</p>
-   <div class="mol-links"><a id="mol-pdb" hidden>Download PDB</a><a id="mol-source" target="_blank" rel="noopener noreferrer">AlphaFold DB ↗</a></div>
+   <p>Low confidence alone does not establish disorder. Model confidence does not determine the recommended action.</p>
+   <div class="mol-links"><a id="mol-pdb" hidden>Download PDB</a><a id="mol-source" target="_blank" rel="noopener noreferrer">AlphaFold DB <svg class="external-arrow" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M3 2h9v9"/></svg></a></div>
   </section>
  </div>
  <div class="mol-credit">Predicted model · AlphaFold DB, Google DeepMind and EMBL-EBI · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Viewer <a href="https://3dmol.org/" target="_blank" rel="noopener">3Dmol.js</a> · <a id="mol-notices" href="https://github.com/ngchenseng/neuromisfoldome-atlas-browser/blob/main/structures/README.md" target="_blank" rel="noopener">Sources and licenses</a></div>
