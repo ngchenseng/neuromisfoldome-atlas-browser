@@ -242,3 +242,6 @@ header .brand-credit em{display:inline-block;font:inherit}
 header nav[hidden]{display:none}
 .state-action .action-label{white-space:nowrap}
 .downloads a[aria-disabled=true]{color:#724119}
+
+#guide-pdf{display:inline-flex;align-items:center;gap:8px;background:var(--tint);border:1px solid #c4e1dd;color:var(--sea);padding:9px 13px;font-size:14px;font-weight:600;line-height:1.4;border-radius:7px;margin:0 0 16px}
+#guide-pdf:hover,#guide-pdf:focus-visible{background:#ddf2ee;border-color:var(--sea);text-decoration:none}
